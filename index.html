@@ -162,9 +162,9 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.hang,.banner:hover::after{animation:none}}
 </style>
 <style>
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:30px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:30px}
 .gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0b1612}
-.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figure:first-child{grid-column:1/-1;aspect-ratio:21/9}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font:700 14px Cinzel,serif;color:#ffe9ad;background:linear-gradient(transparent,#000c)}
@@ -843,7 +843,7 @@ const markCls=()=>$$('.cls').forEach(a=>a.classList.toggle('on',a.dataset.gocls=
 document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
 /* Monte Hyjal: imágenes oficiales de Blizzard (+ capturas propias en img/hyjal-N.jpg) */
 const GAL=[['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/UUIIBVJQ5URB1789247713326.png',['Ruinas kaldorei al atardecer','Kaldorei ruins at sunset']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/hl/HLED7ABL57AT1789335246431.png',['Nordrassil entre la niebla','Nordrassil in the mist']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/PDY6PFDLQDLA1789247713230.png',['Cavernas heladas','Frozen caverns']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/fo/FOU74XKXWD931789247935672.png',['Un estanque del bosque renacido','A pool in the reborn forest']]];
-const galDraw=extra=>{const all=GAL.concat(extra);$('#galgrid').innerHTML=all.map(([s,c])=>`<figure><img src="${s}" alt="${L(c)}" loading="lazy" decoding="async"><figcaption>${L(c)}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
+const galDraw=extra=>{const all=GAL.slice(1).concat(extra);$('#galgrid').innerHTML=all.map(([s,c])=>`<figure><img src="${s}" alt="${L(c)}" loading="lazy" decoding="async"><figcaption>${L(c)}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
 $$('#galgrid img').forEach(i=>i.addEventListener('error',()=>i.closest('figure').remove()));};
 const own=[];let ownN=0;for(let i=1;i<=6;i++){const im=new Image();im.onload=()=>{own[i]=[im.src,['Captura de Monte Hyjal','Mount Hyjal screenshot']];};im.onloadend=null;im.onerror=()=>{};im.src=`img/hyjal-${i}.jpg`;}
 galDraw([]);setTimeout(()=>{const ex=own.filter(Boolean);if(ex.length)galDraw(ex);},2500);
