@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Azeroth Eterna — Guía de WoW Forever</title>
-<meta name="claude:search" content="Portal de fans bilingüe (español e inglés) para World of Warcraft Forever: rutas de misiones por nivel, guías de profesiones 1-300, cadenas de misiones de banda, reputación de The Watchers y tácticas de jefes de Barrow Deeps, Hyjal Summit y Onyxia. Tiene botón para cambiar entre español e inglés, iconos dibujados al estilo del juego, buscador, listas de progreso que se marcan y cuenta atrás al reinicio semanal. Estética oscura de bosque nocturno con dorado y brasa, como una wiki o base de datos de MMO.">
+<meta name="claude:search" content="Portal de fans bilingüe (español e inglés) para World of Warcraft Forever: rutas de misiones por nivel, guías de profesiones 1-300, cadenas de misiones de banda, reputación de The Watchers y tácticas de jefes de Barrow Deeps, Hyjal Summit y Onyxia. Tiene menú bajo el título, animaciones suaves al hacer scroll al estilo Apple, guía combinada de cocina y pesca, botón para cambiar entre español e inglés, iconos dibujados al estilo del juego, buscador, listas de progreso que se marcan y cuenta atrás al reinicio semanal. Estética oscura de bosque nocturno con dorado y brasa, como una wiki o base de datos de MMO.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f1d18;--bg2:#13261e;--card:#1a3127;--card2:#203a2e;--ink:#efe6d2;--mute:#b5ad98;--gold:#e9c46a;--ember:#ff7a3d;--moss:#7fbf8a;--frost:#8fd0ff;--epic:#c58cff;--line:#2c4a3b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .45em;color:var(--gold)}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .45em;color:var(--gold)}
 h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}h4{font-size:16px;color:var(--ink)}
 a{color:var(--gold)}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
 button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 .ic{width:44px;height:44px;flex:none;display:block}.ic.lg{width:64px;height:64px}.ic.sm{width:32px;height:32px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -34,6 +35,32 @@ a.wh:hover{border-bottom-color:var(--gold)}
 .keyitems div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .keyitems small{color:var(--mute);font-size:14px}
 .pgroup{margin:0 0 6px;font:700 13px 'Alegreya Sans',sans-serif;color:var(--mute);letter-spacing:.02em}
+</style>
+<style>
+.reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{background:linear-gradient(100deg,#e9c46a 0%,#fff4d6 45%,#e9c46a 60%,#ff9d5c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.hero .art{will-change:transform;transition:transform .1s linear}
+.card{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .35s}
+.grid>.card:hover,.qline>.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0008;border-color:#e9c46a55}
+.pbtn{transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+.pbtn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 26px #0007}
+#pdetail{animation:secIn .6s cubic-bezier(.16,1,.3,1)}
+.cf-row{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cf-row .lvl{font:800 20px Cinzel,serif;color:var(--ember)}
+.cf-col h5{font:700 13px 'Alegreya Sans',sans-serif;color:var(--mute);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.cf-col p{margin:2px 0;font-size:15px}
+.cf-col .fish{margin:6px 0 0;line-height:1.9}
+.cf-rec{display:block;margin:3px 0}
+.cf-rec small{color:var(--mute)}
+.cf-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0 18px}
+.cf-books div{background:linear-gradient(140deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px}
+.cf-books b{display:block;color:var(--gold);font-family:Cinzel,serif}
+@media(max-width:700px){.cf-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}.hero h1{animation:none}}
 </style>
 </head>
 <body>
@@ -76,34 +103,54 @@ a.wh:hover{border-bottom-color:var(--gold)}
 </svg>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:#0b1612f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;padding:8px 18px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;font-family:Cinzel,serif;font-weight:800;color:var(--gold);font-size:19px;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:2px;overflow-x:auto;flex:1}
-nav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
-nav a .ic{width:24px;height:24px}
-nav a[aria-current]{background:var(--card);color:var(--gold);box-shadow:inset 0 -2px 0 var(--ember)}
+.brand{background:linear-gradient(180deg,#0b1612,#0f1d18)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{display:block;font:800 clamp(24px,3.4vw,34px)/1 Cinzel,serif;color:var(--gold);letter-spacing:.01em}
+.logo small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .tools{display:flex;gap:8px;align-items:center}
-#q{width:100%;max-width:230px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
-.lang button{background:var(--bg2);border:0;padding:0 12px;min-height:44px;cursor:pointer;font-weight:800;color:var(--mute)}
-.lang button[aria-pressed=true]{background:var(--gold);color:#1a1207}
-@media(max-width:760px){.tools{width:100%}#q{max-width:none;flex:1}}
+#q{width:240px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
+.lang{flex:none}
+.lang{display:flex;border-radius:10px;overflow:hidden;border:1px solid #e9c46a88}
+.lang .btn{background:var(--bg2);border:0;color:var(--gold);padding:0 14px;cursor:pointer;min-height:44px;min-width:48px;font-weight:800}
+.lang .btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1207}
+.topnav{position:sticky;top:0;z-index:30;background:rgba(11,22,18,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-block:1px solid #ffffff10}
+.topnav .nav{display:flex;list-style:none;margin:0;padding-left:0;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-block:8px;scrollbar-width:none;justify-content:center}
+.topnav .nav::-webkit-scrollbar{display:none}
+.topnav .nav-item{flex:none}
+.topnav .nav-link{text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink);font-weight:700;border-radius:999px;padding:8px 16px;min-height:44px;transition:background .3s,color .3s,transform .3s}
+.topnav .nav-link:hover{background:#ffffff0d;color:var(--gold)}
+.topnav .nav-link.active{background:var(--gold)!important;color:#1a1207!important}
+.wi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:center/cover no-repeat;flex:none;overflow:hidden}
+.wi.lgw{width:64px;height:64px;border-radius:10px;box-shadow:0 0 0 2px #e9c46a99,0 6px 18px #0008}
+.wi.got>svg{visibility:hidden}
+.wi>svg{width:100%;height:100%}
+@media(max-width:760px){.tools{width:100%}#q{flex:1;width:auto}.topnav .nav{justify-content:flex-start}}
 </style>
-<header><div class="bar">
-<a class="logo" href="#inicio"><svg class="ic sm"><use href="#i-tree"/></svg>Azeroth Eterna</a>
-<nav aria-label="Secciones" data-en-label="Sections">
-<a href="#inicio"><svg class="ic"><use href="#i-scroll"/></svg><span data-en="Home">Inicio</span></a>
-<a href="#misiones"><svg class="ic"><use href="#i-boot"/></svg><span data-en="Quests">Misiones</span></a>
-<a href="#profesiones"><svg class="ic"><use href="#i-bs"/></svg><span data-en="Professions">Profesiones</span></a>
-<a href="#raids"><svg class="ic"><use href="#i-skull"/></svg><span data-en="Raids">Raids</span></a>
-<a href="#misiones-raid"><svg class="ic"><use href="#i-key"/></svg><span data-en="Raid quests">Misiones de raid</span></a>
-</nav>
+<header class="brand"><div class="wrap brandrow">
+<a class="logo" href="#inicio"><span class="wi lgw" data-w="home"><svg><use href="#i-tree"/></svg></span><span><b>Azeroth Eterna</b><small data-en="Your World of Warcraft: Forever guide">Tu guía de World of Warcraft: Forever</small></span></a>
 <div class="tools">
-<input id="q" type="search" placeholder="Buscar jefe, receta, zona…" data-en-ph="Search boss, recipe, zone…" aria-label="Buscar">
-<div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
+<input id="q" class="form-control" type="search" placeholder="Buscar jefe, receta, zona…" data-en-ph="Search boss, recipe, zone…" aria-label="Buscar">
+<div class="btn-group lang" role="group" aria-label="Idioma / Language"><button class="btn btn-outline-warning" data-lang="es" aria-pressed="true">ES</button><button class="btn btn-outline-warning" data-lang="en" aria-pressed="false">EN</button></div>
 </div>
 </div></header>
+<nav class="topnav" aria-label="Secciones"><div class="wrap"><ul class="nav nav-pills">
+<li class="nav-item"><a class="nav-link" href="#inicio"><span class="wi" data-w="home"><svg><use href="#i-scroll"/></svg></span><span data-en="Home">Inicio</span></a></li>
+<li class="nav-item"><a class="nav-link" href="#misiones"><span class="wi" data-w="quests"><svg><use href="#i-boot"/></svg></span><span data-en="Quests">Misiones</span></a></li>
+<li class="nav-item"><a class="nav-link" href="#profesiones"><span class="wi" data-w="prof"><svg><use href="#i-bs"/></svg></span><span data-en="Professions">Profesiones</span></a></li>
+<li class="nav-item"><a class="nav-link" href="#raids"><span class="wi" data-w="raids"><svg><use href="#i-skull"/></svg></span><span data-en="Raids">Raids</span></a></li>
+<li class="nav-item"><a class="nav-link" href="#misiones-raid"><span class="wi" data-w="rq"><svg><use href="#i-key"/></svg></span><span data-en="Raid quests">Misiones de raid</span></a></li>
+</ul></div></nav>
+<div id="whsrc" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden">
+<a data-k="home" href="https://www.wowhead.com/forever/item=6948" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="quests" href="https://www.wowhead.com/forever/item=955" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="prof" href="https://www.wowhead.com/forever/spell=2018" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="raids" href="https://www.wowhead.com/forever/item=18423" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="rq" href="https://www.wowhead.com/forever/item=16309" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="cook" href="https://www.wowhead.com/forever/spell=2550" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="fish" href="https://www.wowhead.com/forever/spell=7620" data-wh-icon-size="small" tabindex="-1"></a>
+<a data-k="lotus" href="https://www.wowhead.com/forever/item=13468" data-wh-icon-size="small" tabindex="-1"></a>
+</div>
 
 <style>
 .hero{background:radial-gradient(circle at 80% 20%,#24503c 0,transparent 55%),linear-gradient(#0b1612,#13261e);overflow:hidden;border-bottom:1px solid var(--line)}
@@ -129,7 +176,7 @@ nav a[aria-current]{background:var(--card);color:var(--gold);box-shadow:inset 0 
 <div><b>3</b><span data-en="Open raids">Raids abiertas</span></div>
 <div><b>22</b><span data-en="Raid bosses">Jefes de banda</span></div>
 </div>
-<div class="reset"><svg class="ic sm"><use href="#i-cave"/></svg><span><span data-en="Weekly raid reset (EU, Wednesday 05:00 CET):">Reinicio semanal de raids (UE, miércoles 05:00):</span> <b id="cd">—</b></span></div>
+<div class="reset"><span class="wi" data-w="home" style="width:32px;height:32px"><svg><use href="#i-cave"/></svg></span><span><span data-en="Weekly raid reset (EU, Wednesday 05:00 CET):">Reinicio semanal de raids (UE, miércoles 05:00):</span> <b id="cd">—</b></span></div>
 </div>
 <svg class="art" viewBox="0 0 600 380" role="img" aria-label="Nordrassil, Mount Hyjal">
 <rect width="600" height="380" fill="#0d1d27"/>
@@ -148,7 +195,7 @@ nav a[aria-current]{background:var(--card);color:var(--gold);box-shadow:inset 0 
 <style>
 main>section{display:none;padding:36px 0 60px}
 main>section.on{display:block}
-.lead{color:var(--mute);max-width:72ch;margin:0 0 22px;font-size:18px}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px;font-size:18px;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .card p,.card ul{margin:.3em 0}.card ul{padding-left:1.1em}.card li{margin:.25em 0}
@@ -160,17 +207,17 @@ main>section.on{display:block}
 .sub{margin:34px 0 12px;display:flex;align-items:center;gap:10px}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:26px}
 .quick a{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
-.quick a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.quick a:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px #0007}
 .quick b{display:block;color:var(--gold);font-family:Cinzel,serif}.quick span span{font-size:14px;color:var(--mute)}
 </style>
 <main class="wrap">
 
 <section id="inicio">
 <div class="quick">
-<a href="#misiones"><svg class="ic lg"><use href="#i-boot"/></svg><span><b data-en="Level to 60">Sube al 60</b><span data-en="Zone and dungeon route">Ruta de zonas y mazmorras</span></span></a>
-<a href="#profesiones"><svg class="ic lg"><use href="#i-alch"/></svg><span><b data-en="Professions 1–300">Profesiones 1–300</b><span data-en="Exact crafts and materials">Cantidades exactas y materiales</span></span></a>
-<a href="#raids"><svg class="ic lg"><use href="#i-skull"/></svg><span><b data-en="Boss tactics">Tácticas de jefes</b><span data-en="22 bosses in 3 raids">22 jefes en 3 raids</span></span></a>
-<a href="#misiones-raid"><svg class="ic lg"><use href="#i-key"/></svg><span><b data-en="Attunements and rep">Accesos y reputación</b><span data-en="Onyxia, brooch and Watchers">Onyxia, broche y Watchers</span></span></a>
+<a href="#misiones"><span class="wi lgw" data-w="quests"><svg><use href="#i-boot"/></svg></span><span><b data-en="Level to 60">Sube al 60</b><span data-en="Zone and dungeon route">Ruta de zonas y mazmorras</span></span></a>
+<a href="#profesiones"><span class="wi lgw" data-w="prof"><svg><use href="#i-alch"/></svg></span><span><b data-en="Professions 1–300">Profesiones 1–300</b><span data-en="Exact crafts and materials">Cantidades exactas y materiales</span></span></a>
+<a href="#raids"><span class="wi lgw" data-w="raids"><svg><use href="#i-skull"/></svg></span><span><b data-en="Boss tactics">Tácticas de jefes</b><span data-en="22 bosses in 3 raids">22 jefes en 3 raids</span></span></a>
+<a href="#misiones-raid"><span class="wi lgw" data-w="rq"><svg><use href="#i-key"/></svg></span><span><b data-en="Attunements and rep">Accesos y reputación</b><span data-en="Onyxia, brooch and Watchers">Onyxia, broche y Watchers</span></span></a>
 </div>
 <h2 data-en="Key items">Objetos clave</h2>
 <p class="lead" data-en="Pass the mouse over any gold link to see its in-game tooltip. They come from the Wowhead database for Forever.">Pasa el ratón por cualquier enlace dorado para ver su ficha del juego. Salen de la base de datos de Wowhead para Forever.</p>
@@ -305,7 +352,7 @@ details.boss ul{margin:0;padding-left:1.1em}
 <h2 data-en="Raid quests and attunements">Misiones de raid y accesos</h2>
 <p class="lead" data-en="Barrow Deeps and Hyjal Summit have no attunement: you walk in at 60. Onyxia does: every player needs the Drakefire Amulet in their bags. Tick off the steps as you go: your progress is saved in this browser.">Barrow Deeps y Hyjal Summit no tienen misión de acceso: entras al 60. Onyxia sí: cada jugador necesita el Amuleto Fuego de Draco en las bolsas. Marca los pasos según avanzas: tu progreso se guarda en este navegador.</p>
 
-<h3 class="sub"><svg class="ic sm"><use href="#i-dragon"/></svg><span data-en="Onyxia attunement: Drakefire Amulet">Acceso a Onyxia: Amuleto Fuego de Draco</span></h3>
+<h3 class="sub"><span class="wi" data-w="rq" style="width:32px;height:32px"><svg><use href="#i-dragon"/></svg></span><span data-en="Onyxia attunement: Drakefire Amulet">Acceso a Onyxia: Amuleto Fuego de Draco</span></h3>
 <div class="qline">
 <div class="card"><div class="head"><svg class="ic"><use href="#i-dragon"/></svg><div><h3 data-en="Alliance">Alianza</h3><small style="color:var(--mute)" data-en="Starts at level 48, Burning Steppes">Empieza a nivel 48, Estepas Ardientes</small></div></div><div class="prog" data-for="ali"><div><i></i></div><span></span></div><ul class="checks" id="ali"></ul></div>
 <div class="card"><div class="head"><svg class="ic"><use href="#i-dragon"/></svg><div><h3 data-en="Horde">Horda</h3><small style="color:var(--mute)" data-en="Starts at level 55, Kargath (Badlands)">Empieza a nivel 55, Kargath (Tierras Inhóspitas)</small></div></div><div class="prog" data-for="hor"><div><i></i></div><span></span></div><ul class="checks" id="hor"></ul></div>
@@ -349,7 +396,7 @@ store.c=store.c||{};
 let lang=store.lang||((navigator.language||'es').startsWith('es')?'es':'en');
 const L=x=>Array.isArray(x)?x[lang=='en'?1:0]:x;
 const fmt=n=>n.toLocaleString(lang=='en'?'en-US':'es-ES');
-const W={"Arclight Spanner": 6219, "Arthas' Tears": 8836, "Azure Silk Hood": 7048, "Azure Silk Pants": 7046, "Barbaric Shoulders": 5964, "Bear Meat": 3173, "Big Bear Meat": 3730, "Big Bear Steak": 3726, "Black Dye": 2325, "Black Lotus": 13468, "Black Mageweave Gloves": 10003, "Black Mageweave Headband": 10024, "Black Mageweave Leggings": 9999, "Black Pearl": 7971, "Blacksmith Hammer": 5956, "Blue Dye": 6260, "Blue Sapphire": 12361, "Boar Ribs": 2677, "Boiled Clams": 5525, "Bolt of Linen Cloth": 2996, "Bolt of Mageweave": 4339, "Bolt of Runecloth": 14048, "Bolt of Silk Cloth": 4305, "Bolt of Woolen Cloth": 2997, "Briarthorn": 2450, "Bronze Bar": 2841, "Bronze Framework": 4382, "Bronze Tube": 4371, "Bruiseweed": 2453, "Clam Meat": 5503, "Coarse Sharpening Stone": 2863, "Coarse Stone": 2836, "Coarse Thread": 2320, "Copper Bar": 2840, "Copper Chain Belt": 2851, "Copper Modulator": 4363, "Copper Ore": 2770, "Copper Tube": 4361, "Crafted Light Shot": 8067, "Crimson Silk Belt": 7055, "Crimson Silk Pantaloons": 7062, "Crimson Silk Vest": 7058, "Crystal Vial": 8925, "Cured Heavy Hide": 4236, "Cured Medium Hide": 4233, "Cured Thick Hide": 8172, "Dark Leather Cloak": 2316, "Dense Blasting Powder": 15992, "Dense Grinding Stone": 12644, "Dense Sharpening Stone": 12404, "Dense Stone": 12365, "Double-stitched Woolen Shoulders": 4314, "Drakefire Amulet": 16309, "Dreamfoil": 13463, "Dry Pork Ribs": 2687, "Dusky Bracers": 7378, "Dusky Leather Leggings": 7373, "Elixir of Agility": 8949, "Elixir of Minor Defense": 5997, "Elixir of Wisdom": 3383, "Embossed Leather Gloves": 4239, "Empty Vial": 3371, "Essence of Water": 7080, "Fadeleaf": 3818, "Filet of Redgill": 13930, "Fine Thread": 2321, "Firebloom": 4625, "Firefin Snapper": 6359, "Fishing Pole": 6256, "Goblin Deviled Clams": 5527, "Gold Ore": 2776, "Golden Sansam": 13464, "Golden Scale Bracers": 6040, "Goldthorn": 3821, "Gray Dye": 4340, "Greater Dreamless Sleep Potion": 20002, "Greater Nether Essence": 11175, "Green Dye": 2605, "Green Iron Bracers": 3835, "Gromsblood": 8846, "Guardian Gloves": 5966, "Handful of Copper Bolts": 4359, "Heart of Fire": 7077, "Heavy Armor Kit": 4265, "Heavy Blasting Powder": 4377, "Heavy Grinding Stone": 3486, "Heavy Leather": 4234, "Heavy Linen Bandage": 2581, "Heavy Mageweave Bandage": 8545, "Heavy Mithril Boots": 7933, "Heavy Mithril Breastplate": 7930, "Heavy Mithril Shoulder": 7918, "Heavy Scorpid Bracers": 15077, "Heavy Scorpid Scale": 15408, "Heavy Sharpening Stone": 2871, "Heavy Silk Bandage": 6451, "Heavy Silken Thread": 8343, "Heavy Stone": 2838, "Heavy Wool Bandage": 3531, "Herb Baked Egg": 6888, "Hillman's Shoulders": 4251, "Hot Spices": 2692, "Icecap": 13467, "Iron Bar": 3575, "Iron Buckle": 7071, "Iron Grenade": 4390, "Iron Ore": 2772, "Iron Strut": 4387, "Ironweb Spider Silk": 14227, "Khadgar's Whisker": 3358, "Kingsblood": 3356, "Large Radiant Shard": 11178, "Leaded Vial": 3372, "Lesser Astral Essence": 10998, "Lesser Eternal Essence": 16202, "Lesser Magic Essence": 10938, "Lesser Mana Potion": 3385, "Liferoot": 3357, "Light Armor Kit": 2304, "Light Leather": 2318, "Light Leather Quiver": 7278, "Linen Bandage": 1251, "Linen Belt": 7026, "Linen Cloth": 2589, "Mageroyal": 785, "Mageweave Bandage": 8544, "Mageweave Cloth": 4338, "Mana Potion": 3827, "Medium Armor Kit": 2313, "Medium Leather": 2319, "Mild Spices": 2678, "Mining Pick": 2901, "Minor Mana Potion": 2455, "Mithril Bar": 3860, "Mithril Casing": 10561, "Mithril Gyro-Shot": 10513, "Mithril Ore": 3858, "Mithril Tube": 10559, "Nightcrawlers": 6530, "Nightscape Boots": 8197, "Nightscape Headband": 8176, "Oil of Immolation": 8956, "Oily Blackmouth": 6358, "Orange Dye": 6261, "Ornate Mithril Helm": 7937, "Peacebloom": 2447, "Plaguebloom": 13466, "Purple Lotus": 8831, "Raptor Flesh": 12184, "Raw Brilliant Smallfish": 6291, "Raw Bristle Whisker Catfish": 6308, "Raw Longjaw Mud Snapper": 6289, "Raw Mithril Head Trout": 8365, "Raw Nightfin Snapper": 13759, "Raw Redgill": 13758, "Raw Rockscale Cod": 6362, "Raw Spotted Yellowtail": 4603, "Raw Sunscale Salmon": 13760, "Red Dye": 2604, "Red Power Crystal": 11186, "Refreshing Spring Water": 159, "Roast Raptor": 12210, "Rockscale Cod": 4594, "Rough Blasting Powder": 4357, "Rough Bronze Leggings": 2865, "Rough Copper Bomb": 4360, "Rough Grinding Stone": 3470, "Rough Sharpening Stone": 2862, "Rough Stone": 2835, "Rugged Armor Kit": 15564, "Rugged Leather": 8170, "Rune Thread": 14341, "Runecloth": 14047, "Runecloth Bandage": 14529, "Runecloth Belt": 13856, "Runecloth Gloves": 13863, "Runed Copper Belt": 2857, "Runed Copper Rod": 6218, "Shiny Bauble": 6529, "Silk Bandage": 6450, "Silk Cloth": 4306, "Silken Thread": 4291, "Silver Ore": 2775, "Silverleaf": 765, "Skinning Knife": 7005, "Small Brilliant Shard": 14343, "Small Egg": 6889, "Small Silk Pack": 4245, "Smoked Bear Meat": 6890, "Solid Blasting Powder": 10505, "Solid Grinding Stone": 7966, "Solid Sharpening Stone": 7964, "Solid Stone": 7912, "Soul Dust": 11083, "Spiced Wolf Meat": 2680, "Spider Sausage": 17222, "Steel Bar": 3859, "Stonescale Eel": 13422, "Strange Dust": 10940, "Stranglekelp": 3820, "Stringy Wolf Meat": 2672, "Strong Flux": 3466, "Sungrass": 8838, "Swiftness Potion": 2459, "Swiftthistle": 2452, "Tangy Clam Meat": 5504, "Thick Armor Kit": 8173, "Thick Leather": 4304, "Thorium Bar": 12359, "Thorium Belt": 12406, "Thorium Ore": 10620, "Thorium Widget": 15994, "Tin Ore": 2771, "Truesilver Bar": 6037, "Truesilver Ore": 7911, "Vision Dust": 11137, "Weak Flux": 2880, "Whirring Bronze Gizmo": 4375, "White Spider Meat": 12205, "Wicked Leather Headband": 15086, "Wild Steelbloom": 3355, "Wildvine": 8153, "Wool Bandage": 3530, "Wool Cloth": 2592};
+const W={"Aquadynamic Fish Attractor": 6533, "Arclight Spanner": 6219, "Arthas' Tears": 8836, "Azure Silk Hood": 7048, "Azure Silk Pants": 7046, "Barbaric Shoulders": 5964, "Bear Meat": 3173, "Big Bear Meat": 3730, "Big Bear Steak": 3726, "Black Dye": 2325, "Black Lotus": 13468, "Black Mageweave Gloves": 10003, "Black Mageweave Headband": 10024, "Black Mageweave Leggings": 9999, "Black Pearl": 7971, "Blacksmith Hammer": 5956, "Blue Dye": 6260, "Blue Sapphire": 12361, "Boar Ribs": 2677, "Boiled Clams": 5525, "Bolt of Linen Cloth": 2996, "Bolt of Mageweave": 4339, "Bolt of Runecloth": 14048, "Bolt of Silk Cloth": 4305, "Bolt of Woolen Cloth": 2997, "Briarthorn": 2450, "Bright Baubles": 6532, "Brilliant Smallfish": 6290, "Bristle Whisker Catfish": 4593, "Bronze Bar": 2841, "Bronze Framework": 4382, "Bronze Tube": 4371, "Bruiseweed": 2453, "Clam Meat": 5503, "Coarse Sharpening Stone": 2863, "Coarse Stone": 2836, "Coarse Thread": 2320, "Copper Bar": 2840, "Copper Chain Belt": 2851, "Copper Modulator": 4363, "Copper Ore": 2770, "Copper Tube": 4361, "Crafted Light Shot": 8067, "Crimson Silk Belt": 7055, "Crimson Silk Pantaloons": 7062, "Crimson Silk Vest": 7058, "Crystal Vial": 8925, "Cured Heavy Hide": 4236, "Cured Medium Hide": 4233, "Cured Thick Hide": 8172, "Dark Leather Cloak": 2316, "Dense Blasting Powder": 15992, "Dense Grinding Stone": 12644, "Dense Sharpening Stone": 12404, "Dense Stone": 12365, "Double-stitched Woolen Shoulders": 4314, "Drakefire Amulet": 16309, "Dreamfoil": 13463, "Dry Pork Ribs": 2687, "Dusky Bracers": 7378, "Dusky Leather Leggings": 7373, "Elixir of Agility": 8949, "Elixir of Minor Defense": 5997, "Elixir of Wisdom": 3383, "Embossed Leather Gloves": 4239, "Empty Vial": 3371, "Essence of Water": 7080, "Expert Fishing - The Bass and You": 16083, "Fadeleaf": 3818, "Feralas Ahi": 16967, "Filet of Redgill": 13930, "Fine Thread": 2321, "Firebloom": 4625, "Firefin Snapper": 6359, "Fishing Pole": 6256, "Goblin Deviled Clams": 5527, "Gold Ore": 2776, "Golden Sansam": 13464, "Golden Scale Bracers": 6040, "Goldthorn": 3821, "Gray Dye": 4340, "Greater Dreamless Sleep Potion": 20002, "Greater Nether Essence": 11175, "Green Dye": 2605, "Green Iron Bracers": 3835, "Gromsblood": 8846, "Guardian Gloves": 5966, "Handful of Copper Bolts": 4359, "Head of Onyxia": 18423, "Heart of Fire": 7077, "Hearthstone": 6948, "Heavy Armor Kit": 4265, "Heavy Blasting Powder": 4377, "Heavy Grinding Stone": 3486, "Heavy Leather": 4234, "Heavy Linen Bandage": 2581, "Heavy Mageweave Bandage": 8545, "Heavy Mithril Boots": 7933, "Heavy Mithril Breastplate": 7930, "Heavy Mithril Shoulder": 7918, "Heavy Scorpid Bracers": 15077, "Heavy Scorpid Scale": 15408, "Heavy Sharpening Stone": 2871, "Heavy Silk Bandage": 6451, "Heavy Silken Thread": 8343, "Heavy Stone": 2838, "Heavy Wool Bandage": 3531, "Herb Baked Egg": 6888, "Hillman's Shoulders": 4251, "Hot Spices": 2692, "Icecap": 13467, "Iron Bar": 3575, "Iron Buckle": 7071, "Iron Grenade": 4390, "Iron Ore": 2772, "Iron Strut": 4387, "Ironweb Spider Silk": 14227, "Khadgar's Whisker": 3358, "Kingsblood": 3356, "Large Radiant Shard": 11178, "Leaded Vial": 3372, "Lesser Astral Essence": 10998, "Lesser Eternal Essence": 16202, "Lesser Magic Essence": 10938, "Lesser Mana Potion": 3385, "Liferoot": 3357, "Light Armor Kit": 2304, "Light Leather": 2318, "Light Leather Quiver": 7278, "Linen Bandage": 1251, "Linen Belt": 7026, "Linen Cloth": 2589, "Longjaw Mud Snapper": 4592, "Mageroyal": 785, "Mageweave Bandage": 8544, "Mageweave Cloth": 4338, "Mana Potion": 3827, "Medium Armor Kit": 2313, "Medium Leather": 2319, "Mild Spices": 2678, "Mining Pick": 2901, "Minor Mana Potion": 2455, "Misty Reed Mahi Mahi": 16970, "Mithril Bar": 3860, "Mithril Casing": 10561, "Mithril Gyro-Shot": 10513, "Mithril Head Trout": 8364, "Mithril Ore": 3858, "Mithril Tube": 10559, "Nightcrawlers": 6530, "Nightfin Soup": 13931, "Nightscape Boots": 8197, "Nightscape Headband": 8176, "Oil of Immolation": 8956, "Oily Blackmouth": 6358, "Orange Dye": 6261, "Ornate Mithril Helm": 7937, "Peacebloom": 2447, "Plaguebloom": 13466, "Poached Sunscale Salmon": 13932, "Purple Lotus": 8831, "Raptor Flesh": 12184, "Raw Brilliant Smallfish": 6291, "Raw Bristle Whisker Catfish": 6308, "Raw Longjaw Mud Snapper": 6289, "Raw Mithril Head Trout": 8365, "Raw Nightfin Snapper": 13759, "Raw Redgill": 13758, "Raw Rockscale Cod": 6362, "Raw Spotted Yellowtail": 4603, "Raw Sunscale Salmon": 13760, "Red Dye": 2604, "Red Power Crystal": 11186, "Refreshing Spring Water": 159, "Roast Raptor": 12210, "Rockscale Cod": 4594, "Rough Blasting Powder": 4357, "Rough Bronze Leggings": 2865, "Rough Copper Bomb": 4360, "Rough Grinding Stone": 3470, "Rough Sharpening Stone": 2862, "Rough Stone": 2835, "Rugged Armor Kit": 15564, "Rugged Leather": 8170, "Rune Thread": 14341, "Runecloth": 14047, "Runecloth Bandage": 14529, "Runecloth Belt": 13856, "Runecloth Gloves": 13863, "Runed Copper Belt": 2857, "Runed Copper Rod": 6218, "Sar'theris Striker": 16968, "Savage Coast Blue Sailfin": 16969, "Shiny Bauble": 6529, "Silk Bandage": 6450, "Silk Cloth": 4306, "Silken Thread": 4291, "Silver Ore": 2775, "Silverleaf": 765, "Skinning Knife": 7005, "Small Brilliant Shard": 14343, "Small Egg": 6889, "Small Silk Pack": 4245, "Smoked Bear Meat": 6890, "Solid Blasting Powder": 10505, "Solid Grinding Stone": 7966, "Solid Sharpening Stone": 7964, "Solid Stone": 7912, "Soul Dust": 11083, "Spiced Wolf Meat": 2680, "Spider Sausage": 17222, "Spotted Yellowtail": 6887, "Steel Bar": 3859, "Stonescale Eel": 13422, "Strange Dust": 10940, "Stranglekelp": 3820, "Stringy Wolf Meat": 2672, "Strong Flux": 3466, "Sungrass": 8838, "Swiftness Potion": 2459, "Swiftthistle": 2452, "Tangy Clam Meat": 5504, "Thick Armor Kit": 8173, "Thick Leather": 4304, "Thorium Bar": 12359, "Thorium Belt": 12406, "Thorium Ore": 10620, "Thorium Widget": 15994, "Tin Ore": 2771, "Truesilver Bar": 6037, "Truesilver Ore": 7911, "Vision Dust": 11137, "Weak Flux": 2880, "Whirring Bronze Gizmo": 4375, "White Spider Meat": 12205, "Wicked Leather Headband": 15086, "Wild Steelbloom": 3355, "Wildvine": 8153, "Wool Bandage": 3530, "Wool Cloth": 2592};
 const WH='https://www.wowhead.com/forever/item=';
 const itm=n=>W[n]?`<a class="wh" href="${WH}${W[n]}" target="_blank" rel="noopener">${n}</a>`:n;
 const WRX=new RegExp('('+Object.keys(W).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![^<]*>)','g');
@@ -434,16 +481,17 @@ g:[["1–100",["Bestias de nivel 1–20","Beasts level 1–20"],["Hasta nivel 20
 t:[["Necesitas un Skinning Knife en las bolsas.","You need a Skinning Knife in your bags."],["Las pieles que consigas son las de Peletería: Light Leather, Medium Leather, Heavy Leather, Thick Leather y Rugged Leather.","Your hides feed Leatherworking: Light Leather, Medium Leather, Heavy Leather, Thick Leather and Rugged Leather."]]},
 {id:'cook',n:['Cocina','Cooking'],ic:'i-cook',k:'Secundaria',par:['Pesca','Fishing'],for:['Comida con beneficio «Bien alimentado». La más barata de todas.','Food with the Well Fed buff. The cheapest of all.'],
 r:[["1–72","Herb Baked Egg",88,"1 Small Egg|1 Mild Spices",ST],["72–80","Spiced Wolf Meat",24,"1 Stringy Wolf Meat|1 Mild Spices"],["80–90","Smoked Bear Meat",12,"1 Bear Meat",SP],["90–115","Boiled Clams",39,"1 Clam Meat|1 Refreshing Spring Water",["Alternativa: 39 × Coyote Steak.","Alternative: 39 × Coyote Steak."]],["115–120","Twice-Spiced Raptor Slice",6,"1 Raptor Flesh|2 Mild Spices",["Necesita receta. Alternativa: Crab Cake.","Needs a recipe. Alternative: Crab Cake."]],["120–150","Dry Pork Ribs",54,"1 Boar Ribs|1 Mild Spices"],["150–165","Big Bear Steak",19,"1 Big Bear Meat|1 Hot Spices",SP],["165–190","Goblin Deviled Clams",39,"1 Tangy Clam Meat|1 Hot Spices"],["190–215","Rockscale Cod",39,"1 Raw Rockscale Cod",SP],["215–240","Roast Raptor",40,"1 Raptor Flesh|1 Hot Spices",SP],["240–265","Spider Sausage",39,"2 White Spider Meat"],["265–290","Filet of Redgill",39,"1 Raw Redgill",["Necesita receta. Alternativa: Spotted Yellowtail.","Needs a recipe. Alternative: Spotted Yellowtail."]],["290–300","Poached Sunscale Salmon",12,"1 Raw Sunscale Salmon",SP]],
-t:[["Combínala con Pesca para hacer la comida casi gratis.","Pair it with Fishing to cook almost for free."]]},
+t:[["Combínala con Pesca: mira la guía Cocina + Pesca para subir las dos a la vez.","Pair it with Fishing: see the Cooking + Fishing guide to level both at once."]]},
 {id:'aid',n:['Primeros auxilios','First Aid'],ic:'i-aid',k:'Secundaria',par:['Cualquiera','Anything'],for:['Vendas y, en Forever, también la poción de sanación menor, cataplasmas y antídotos.','Bandages and, in Forever, also Minor Healing Potion, poultices and anti-venoms.'],
 r:[["1–50","Linen Bandage",61,"1 Linen Cloth",ST],["50–80","Heavy Linen Bandage",46,"2 Linen Cloth"],["80–115","Wool Bandage",49,"1 Wool Cloth"],["115–150","Heavy Wool Bandage",49,"2 Wool Cloth"],["150–191","Silk Bandage",68,"1 Silk Cloth"],["191–210","Heavy Silk Bandage",30,"2 Silk Cloth",MA],["210–240","Mageweave Bandage",42,"1 Mageweave Cloth",MA],["240–260","Heavy Mageweave Bandage",25,"2 Mageweave Cloth"],["260–300","Runecloth Bandage",65,"1 Runecloth"]],
 t:[["Las habilidades 150, 225 y 300 dan un punto de Legado cada una.","Skill 150, 225 and 300 each give a Legacy point."],["Imprescindible para cualquier clase sin sanación.","A must for any class without healing."]]},
+{id:'cf',n:['Cocina + Pesca','Cooking + Fishing'],ic:'i-fish',k:'Secundaria',par:['Cocina y Pesca','Cooking and Fishing'],for:['Sube Pesca y Cocina a la vez: pescas en cada zona lo que luego cocinas. Ninguna de las dos ocupa hueco de profesión principal.','Level Fishing and Cooking together: you fish in each zone what you cook next. Neither one takes a primary profession slot.'],cf:1,t:[]},
 {id:'fish',n:['Pesca','Fishing'],ic:'i-fish',k:'Secundaria',par:['Cocina','Cooking'],for:['Pesca para cocinar y para pociones. Necesitas una caña.','Fish for cooking and potions. You need a fishing pole.'],
-g:[["1–75","Raw Brilliant Smallfish · Raw Longjaw Mud Snapper",["Cualquier agua de las zonas de inicio. Compra la Fishing Pole al instructor.","Any starting-zone water. Buy a Fishing Pole from the trainer."]],["75–150","Raw Bristle Whisker Catfish · Oily Blackmouth",["Páramos, Baldíos y Costa Oscura. Compra el libro de Oficial.","Westfall, Barrens and Darkshore. Buy the Journeyman book."]],["150–225","Raw Rockscale Cod · Raw Mithril Head Trout · Firefin Snapper",["Desolace, Vega de Tuercespina y Marjal Revolcafango. Haz la misión de Nat Pagle para Experto.","Desolace, Stranglethorn and Dustwallow. Do Nat Pagle’s quest for Expert."]],["225–300","Raw Spotted Yellowtail · Raw Redgill · Raw Nightfin Snapper · Raw Sunscale Salmon · Stonescale Eel",["Tanaris, Feralas, Azshara y Cuna del Invierno. Pesca en bancos de peces.","Tanaris, Feralas, Azshara and Winterspring. Fish in schools."]]],
-t:[["Usa cebos para fallar menos: Shiny Bauble (+25) y Nightcrawlers (+50).","Use lures to miss less: Shiny Bauble (+25) and Nightcrawlers (+50)."],["Oily Blackmouth y Firefin Snapper sirven para Alquimia: se venden bien.","Oily Blackmouth and Firefin Snapper are Alchemy reagents and sell well."],["Combínala con Cocina: casi todo lo que pescas se cocina.","Pair it with Cooking: almost everything you catch can be cooked."]]}];
+g:[["1–75","Raw Brilliant Smallfish · Raw Longjaw Mud Snapper",["Horda: lago Stonebull (Mulgore). Alianza: lago al este de Villadorada (Elwynn). El libro de Oficial te lo da cualquier instructor a partir de 50.","Horde: Stonebull Lake (Mulgore). Alliance: lake east of Goldshire (Elwynn). Any trainer teaches Journeyman from 50."]],["75–130","Raw Longjaw Mud Snapper · Raw Bristle Whisker Catfish",["Horda: estanque junto a la casa de subastas de Cima del Trueno. Alianza: canales de Ventormenta.","Horde: pond by the Thunder Bluff auction house. Alliance: Stormwind canals."]],["130–205","Raw Bristle Whisker Catfish · Raw Longjaw Mud Snapper",["Horda: Sierra Espolón junto a Sun Rock Retreat. Alianza: Mystral Lake (Vallefresno). Desde 125 lee el Expert Fishing - The Bass and You.","Horde: Stonetalon near Sun Rock Retreat. Alliance: Mystral Lake (Ashenvale). From 125, read Expert Fishing - The Bass and You."]],["205–255","Raw Mithril Head Trout",["Lagos y ríos interiores de Marjal Revolcafango, nunca el mar. A 225 haz la misión de Nat Pagle para Artesano.","Inland lakes and rivers in Dustwallow Marsh, never the ocean. At 225 do Nat Pagle’s quest for Artisan."]],["255–300","Raw Redgill · Raw Nightfin Snapper · Raw Sunscale Salmon",["Aguas interiores de Feralas desde Camp Mojache o Feathermoon Stronghold. Evita el lago Jademir.","Inland Feralas water from Camp Mojache or Feathermoon Stronghold. Skip Jademir Lake."]]],
+t:[["Cebos: Shiny Bauble (+25, 10 min), Bright Baubles (+75 desde 100) y Aquadynamic Fish Attractor (+100, 5 min). Lleva uno puesto desde 150.","Lures: Shiny Bauble (+25, 10 min), Bright Baubles (+75 from 100) and Aquadynamic Fish Attractor (+100, 5 min). Keep one on from 150."],["En aguas abiertas de Páramos, Bosque de Argénteos y Los Baldíos salen Tightly Sealed Trunks (3–8 %).","Open water in Westfall, Silverpine and the Barrens brings up Tightly Sealed Trunks (3–8%)."],["Oily Blackmouth y Firefin Snapper sirven para Alquimia: se venden bien.","Oily Blackmouth and Firefin Snapper are Alchemy reagents and sell well."],["Mira la guía Cocina + Pesca para subir las dos a la vez.","See the Cooking + Fishing guide to level both at once."]]}];
 const parse=s=>s.split('|').map(x=>{const m=x.match(/^(\d+) (.+)$/);return [+m[1],m[2]]});
 const kc={'Fabricación':'new','Recolección':'','Secundaria':'frost'};
-const SPL={alch:2259,bs:2018,ench:7411,eng:4036,lw:2108,tail:3908,herb:2366,mine:2575,skin:8613,cook:2550,aid:3273,fish:7620};
+const SPL={cf:2550,alch:2259,bs:2018,ench:7411,eng:4036,lw:2108,tail:3908,herb:2366,mine:2575,skin:8613,cook:2550,aid:3273,fish:7620};
 const picon=(id,cls)=>`<a class="picon ${cls||''}" href="https://www.wowhead.com/forever/spell=${SPL[id]}" data-wh-icon-size="large" data-wh-rename-link="false" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"></a>`;
 const GR=[['Fabricación',['Principales de fabricación','Crafting professions']],['Recolección',['Recolección','Gathering']],['Secundaria',['Secundarias','Secondary skills']]];
 const drawPgrid=()=>{$('#pgrid').innerHTML=GR.map(([k,lab])=>`<div style="grid-column:1/-1" class="pgroup">${L(lab)}</div>`+P.filter(p=>p.k==k).map(p=>`<button class="pbtn" data-p="${p.id}" aria-pressed="${store.p==p.id}">${picon(p.id,'nopt')}${ic(p.ic)}${L(p.n)}</button>`).join('')).join('');};
@@ -451,7 +499,8 @@ const showP=id=>{const p=P.find(x=>x.id==id)||P[0];store.p=p.id;save();
 $$('.pbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p.id));
 let body='';
 const tips=`<div><h4>${t('tips')}</h4><ul>${p.t.map(x=>`<li>${lk(L(x))}</li>`).join('')}</ul></div>`;
-if(p.r){const tot={};let crafts=0;
+if(p.cf){body=cfHTML();}
+else if(p.r){const tot={};let crafts=0;
 const rows=p.r.map((x,i)=>{crafts+=x[2];const re=parse(x[3]);re.forEach(([q,n])=>tot[n]=(tot[n]||0)+q*x[2]);const key='p-'+p.id+i;const nt=x[4]?L(x[4]):'';
 return `<li class="cstep"><label><input type="checkbox" data-pk="${key}" ${store.c[key]?'checked':''}><span><b class="rng">${x[0]}</b> ${t('make')} <b class="qty">${x[2]} ×</b> <b>${itm(x[1].replace(' – ',' - '))}</b><small class="per">${t('each')}: ${re.map(([q,n])=>q+' '+itm(n)).join(' + ')}</small><small class="sum">${t('stepTot')}: ${re.map(([q,n])=>`<b>${fmt(q*x[2])}</b> ${itm(n)}`).join(' · ')}</small>${nt?`<small class="nt">${/^(Necesita|Needs)/.test(nt)?`<span class="tag new">${t('special')}</span> `:''}${lk(nt)}</small>`:''}</span></label></li>`}).join('');
 const shop=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
@@ -460,8 +509,32 @@ body=`<div class="shopbox"><div class="shophead"><h4>${ic('i-scroll','ic sm')}${
 <h4>${t('route')}</h4><div class="prog"><div><i style="width:${done/p.r.length*100}%"></i></div><span>${done} ${t('of')} ${p.r.length} ${t('steps')}</span></div><ul class="checks psteps">${rows}</ul>
 <div class="tips">${tips}<p class="note">${t('estNote')}</p></div>`;}
 else body=`<div class="tips" style="margin-top:0"><div><h4>${t('climb')}</h4><div class="tiers">${p.g.map(x=>`<div class="tier"><b>${x[0]}</b><div>${L(x[1]).split(' · ').map(itm).join(' · ')}<small>${lk(L(x[2]))}</small></div></div>`).join('')}</div></div>${tips}</div>`;
-$('#pdetail').innerHTML=`<div class="ptop">${picon(p.id)}${ic(p.ic)}<div><h3>${L(p.n)}</h3><span class="tag ${kc[p.k]}">${L(T.kinds[p.k])}</span><span class="tag">${t('combo')} ${L(p.par)}</span></div></div><p style="margin-top:0">${L(p.for)}</p>${body}`;whRefresh();};
+$('#pdetail').innerHTML=`<div class="ptop">${picon(p.id)}${ic(p.ic)}<div><h3>${L(p.n)}</h3><span class="tag ${kc[p.k]}">${L(T.kinds[p.k])}</span><span class="tag">${t('combo')} ${L(p.par)}</span></div></div><p style="margin-top:0">${L(p.for)}</p>${body}`;whRefresh();reveal();setTimeout(applyWI,800);};
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)showP(b.dataset.p)});
+
+/* Cocina + Pesca */
+const CF=[
+['1–75',['Lago Stonebull (Mulgore)','Stonebull Lake (Mulgore)'],['Lago al este de Villadorada (Elwynn)','Lake east of Goldshire (Elwynn)'],'Raw Brilliant Smallfish · Raw Longjaw Mud Snapper',[['Brilliant Smallfish',45,85],['Longjaw Mud Snapper',90,130]],['Cocina Brilliant Smallfish hasta 85 y pasa a Longjaw Mud Snapper.','Cook Brilliant Smallfish to 85, then switch to Longjaw Mud Snapper.']],
+['75–130',['Estanque de la casa de subastas de Cima del Trueno','Thunder Bluff auction house pond'],['Canales de Ventormenta','Stormwind canals'],'Raw Longjaw Mud Snapper · Raw Bristle Whisker Catfish',[['Longjaw Mud Snapper',90,130]],['Unos 60 Longjaw y 30 Catfish en este tramo: guarda el Catfish.','About 60 Longjaw and 30 Catfish here: save the Catfish.']],
+['130–205',['Sierra Espolón, junto a Sun Rock Retreat','Stonetalon, near Sun Rock Retreat'],['Mystral Lake (Vallefresno)','Mystral Lake (Ashenvale)'],'Raw Bristle Whisker Catfish · Raw Longjaw Mud Snapper',[['Bristle Whisker Catfish',140,180]],['Unos 95 Longjaw y 145 Catfish. Cocina el Catfish hasta 175.','About 95 Longjaw and 145 Catfish. Cook Catfish to 175.']],
+['205–225',['Aguas interiores de Revolcafango (base: Brackenwall Village)','Inland Dustwallow (base: Brackenwall Village)'],['Aguas interiores de Revolcafango (base: Theramore Isle)','Inland Dustwallow (base: Theramore Isle)'],'Raw Mithril Head Trout',[['Rockscale Cod',190,230],['Mithril Head Trout',215,255]],['Cocina Mithril Head Trout hasta 225. Pesca en lagos y ríos, no en el mar.','Cook Mithril Head Trout to 225. Fish lakes and rivers, not the ocean.']],
+['225–255',['Las mismas aguas de Revolcafango','Same Dustwallow water'],['Las mismas aguas de Revolcafango','Same Dustwallow water'],'Raw Mithril Head Trout',[['Mithril Head Trout',215,255]],['Antes, completa la misión de Nat Pagle (abajo) para pasar de 225.','First complete Nat Pagle’s quest (below) to go past 225.']],
+['255–300',['Feralas interior desde Camp Mojache','Inland Feralas from Camp Mojache'],['Feralas interior desde Feathermoon Stronghold','Inland Feralas from Feathermoon Stronghold'],'Raw Redgill · Raw Nightfin Snapper · Raw Sunscale Salmon',[['Filet of Redgill',265,305],['Spotted Yellowtail',265,305],['Nightfin Soup',290,330]],['Nightfin Soup lleva Refreshing Spring Water. El Sunscale Salmon necesita un Iron Oven: véndelo o guárdalo. Evita el lago Jademir.','Nightfin Soup needs Refreshing Spring Water. Sunscale Salmon needs an Iron Oven: sell or keep it. Skip Jademir Lake.']]];
+const CFT={fish:['Pesca','Fishing'],cook:['Cocina','Cooking'],h:['Horda','Horde'],a:['Alianza','Alliance'],y:['amarilla','yellow'],g:['gris','grey'],books:['Libros y rangos de Pesca','Fishing books and ranks'],
+b1:[['Oficial (50)','Journeyman (50)'],['Cualquier instructor de capital. En la ruta: Uthan Stillwater (Mulgore) o Lee Brown (Villadorada).','Any capital trainer. On the route: Uthan Stillwater (Mulgore) or Lee Brown (Goldshire).']],
+b2:[['Experto (125)','Expert (125)'],['Libro Expert Fishing - The Bass and You, de Old Man Heming en Bahía del Botín. Pide nivel 20 y te lleva a 225.','Expert Fishing - The Bass and You from Old Man Heming in Booty Bay. Needs level 20 and takes you to 225.']],
+b3:[['Artesano (225)','Artisan (225)'],['Misión «Nat Pagle, Angler Extreme»: Nat Pagle en Tidefury Cove, Revolcafango (58.4, 60.0). Pide nivel 35.','Quest “Nat Pagle, Angler Extreme”: Nat Pagle at Tidefury Cove, Dustwallow (58.4, 60.0). Needs level 35.']],
+nat:['Misión de Nat Pagle: los 4 peces raros','Nat Pagle quest: the 4 rare fish'],natn:['Solo pican cuando ya tienes la misión: acéptala primero y haz las cuatro zonas en un solo viaje.','They only bite once you have the quest: accept it first and do all four zones in one loop.'],
+lures:['Cebos y campamento','Lures and camp'],route:['Ruta combinada 1–300','Combined route 1–300']};
+const lists_nat=[["Acepta «Nat Pagle, Angler Extreme» en Tidefury Cove (Revolcafango).","Accept “Nat Pagle, Angler Extreme” at Tidefury Cove (Dustwallow)."],["Feralas Ahi — Feralas","Feralas Ahi — Feralas"],["Misty Reed Mahi Mahi — Pantano de las Penas","Misty Reed Mahi Mahi — Swamp of Sorrows"],["Sar'theris Striker — Desolace","Sar'theris Striker — Desolace"],["Savage Coast Blue Sailfin — Vega de Tuercespina","Savage Coast Blue Sailfin — Stranglethorn Vale"],["Entrega los cuatro a Nat Pagle y aprende Artesano.","Hand all four to Nat Pagle and learn Artisan."]];
+const cfHTML=()=>{const done=lists_nat.filter((_,i)=>store.c['nat'+i]).length;return `
+<div class="cf-books">${['b1','b2','b3'].map(k=>`<div><b>${L(CFT[k][0])}</b><span>${lk(L(CFT[k][1]))}</span></div>`).join('')}</div>
+<h4>${L(CFT.route)}</h4>
+${CF.map(r=>`<div class="cf-row"><div class="lvl">${r[0]}</div>
+<div class="cf-col"><h5><span class="wi" data-w="fish" style="width:20px;height:20px"><svg><use href="#i-fish"/></svg></span>${L(CFT.fish)}</h5><p><b>${L(CFT.h)}:</b> ${L(r[1])}</p><p><b>${L(CFT.a)}:</b> ${L(r[2])}</p><div class="fish">${r[3].split(' · ').map(itm).join(' · ')}</div></div>
+<div class="cf-col"><h5><span class="wi" data-w="cook" style="width:20px;height:20px"><svg><use href="#i-cook"/></svg></span>${L(CFT.cook)}</h5>${r[4].map(c=>`<span class="cf-rec">${itm(c[0])} <small>· ${L(CFT.y)} ${c[1]} · ${L(CFT.g)} ${c[2]}</small></span>`).join('')}<p class="note" style="margin-top:6px">${lk(L(r[5]))}</p></div></div>`).join('')}
+<div class="tips"><div class="card"><h4>${L(CFT.nat)}</h4><div class="prog" data-for="nat"><div><i style="width:${done/lists_nat.length*100}%"></i></div><span>${done} ${t('of')} ${lists_nat.length}</span></div><ul class="checks">${lists_nat.map((x,i)=>`<li><label><input type="checkbox" data-k="nat" data-i="${i}" ${store.c['nat'+i]?'checked':''}><span>${lk(L(x))}</span></label></li>`).join('')}</ul><p class="note">${L(CFT.natn)}</p></div>
+<div class="card"><h4>${L(CFT.lures)}</h4><ul><li>${lk(L(["Shiny Bauble: +25 durante 10 minutos.","Shiny Bauble: +25 for 10 minutes."]))}</li><li>${lk(L(["Bright Baubles: +75 durante 10 minutos, desde 100.","Bright Baubles: +75 for 10 minutes, from 100."]))}</li><li>${lk(L(["Aquadynamic Fish Attractor: +100 durante 5 minutos, desde 100.","Aquadynamic Fish Attractor: +100 for 5 minutes, from 100."]))}</li><li>${L(["Fishing Rack: se construye en el campamento desde 140. Su plano lo suelta Gelihast en Cavernas de Brazanegra (≈7 %). Durante una hora pescas peces poco comunes y te da cebos.","Fishing Rack: built at camp from 140. Its blueprint drops from Gelihast in Blackfathom Deeps (≈7%). For an hour you catch uncommon fish and it provides lures."])}</li></ul><p class="note">${L(["Las recetas de pescado se aprenden con objetos de receta; Wowhead indica dónde comprar cada una.","Fish recipes are learned from recipe items; Wowhead shows where to buy each one."])}</p></div></div>`;};
 
 /* Raids */
 const R=[
@@ -500,14 +573,14 @@ b:[[["Fase 1 · 100–65 %","Phase 1 · 100–65%"],["En tierra","Grounded"],3,[
 [["Fase 3 · menos del 40 %","Phase 3 · below 40%"],["En tierra","Grounded"],4,[["a",["Rugido de miedo: Custodia de miedo, tótem de temblor o Rabia rabiosa.","Fear roar: Fear Ward, Tremor Totem or Berserker Rage."]],["a",["Las grietas del suelo entran en erupción: no te quedes encima.","Floor cracks erupt: don’t stand on them."]]]]]}];
 const rl={t:['r-t','tank'],h:['r-h','heal'],d:['r-d','dps'],a:['r-a','all']};
 const drawRaids=()=>{
-$('#raidnav').innerHTML=R.map(r=>`<button data-r="${r.id}" aria-pressed="false">${ic(r.ic)}<span>${r.n}<small>${L(r.s)}</small></span></button>`).join('');
+$('#raidnav').innerHTML=R.map(r=>`<button data-r="${r.id}" aria-pressed="false">${r.id=='ony'?`<span class="wi" data-w="raids" style="width:44px;height:44px">${ic(r.ic)}</span>`:ic(r.ic)}<span>${r.n}<small>${L(r.s)}</small></span></button>`).join('');
 $('#raidview').innerHTML=R.map(r=>`<div class="rpanel" data-r="${r.id}"><div class="rhead"><div><h3>${r.n}</h3><div class="comp">${r.c.map(c=>`<span class="${c[1]}">${L(c[0])}</span>`).join('')}</div><div class="facts">${r.f.map(f=>`<div><b>${L(f[0])}</b>${L(f[1])}</div>`).join('')}</div>${r.note?`<p class="note">${L(r.note)}</p>`:''}</div>${ic(r.ic,'ic lg')}</div>
 ${r.b.map((b,i)=>`<details class="boss"${i==0?' open':''}><summary>${ic(b[2]?(r.id=='ony'?'i-dragon':'i-skull'):'i-key')}<span class="t"><b>${L(b[0])}</b><small>${L(b[1])}</small></span><span class="dots" aria-label="${b[2]||'?'}/5">${[1,2,3,4,5].map(n=>`<i class="${n<=b[2]?'on':''}"></i>`).join('')}</span></summary><div class="body"><ul>${b[3].map(x=>`<li><span class="role ${rl[x[0]][0]}">${t(rl[x[0]][1])}</span>${L(x[1])}</li>`).join('')}</ul></div></details>`).join('')}</div>`).join('');
 $('#legend').innerHTML=`${t('legend')} <span class="role r-t">${t('tank')}</span><span class="role r-h">${t('heal')}</span><span class="role r-d">${t('dps')}</span><span class="role r-a">${t('all')}</span>. ${t('diff')}`;
 showR(store.r);};
 const showR=id=>{const r=R.find(x=>x.id==id)||R[0];store.r=r.id;save();
 $$('#raidnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r.id));
-$$('.rpanel').forEach(p=>p.classList.toggle('hidden',p.dataset.r!=r.id));};
+$$('.rpanel').forEach(p=>p.classList.toggle('hidden',p.dataset.r!=r.id));reveal();};
 $('#raidnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showR(b.dataset.r)});
 
 /* Objetos clave */
@@ -544,8 +617,8 @@ brooch:[["Llega a Amistoso con The Watchers matando bichos dentro de la raid.","
 ["Compra Intricate Filigree a Nelanna Keeneye por 200 o.","Buy Intricate Filigree from Nelanna Keeneye for 200g."],
 ["Forja el Broche de los Guardianes y abre la Vord'anaar Prison.","Forge the Brooch of the Wardens and open the Vord'anaar Prison."]]};
 const drawLists=()=>{for(const k in lists){$('#'+k).innerHTML=lists[k].map((x,i)=>`<li><label><input type="checkbox" data-k="${k}" data-i="${i}" ${store.c[k+i]?'checked':''}><span>${lk(L(x))}</span></label></li>`).join('')+`<li style="border:0;padding-top:10px"><button class="reset-btn" data-reset="${k}">${t('reset')}</button></li>`;}prog();};
-const prog=()=>{for(const k in lists){const n=lists[k].length,d=lists[k].filter((_,i)=>store.c[k+i]).length;const p=$(`.prog[data-for="${k}"]`);p.querySelector('i').style.width=d/n*100+'%';p.querySelector('span').textContent=`${d} ${t('of')} ${n}`;}};
-document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.k){store.c[d.k+d.i]=e.target.checked;save();prog();}if(d.pk){store.c[d.pk]=e.target.checked;save();showP(store.p);}});
+const prog=()=>{for(const k in lists){if(!$(`.prog[data-for="${k}"]`))continue;const n=lists[k].length,d=lists[k].filter((_,i)=>store.c[k+i]).length;const p=$(`.prog[data-for="${k}"]`);p.querySelector('i').style.width=d/n*100+'%';p.querySelector('span').textContent=`${d} ${t('of')} ${n}`;}};
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.k==='nat'){store.c['nat'+d.i]=e.target.checked;save();showP(store.p);return;}if(d.k){store.c[d.k+d.i]=e.target.checked;save();prog();}if(d.pk){store.c[d.pk]=e.target.checked;save();showP(store.p);}});
 document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.reset;if(!k)return;lists[k].forEach((_,i)=>delete store.c[k+i]);save();drawLists();});
 
 /* Reputación */
@@ -573,10 +646,20 @@ drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawR
 if($('#q').value)filter($('#q').value);};
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.lang=lang;save();applyLang();}));
 
+/* Iconos de Wowhead para menú y tarjetas */
+const applyWI=()=>{let ok=0;$$('#whsrc a').forEach(a=>{const k=a.dataset.k;let el=a.querySelector('ins')||a.querySelector('span');let bg='';for(let n=el;n&&n!==a.parentElement;n=n.parentElement){const b=getComputedStyle(n).backgroundImage;if(b&&b!=='none'){bg=b;break;}}if(!bg)return;ok++;bg=bg.replace(/\/(small|medium|tiny)\//,'/large/');$$(`[data-w="${k}"]`).forEach(s=>{s.style.backgroundImage=bg;s.classList.add('got');});});return ok;};
+let wiTries=0;const wiTimer=setInterval(()=>{if(applyWI()>=5||++wiTries>40)clearInterval(wiTimer);},400);
+
+/* Animaciones al estilo Apple */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'}):null;
+const reveal=()=>{applyWI();$$('main h2, main .lead, main .card, .quick a, .keyitems>div, .pbtn, details.boss, .cstep, .rhead, .shopbox, .cf-row, .cf-books>div, .tier').forEach(el=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i,8)*0.05+'s');if(io)io.observe(el);else el.classList.add('in');});};
+const art=$('.hero .art');let tk=false;addEventListener('scroll',()=>{if(tk||!art)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);art.style.transform=`translateY(${y*0.12}px) scale(${1+y/5000})`;tk=false;});},{passive:true});
+const countUp=()=>{$$('.stats b').forEach(b=>{const end=+b.textContent;if(!end)return;const t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});};
+
 /* Pestañas y búsqueda */
 const ids=['inicio','misiones','profesiones','raids','misiones-raid'];
 const cur=()=>{const h=location.hash.slice(1);return ids.includes(h)?h:'inicio'};
-const tabs=()=>{const id=cur();$('#hero').classList.toggle('hidden',id!='inicio');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==id));$$('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash=='#'+id));};
+const tabs=()=>{const id=cur();$('#hero').classList.toggle('hidden',id!='inicio');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==id));$$('.topnav a').forEach(a=>{const on=a.hash=='#'+id;a.toggleAttribute('aria-current',on);a.classList.toggle('active',on);if(on){const n=a.closest('.nav');n.scrollTo({left:a.parentElement.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}});reveal();};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const filter=v=>{const tq=norm(v.trim());let n=0;
 const items=$$('main .card, main details.boss, main .pbtn');
@@ -588,7 +671,7 @@ $('#raidnav').classList.add('hidden');
 $('#nada').hidden=n>0;};
 $('#q').addEventListener('input',e=>filter(e.target.value));
 addEventListener('hashchange',()=>{$('#q').value='';filter('');window.scrollTo(0,0)});
-applyLang();tabs();
+applyLang();tabs();countUp();
 }
 </script>
 </body>
