@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azeroth Eterna — Guía de WoW Forever</title>
+<meta name="claude:search" content="Portal de fans bilingüe (español e inglés) para World of Warcraft Forever: rutas de misiones por nivel, guías de profesiones 1-300, cadenas de misiones de banda, reputación de The Watchers y tácticas de jefes de Barrow Deeps, Hyjal Summit y Onyxia. Tiene botón para cambiar entre español e inglés, iconos dibujados al estilo del juego, buscador, listas de progreso que se marcan y cuenta atrás al reinicio semanal. Estética oscura de bosque nocturno con dorado y brasa, como una wiki o base de datos de MMO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1d18;--bg2:#13261e;--card:#1a3127;--card2:#203a2e;--ink:#efe6d2;--mute:#b5ad98;--gold:#e9c46a;--ember:#ff7a3d;--moss:#7fbf8a;--frost:#8fd0ff;--epic:#c58cff;--line:#2c4a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0 0 .45em;color:var(--gold)}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}h4{font-size:16px;color:var(--ink)}
+a{color:var(--gold)}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.ic{width:44px;height:44px;flex:none;display:block}.ic.lg{width:64px;height:64px}.ic.sm{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>const whTooltips={colorLinks:true,iconizeLinks:true,renameLinks:false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+<style>
+a.wh{color:var(--gold);text-decoration:none;border-bottom:1px dotted #e9c46a66}
+a.wh:hover{border-bottom-color:var(--gold)}
+.keyitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.keyitems div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.keyitems small{color:var(--mute);font-size:14px}
+.pgroup{margin:0 0 6px;font:700 13px 'Alegreya Sans',sans-serif;color:var(--mute);letter-spacing:.02em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".5" stop-color="#8a6420"/><stop offset="1" stop-color="#e9c46a"/></linearGradient>
+<radialGradient id="g-red" cx=".35" cy=".3"><stop offset="0" stop-color="#7a2a14"/><stop offset="1" stop-color="#1e0a06"/></radialGradient>
+<radialGradient id="g-blu" cx=".35" cy=".3"><stop offset="0" stop-color="#1f4f74"/><stop offset="1" stop-color="#07131f"/></radialGradient>
+<radialGradient id="g-grn" cx=".35" cy=".3"><stop offset="0" stop-color="#2f6a3a"/><stop offset="1" stop-color="#08170c"/></radialGradient>
+<radialGradient id="g-pur" cx=".35" cy=".3"><stop offset="0" stop-color="#5a2f80"/><stop offset="1" stop-color="#140820"/></radialGradient>
+<radialGradient id="g-brn" cx=".35" cy=".3"><stop offset="0" stop-color="#6b4a26"/><stop offset="1" stop-color="#1a1007"/></radialGradient>
+<radialGradient id="g-gry" cx=".35" cy=".3"><stop offset="0" stop-color="#4c5458"/><stop offset="1" stop-color="#101315"/></radialGradient>
+</defs>
+<symbol id="frame" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="7" fill="none" stroke="url(#fr)" stroke-width="3"/><rect x="5" y="5" width="54" height="54" rx="4" fill="none" stroke="#000" stroke-opacity=".5"/></symbol>
+<symbol id="i-alch" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-grn)"/><path d="M26 12h12v4h-2v10l12 20c2 5-1 8-6 8H22c-5 0-8-3-6-8l12-20V16h-2z" fill="#cfe9d4" opacity=".25"/><path d="M19 44l9-15h8l9 15c1.5 3 0 6-4 6H23c-4 0-5.5-3-4-6z" fill="#5fe08a"/><circle cx="28" cy="42" r="2.5" fill="#d9ffe4"/><circle cx="36" cy="38" r="1.6" fill="#d9ffe4"/><use href="#frame"/></symbol>
+<symbol id="i-bs" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-red)"/><path d="M12 30h30c6 0 10 2 10 6H40v8h6v6H20v-6h6v-8c-8 0-12-3-14-6z" fill="#9aa3a8"/><path d="M34 10l6 4-8 12-6-4z" fill="#c9a66b"/><rect x="36" y="8" width="14" height="8" rx="2" transform="rotate(34 43 12)" fill="#d7dde0"/><circle cx="22" cy="22" r="2" fill="#ffb347"/><circle cx="18" cy="18" r="1.2" fill="#ffb347"/><use href="#frame"/></symbol>
+<symbol id="i-ench" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-pur)"/><path d="M32 8l5 15 15 2-11 10 3 16-12-8-12 8 3-16-11-10 15-2z" fill="#d9b3ff"/><circle cx="32" cy="30" r="6" fill="#fff" opacity=".85"/><circle cx="14" cy="50" r="2" fill="#d9b3ff"/><circle cx="50" cy="48" r="1.5" fill="#d9b3ff"/><use href="#frame"/></symbol>
+<symbol id="i-eng" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-gry)"/><g fill="#c7a25a"><circle cx="26" cy="34" r="12"/><g transform="translate(26 34)"><rect x="-3" y="-17" width="6" height="34"/><rect x="-3" y="-17" width="6" height="34" transform="rotate(45)"/><rect x="-3" y="-17" width="6" height="34" transform="rotate(90)"/><rect x="-3" y="-17" width="6" height="34" transform="rotate(135)"/></g></g><circle cx="26" cy="34" r="5" fill="#101315"/><g fill="#8e9aa0"><circle cx="45" cy="19" r="7"/><g transform="translate(45 19)"><rect x="-2" y="-10" width="4" height="20"/><rect x="-2" y="-10" width="4" height="20" transform="rotate(60)"/><rect x="-2" y="-10" width="4" height="20" transform="rotate(120)"/></g></g><circle cx="45" cy="19" r="3" fill="#101315"/><use href="#frame"/></symbol>
+<symbol id="i-lw" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-brn)"/><path d="M14 16c6 2 10-2 18-2s12 4 18 2l-2 10c2 6 2 14 0 22-6 2-10 0-16 0s-10 2-16 0c-2-8-2-16 0-22z" fill="#a8743c"/><path d="M20 22l24 0M20 32h24M20 42h24" stroke="#5a3a18" stroke-width="2" stroke-dasharray="3 3"/><use href="#frame"/></symbol>
+<symbol id="i-tail" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-blu)"/><path d="M10 40c10-10 22 6 44-8v14c-16 10-30-6-44 6z" fill="#7fb8e8"/><path d="M48 10L22 46" stroke="#e8e8e8" stroke-width="3" stroke-linecap="round"/><ellipse cx="47" cy="12" rx="2" ry="4" transform="rotate(35 47 12)" fill="none" stroke="#e8e8e8" stroke-width="1.6"/><path d="M47 12c-10 2-18 10-20 22" fill="none" stroke="#ffcf6a" stroke-width="1.4"/><use href="#frame"/></symbol>
+<symbol id="i-herb" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-grn)"/><path d="M32 54V30" stroke="#6fbf5a" stroke-width="3"/><path d="M32 40c-8 0-14-6-14-12 8 0 14 4 14 12zM32 36c8 0 14-6 14-12-8 0-14 4-14 12z" fill="#6fbf5a"/><g fill="#ffd36e"><circle cx="32" cy="18" r="5"/><circle cx="25" cy="14" r="4"/><circle cx="39" cy="14" r="4"/><circle cx="27" cy="22" r="4"/><circle cx="37" cy="22" r="4"/></g><circle cx="32" cy="18" r="3" fill="#ff7a3d"/><use href="#frame"/></symbol>
+<symbol id="i-mine" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-gry)"/><path d="M8 52l18-10 20 2 10 8z" fill="#5a5f63"/><g fill="#d8a05a"><path d="M22 44l6-6 6 4-4 6z"/></g><path d="M14 18c10-8 26-8 36 0-10-2-26-2-36 0z" fill="#b9c0c4"/><path d="M31 16l4 0 2 26-6 0z" fill="#8b5e2e"/><use href="#frame"/></symbol>
+<symbol id="i-skin" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-brn)"/><path d="M12 22c8-6 14 0 20-2s12-6 20 2c-2 4-6 6-4 12 2 8 0 12-6 14-4-4-6-2-10-2s-6-2-10 2c-6-2-8-6-6-14 2-6-2-8-4-12z" fill="#c69c6d"/><path d="M40 8l14 14-4 4-14-14z" fill="#d7dde0"/><use href="#frame"/></symbol>
+<symbol id="i-cook" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-red)"/><ellipse cx="28" cy="38" rx="18" ry="10" fill="#3b3b3b"/><ellipse cx="28" cy="36" rx="15" ry="7" fill="#c46a2c"/><path d="M44 36l14-6" stroke="#6b4a26" stroke-width="4" stroke-linecap="round"/><path d="M22 22c0-4 4-4 4-8M30 22c0-4 4-4 4-8" stroke="#eee" stroke-width="2" fill="none" opacity=".7"/><use href="#frame"/></symbol>
+<symbol id="i-aid" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-red)"/><rect x="12" y="24" width="40" height="18" rx="9" fill="#eee5d0" transform="rotate(-30 32 33)"/><path d="M26 33h12M32 27v12" stroke="#c0392b" stroke-width="4" transform="rotate(-30 32 33)"/><use href="#frame"/></symbol>
+<symbol id="i-fish" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-blu)"/><path d="M10 52L50 10" stroke="#a8743c" stroke-width="3"/><path d="M50 10c4 10 4 20 2 30" stroke="#ddd" stroke-width="1" fill="none"/><path d="M52 40c0 6-6 6-6 2" stroke="#ddd" stroke-width="2" fill="none"/><path d="M14 40c6-6 16-6 22 0-6 6-16 6-22 0zM36 40l6-5v10z" fill="#8fd0ff"/><circle cx="19" cy="39" r="1.5" fill="#07131f"/><use href="#frame"/></symbol>
+<symbol id="i-sword" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-gry)"/><path d="M44 10l10 0 0 10-24 24-10-10z" fill="#d7dde0"/><path d="M16 38l10 10-4 4-10-10z" fill="#e9c46a"/><path d="M14 46l4 4-6 6-4-4z" fill="#8b5e2e"/><use href="#frame"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-brn)"/><rect x="16" y="12" width="32" height="40" rx="3" fill="#e8d8a8"/><rect x="12" y="10" width="40" height="6" rx="3" fill="#b88a4a"/><rect x="12" y="48" width="40" height="6" rx="3" fill="#b88a4a"/><path d="M22 24h20M22 30h20M22 36h14" stroke="#6b4a26" stroke-width="2"/><use href="#frame"/></symbol>
+<symbol id="i-key" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-pur)"/><circle cx="22" cy="24" r="10" fill="none" stroke="#e9c46a" stroke-width="5"/><path d="M29 31l20 20M42 44l-5 5M47 49l-4 4" stroke="#e9c46a" stroke-width="5" stroke-linecap="round"/><use href="#frame"/></symbol>
+<symbol id="i-dragon" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-red)"/><path d="M10 40c6-2 10-10 14-18 4 6 6 10 12 10 6 0 10-8 18-10-4 8-6 14-10 18 4 0 8 2 10 6-8-2-14 2-22 2s-14-6-22-8z" fill="#ffb07a"/><path d="M38 24l6-12 2 10z" fill="#ffb07a"/><circle cx="42" cy="28" r="2" fill="#1e0a06"/><use href="#frame"/></symbol>
+<symbol id="i-tree" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-grn)"/><path d="M29 54c1-10 1-18 3-26 2 8 2 16 3 26z" fill="#4a2e18"/><g fill="#2f7a46"><ellipse cx="32" cy="24" rx="20" ry="10"/><ellipse cx="22" cy="30" rx="10" ry="6"/><ellipse cx="42" cy="30" rx="10" ry="6"/></g><g fill="#ff9d5c"><circle cx="20" cy="24" r="1.6"/><circle cx="40" cy="20" r="1.6"/><circle cx="32" cy="30" r="1.6"/></g><use href="#frame"/></symbol>
+<symbol id="i-cave" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-blu)"/><path d="M8 56c2-20 10-36 24-36s22 16 24 36z" fill="#0b1a26"/><path d="M16 20l4 10 4-12 4 8 4-10 4 10 4-8 4 12 4-10" stroke="#8fd0ff" stroke-width="2" fill="none"/><circle cx="32" cy="44" r="5" fill="#c58cff" opacity=".7"/><use href="#frame"/></symbol>
+<symbol id="i-skull" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-gry)"/><path d="M32 12c-12 0-18 8-18 18 0 6 4 10 6 12v8h24v-8c2-2 6-6 6-12 0-10-6-18-18-18z" fill="#e8dcc0"/><circle cx="25" cy="32" r="5" fill="#101315"/><circle cx="39" cy="32" r="5" fill="#101315"/><path d="M30 40l2-4 2 4z" fill="#101315"/><use href="#frame"/></symbol>
+<symbol id="i-boot" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-brn)"/><path d="M22 10h16v28l14 6c3 2 3 8-2 8H18c-3 0-4-2-4-5l8-9z" fill="#8a5a2c"/><path d="M22 18h16" stroke="#e9c46a" stroke-width="3"/><use href="#frame"/></symbol>
+<symbol id="i-ring" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-blu)"/><circle cx="32" cy="38" r="14" fill="none" stroke="#e9c46a" stroke-width="5"/><path d="M26 22l6-10 6 10-6 6z" fill="#8fd0ff"/><use href="#frame"/></symbol>
+<symbol id="i-staff" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-grn)"/><path d="M20 56L40 18" stroke="#6b4a26" stroke-width="5" stroke-linecap="round"/><path d="M40 18c-6-6-2-12 4-10 6-6 12 0 8 6 6 4 0 12-6 8-2 4-8 2-6-4z" fill="#4fa36a"/><circle cx="44" cy="16" r="4" fill="#ff9d5c"/><use href="#frame"/></symbol>
+<symbol id="i-camp" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-red)"/><path d="M14 46l18-30 18 30z" fill="#8a6a3c"/><path d="M28 46l4-10 4 10z" fill="#1e0a06"/><path d="M26 54l12-6M26 48l12 6" stroke="#6b4a26" stroke-width="3"/><path d="M32 50c-4-4 0-8 0-10 2 3 5 6 0 10z" fill="#ffb347"/><use href="#frame"/></symbol>
+<symbol id="i-gem" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="url(#g-pur)"/><path d="M20 22h24l8 10-20 22-20-22z" fill="#9b5ad6"/><path d="M20 22l12 32 12-32M12 32h40" stroke="#e7cfff" stroke-width="1.5" fill="none"/><use href="#frame"/></symbol>
+</svg>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:#0b1612f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 18px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:Cinzel,serif;font-weight:800;color:var(--gold);font-size:19px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1}
+nav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
+nav a .ic{width:24px;height:24px}
+nav a[aria-current]{background:var(--card);color:var(--gold);box-shadow:inset 0 -2px 0 var(--ember)}
+.tools{display:flex;gap:8px;align-items:center}
+#q{width:100%;max-width:230px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{background:var(--bg2);border:0;padding:0 12px;min-height:44px;cursor:pointer;font-weight:800;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1a1207}
+@media(max-width:760px){.tools{width:100%}#q{max-width:none;flex:1}}
+</style>
+<header><div class="bar">
+<a class="logo" href="#inicio"><svg class="ic sm"><use href="#i-tree"/></svg>Azeroth Eterna</a>
+<nav aria-label="Secciones" data-en-label="Sections">
+<a href="#inicio"><svg class="ic"><use href="#i-scroll"/></svg><span data-en="Home">Inicio</span></a>
+<a href="#misiones"><svg class="ic"><use href="#i-boot"/></svg><span data-en="Quests">Misiones</span></a>
+<a href="#profesiones"><svg class="ic"><use href="#i-bs"/></svg><span data-en="Professions">Profesiones</span></a>
+<a href="#raids"><svg class="ic"><use href="#i-skull"/></svg><span data-en="Raids">Raids</span></a>
+<a href="#misiones-raid"><svg class="ic"><use href="#i-key"/></svg><span data-en="Raid quests">Misiones de raid</span></a>
+</nav>
+<div class="tools">
+<input id="q" type="search" placeholder="Buscar jefe, receta, zona…" data-en-ph="Search boss, recipe, zone…" aria-label="Buscar">
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(circle at 80% 20%,#24503c 0,transparent 55%),linear-gradient(#0b1612,#13261e);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding-block:36px}
+.hero h1{font-size:clamp(34px,5.4vw,56px)}
+.hero p{color:var(--mute);max-width:56ch;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.stats div{background:#0b1612aa;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font:800 28px Cinzel,serif;color:var(--ember)}
+.stats span{font-size:14px;color:var(--mute)}
+.reset{margin-top:14px;display:flex;align-items:center;gap:10px;background:#0b1612aa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.reset b{color:var(--frost);font-size:18px}
+.hero svg.art{width:100%;height:auto;display:block;border-radius:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{order:-1;max-height:250px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="hero"><div class="wrap">
+<div>
+<h1 data-en="Master WoW Forever, from level 1 to the last boss">Domina WoW Forever, del nivel 1 al último jefe</h1>
+<p data-en="Quest routes, 1–300 profession guides, attunement chains and tactics for the three raids open since December 9. All in one place, in English and Spanish.">Rutas de misiones, guías de profesiones del 1 al 300, cadenas de acceso y tácticas de las tres raids abiertas desde el 9 de diciembre. Todo en un solo sitio, en español e inglés.</p>
+<div class="stats">
+<div><b>60</b><span data-en="Level cap">Nivel máximo</span></div>
+<div><b>12</b><span data-en="Professions">Profesiones</span></div>
+<div><b>3</b><span data-en="Open raids">Raids abiertas</span></div>
+<div><b>22</b><span data-en="Raid bosses">Jefes de banda</span></div>
+</div>
+<div class="reset"><svg class="ic sm"><use href="#i-cave"/></svg><span><span data-en="Weekly raid reset (EU, Wednesday 05:00 CET):">Reinicio semanal de raids (UE, miércoles 05:00):</span> <b id="cd">—</b></span></div>
+</div>
+<svg class="art" viewBox="0 0 600 380" role="img" aria-label="Nordrassil, Mount Hyjal">
+<rect width="600" height="380" fill="#0d1d27"/>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="70" r="1"/><circle cx="210" cy="30" r="1.3"/><circle cx="330" cy="60" r="1"/><circle cx="560" cy="150" r="1.2"/><circle cx="90" cy="140" r="1"/><circle cx="380" cy="20" r="1"/></g>
+<circle cx="470" cy="80" r="70" fill="#f6e7bd" opacity=".12"/><circle cx="470" cy="80" r="34" fill="#f6e7bd"/>
+<path d="M150 60c12-4 22 2 30 8 6-6 14-8 22-6-8 2-12 8-14 14 8 2 12 6 14 12-8-4-16-4-22 0-4-6-14-8-22-6 6-4 8-10 4-14-4-2-8-4-12-8z" fill="#2a120c"/>
+<path d="M0 300 L120 170 L190 230 L300 90 L410 220 L480 160 L600 280 V380 H0Z" fill="#1d3a2e"/>
+<path d="M0 330 L90 260 L170 300 L260 230 L360 300 L460 250 L600 320 V380 H0Z" fill="#244a39"/>
+<g fill="#0f1d18"><path d="M290 250 C288 190 295 150 300 115 C305 150 312 190 310 250Z"/><ellipse cx="300" cy="108" rx="100" ry="44"/><ellipse cx="245" cy="124" rx="58" ry="27"/><ellipse cx="356" cy="127" rx="60" ry="27"/><ellipse cx="300" cy="76" rx="62" ry="30"/></g>
+<g fill="#ff7a3d"><circle cx="228" cy="118" r="3"/><circle cx="374" cy="121" r="3"/><circle cx="300" cy="70" r="3"/><circle cx="332" cy="98" r="2"/><circle cx="266" cy="94" r="2"/><circle cx="210" cy="200" r="2"/><circle cx="410" cy="190" r="2"/></g>
+<path d="M0 352 C150 336 260 370 400 350 S560 344 600 352 V380 H0Z" fill="#0f1d18"/>
+<text x="300" y="300" text-anchor="middle" fill="#e9c46a" font-family="Cinzel,serif" font-size="18">Mount Hyjal · Nordrassil</text>
+</svg>
+</div></section>
+
+<style>
+main>section{display:none;padding:36px 0 60px}
+main>section.on{display:block}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card p,.card ul{margin:.3em 0}.card ul{padding-left:1.1em}.card li{margin:.25em 0}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:8px}.head h3{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--bg2);color:var(--moss);margin:0 4px 6px 0}
+.tag.new{color:var(--ember)}.tag.frost{color:var(--frost)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.hidden{display:none!important}
+.sub{margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:26px}
+.quick a{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.quick a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.quick b{display:block;color:var(--gold);font-family:Cinzel,serif}.quick span span{font-size:14px;color:var(--mute)}
+</style>
+<main class="wrap">
+
+<section id="inicio">
+<div class="quick">
+<a href="#misiones"><svg class="ic lg"><use href="#i-boot"/></svg><span><b data-en="Level to 60">Sube al 60</b><span data-en="Zone and dungeon route">Ruta de zonas y mazmorras</span></span></a>
+<a href="#profesiones"><svg class="ic lg"><use href="#i-alch"/></svg><span><b data-en="Professions 1–300">Profesiones 1–300</b><span data-en="Exact crafts and materials">Cantidades exactas y materiales</span></span></a>
+<a href="#raids"><svg class="ic lg"><use href="#i-skull"/></svg><span><b data-en="Boss tactics">Tácticas de jefes</b><span data-en="22 bosses in 3 raids">22 jefes en 3 raids</span></span></a>
+<a href="#misiones-raid"><svg class="ic lg"><use href="#i-key"/></svg><span><b data-en="Attunements and rep">Accesos y reputación</b><span data-en="Onyxia, brooch and Watchers">Onyxia, broche y Watchers</span></span></a>
+</div>
+<h2 data-en="Key items">Objetos clave</h2>
+<p class="lead" data-en="Pass the mouse over any gold link to see its in-game tooltip. They come from the Wowhead database for Forever.">Pasa el ratón por cualquier enlace dorado para ver su ficha del juego. Salen de la base de datos de Wowhead para Forever.</p>
+<div class="keyitems" id="keyitems" style="margin-bottom:30px"></div>
+<h2 data-en="What is WoW Forever">Qué es WoW Forever</h2>
+<p class="lead" data-en="A Blizzard “Classic+”: Azeroth at level 60 with new zones, dungeons and raids, the Skyborne race and systems like Legacy, camping and reagent bags. There is no realm list: you pick a ruleset (Normal, PvP, RP, RP-PvP and, later, Hardcore).">Un «Classic+» de Blizzard: Azeroth al nivel 60 con zonas, mazmorras y raids nuevas, la raza Skyborne y sistemas como el Legado, el campamento y las bolsas de componentes. No hay lista de reinos: eliges un tipo (Normal, JcJ, Rol, Rol-JcJ y, más adelante, Hardcore).</p>
+<div class="grid">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-tree"/></svg><h3 data-en="What’s new">Lo nuevo</h3></div><ul data-en="<li>Over 1,000 new quests and expanded classic zones.</li><li>Zones: Riverglades (33–54), Mount Hyjal (55–60), Shen'dralas and Zephras Isle.</li><li>Dalaran in Alterac and the Darkspear Islands battleground.</li><li>Skyborne race for both factions.</li>"><li>Más de 1.000 misiones nuevas y zonas clásicas ampliadas.</li><li>Zonas: Riverglades (33–54), Monte Hyjal (55–60), Shen'dralas e Isla Zephras.</li><li>Dalaran en Alterac y el campo de batalla Islas Lanza Negra.</li><li>Raza Skyborne para ambas facciones.</li></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-sword"/></svg><h3 data-en="Character milestones">Hitos del personaje</h3></div><ul data-en="<li><b>Level 40:</b> apprentice riding (90g, +60%; first mount free) and dual spec (50g).</li><li><b>Level 60:</b> epic riding (900g, +100%; mounts 200g).</li><li>Legacy points at levels 25, 40 and 60 per class. 65 in total, rewards at 15, 25, 40 and 55.</li>"><li><b>Nivel 40:</b> monta aprendiz (90 o, +60 %; la primera montura es gratis) y doble especialización (50 o).</li><li><b>Nivel 60:</b> monta épica (900 o, +100 %; monturas a 200 o).</li><li>Puntos de Legado a los niveles 25, 40 y 60 de cada clase. Hay 65 en total y premios a los 15, 25, 40 y 55.</li></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="Calendar">Calendario</h3></div><ul data-en="<li><b>Nov 4, 2026:</b> launch.</li><li><b>Dec 9, 2026:</b> Barrow Deeps, Hyjal Summit and Onyxia open.</li><li><b>Winter:</b> Hardcore mode.</li><li><b>Spring 2027:</b> 2 raids, 2 dungeons and a legendary questline.</li><li><b>Summer 2027:</b> revamped iconic raid and profession updates.</li>"><li><b>4 nov 2026:</b> lanzamiento.</li><li><b>9 dic 2026:</b> abren Barrow Deeps, Hyjal Summit y Onyxia.</li><li><b>Invierno:</b> modo Hardcore.</li><li><b>Primavera 2027:</b> 2 raids, 2 mazmorras y cadena legendaria.</li><li><b>Verano 2027:</b> raid icónica renovada y cambios de profesiones.</li></ul></div>
+</div>
+</section>
+
+<style>
+.route{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.lvl{font:800 18px Cinzel,serif;color:var(--ember)}
+.lvlbar{height:6px;background:var(--bg);border-radius:4px;margin-top:6px;overflow:hidden}.lvlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--gold))}
+.step h4{margin:0 0 2px}.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:560px){.step{grid-template-columns:1fr}}
+</style>
+<section id="misiones">
+<h2 data-en="Quest route from 1 to 60">Ruta de misiones del 1 al 60</h2>
+<p class="lead" data-en="New Forever zones are tagged. The rest use Classic level ranges, which Forever may have shifted slightly: if a zone runs dry, move to the next one.">Las zonas nuevas de Forever van marcadas. El resto usa los rangos de Classic, que Forever puede haber movido un poco: si una zona se te queda corta, pasa a la siguiente.</p>
+<div class="route" id="zonas"></div>
+<h3 class="sub"><svg class="ic sm"><use href="#i-cave"/></svg><span data-en="New Forever dungeons">Mazmorras nuevas de Forever</span></h3>
+<div class="grid" id="mazmorras"></div>
+<h3 class="sub"><svg class="ic sm"><use href="#i-camp"/></svg><span data-en="Level 60: weeklies, camping and secrets">Nivel 60: semanales, campamento y secretos</span></h3>
+<div class="grid">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="Weekly quests">Semanales</h3></div><p data-en="Pix Xizzix in Booty Bay offers a weekly at 60: clear max-level dungeons for an Undermine Satchel and high-end reagents. Four rotate: Ancient Elven Curiosities, Blackrock Legal Records, Plague Records and Titan Relics.">Pix Xizzix, en Bahía del Botín, da una semanal al 60: completa mazmorras de nivel máximo y llévate un Undermine Satchel y componentes de alto nivel. Rotan cuatro: Ancient Elven Curiosities, Blackrock Legal Records, Plague Records y Titan Relics.</p></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-camp"/></svg><h3 data-en="Camping">Campamento</h3></div><p data-en="Unlocks around level 5: find the adventurer outside your starting zone’s main hub and start with “The Great Outdoors”. From skill 20, your professions give camping perks, and the best upgrades drop in dungeons. Camp buffs don’t stack with class buffs.">Se desbloquea hacia el nivel 5: busca al aventurero fuera del pueblo principal de tu zona de inicio y empieza con «The Great Outdoors». Desde habilidad 20, tus profesiones dan ventajas al acampar, y las mejores mejoras caen en mazmorras. Sus beneficios no se suman a los de clase.</p></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-gem"/></svg><h3 data-en="Secrets">Secretos</h3></div><ul data-en="<li>Ancient Heirloom and the Night Watchman's Torch.</li><li>Ornate Shackle Key → Mason's Note → Document Box → Alcaz insignia.</li><li>Befouled Water Globe and Traveler's Symbols.</li><li>Scarlet Hearthstone.</li><li>Ta'shkal, a hunter tame.</li>"><li>Ancient Heirloom y la antorcha del vigía nocturno.</li><li>Ornate Shackle Key → Mason's Note → Document Box → insignia de Alcaz.</li><li>Befouled Water Globe y Traveler's Symbols.</li><li>Scarlet Hearthstone.</li><li>Ta'shkal, mascota domesticable para cazadores.</li></ul></div>
+</div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:18px}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;font-size:14px;font-weight:700;transition:border-color .15s,transform .15s}
+.pbtn:hover{transform:translateY(-2px)}
+.pbtn[aria-pressed=true]{border-color:var(--gold);background:var(--card2);color:var(--gold)}
+.pbtn .ic{width:52px;height:52px}
+.pdetail{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ptop{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ptop .ic{width:76px;height:76px}
+.ptop h3{font-size:28px;margin:0}
+.tiers{display:grid;gap:6px}
+.tier{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:8px;background:var(--card)}
+.tier b{color:var(--ember);font-variant-numeric:tabular-nums}
+.tier small{display:block;color:var(--mute)}
+.skillbar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:10px 0 4px}.skillbar i{flex:1}
+.shopbox{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.shophead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.shophead h4{margin:0;color:var(--gold);display:flex;gap:8px;align-items:center}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 18px}
+.shop div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.shop b{color:var(--gold);font-variant-numeric:tabular-nums}
+.cstep .rng{display:inline-block;min-width:76px;color:var(--ember);font-variant-numeric:tabular-nums}
+.cstep .qty{color:var(--gold);font-size:18px}
+.cstep small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.cstep small.sum{color:var(--ink)}.cstep small.sum b{color:var(--moss)}
+.cstep small.nt{font-style:italic}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+</style>
+<section id="profesiones">
+<h2 data-en="Profession guides">Guías de profesiones</h2>
+<p class="lead" data-en="Pick one to see the materials you need from 1 to 300 at the top, then exactly what to craft at each skill range and how many times. Tick off each step as you go.">Elige una y verás arriba todo el material que necesitas del 1 al 300, y debajo qué fabricar en cada tramo y cuántas veces. Marca cada paso según lo completes.</p>
+<div class="pgrid" id="pgrid" role="group"></div>
+<div class="pdetail" id="pdetail"></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="Ranks and trainer">Rangos y entrenador</h3></div><p data-en="Visit your trainer at 75, 150 and 225 to raise your cap.">Vuelve al instructor al llegar a 75, 150 y 225 para subir el tope.</p>
+<div class="skillbar"><i style="background:#6f8a77"></i><i style="background:#7fbf8a"></i><i style="background:#8fd0ff"></i><i style="background:#c58cff"></i></div>
+<p style="font-size:14px;color:var(--mute)" data-en="Apprentice 1–75 · Journeyman 75–150 · Expert 150–225 · Artisan 225–300">Aprendiz 1–75 · Oficial 75–150 · Experto 150–225 · Artesano 225–300</p></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-gem"/></svg><h3>Merchant's Favor</h3></div><p data-en="High-end recipes cost Merchant's Favor and need reputation. Earn it by filling loot crates and handing them in to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).">Las recetas de alto nivel cuestan Merchant's Favor y piden reputación. Se consigue llenando cajas de botín y entregándolas en la Azeroth Commerce Authority (Alianza) o en Durotar Supply and Logistics (Horda).</p></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-herb"/></svg><h3 data-en="Reagent bags">Bolsas de componentes</h3></div><p data-en="They use their own slot and don’t take your 4 bags. Slots: Linen 6 · Light Leather 6 · Woolen 8 · Silk 10 · Mageweave 12 · Runecloth 14 · Mooncloth 18 · Bottomless 20.">Van en una ranura propia, sin ocupar tus 4 bolsas. Huecos: Lino 6 · Cuero ligero 6 · Lana 8 · Seda 10 · Tejido mágico 12 · Tela rúnica 14 · Tela lunar 18 · Sin fondo 20.</p></div>
+</div>
+</section>
+
+<style>
+.raidnav{display:flex;gap:10px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.raidnav button{flex:none;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:800;text-align:left}
+.raidnav button small{display:block;font-weight:500;color:var(--mute)}
+.raidnav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--card2)}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;background:linear-gradient(120deg,var(--card2),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.rhead h3{font-size:30px;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:12px}
+.facts div{background:#0b1612aa;border-radius:8px;padding:8px 10px;font-size:15px}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.comp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.comp span{font-size:14px;padding:3px 10px;border-radius:99px;font-weight:700}
+details.boss{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+details.boss summary{cursor:pointer;list-style:none;padding:10px 14px;min-height:56px;display:flex;gap:12px;align-items:center}
+details.boss summary::-webkit-details-marker{display:none}
+details.boss summary .t{flex:1}
+details.boss summary b{display:block;font-family:Cinzel,serif;color:var(--ink);font-size:17px}
+details.boss summary small{color:var(--mute)}
+details.boss summary .dots{display:flex;gap:3px}
+details.boss summary .dots i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+details.boss summary .dots i.on{background:var(--ember)}
+details.boss[open]{border-color:var(--gold)}
+details.boss .body{padding:2px 16px 16px 70px}
+details.boss ul{margin:0;padding-left:1.1em}
+.role{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.r-t{background:#2b4a6b;color:#bfe0ff}.r-h{background:#2f5a35;color:#c9f5cf}.r-d{background:#6b2b2b;color:#ffd0c0}.r-a{background:#4a3a1a;color:#ffe3a3}
+@media(max-width:560px){details.boss .body{padding-left:16px}.rhead{grid-template-columns:1fr}}
+</style>
+<section id="raids">
+<h2 data-en="Raids and boss guides">Raids y guías de jefes</h2>
+<p class="lead" data-en="All three opened on December 9, with a weekly reset and a single difficulty. They are very new: where a tactic comes from known abilities rather than confirmed kills, we say so.">Las tres abrieron el 9 de diciembre, con reinicio semanal y una sola dificultad. Son muy recientes: donde una táctica sale de las habilidades conocidas y no de muertes confirmadas, lo indicamos.</p>
+<div class="raidnav" id="raidnav" role="group"></div>
+<div id="raidview"></div>
+<p class="note" id="legend"></p>
+</section>
+
+<style>
+.qline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.checks,.card .checks{list-style:none;padding:0;margin:0}
+.checks li{border-bottom:1px solid var(--line)}
+.checks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;cursor:pointer;align-items:start}
+.checks input{width:22px;height:22px;accent-color:var(--ember);margin-top:2px}
+.checks input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:#ffffff55}
+.prog{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:14px;color:var(--mute)}
+.prog div{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));transition:width .3s}
+.rep{display:grid;gap:6px;margin:10px 0}
+.rep div{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.rep span{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.rep span i{display:block;height:100%}
+.calc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.calc input{width:130px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.calc output{color:var(--gold);font-weight:700}
+.reset-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--mute);font-size:14px}
+</style>
+<section id="misiones-raid">
+<h2 data-en="Raid quests and attunements">Misiones de raid y accesos</h2>
+<p class="lead" data-en="Barrow Deeps and Hyjal Summit have no attunement: you walk in at 60. Onyxia does: every player needs the Drakefire Amulet in their bags. Tick off the steps as you go: your progress is saved in this browser.">Barrow Deeps y Hyjal Summit no tienen misión de acceso: entras al 60. Onyxia sí: cada jugador necesita el Amuleto Fuego de Draco en las bolsas. Marca los pasos según avanzas: tu progreso se guarda en este navegador.</p>
+
+<h3 class="sub"><svg class="ic sm"><use href="#i-dragon"/></svg><span data-en="Onyxia attunement: Drakefire Amulet">Acceso a Onyxia: Amuleto Fuego de Draco</span></h3>
+<div class="qline">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-dragon"/></svg><div><h3 data-en="Alliance">Alianza</h3><small style="color:var(--mute)" data-en="Starts at level 48, Burning Steppes">Empieza a nivel 48, Estepas Ardientes</small></div></div><div class="prog" data-for="ali"><div><i></i></div><span></span></div><ul class="checks" id="ali"></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-dragon"/></svg><div><h3 data-en="Horde">Horda</h3><small style="color:var(--mute)" data-en="Starts at level 55, Kargath (Badlands)">Empieza a nivel 55, Kargath (Tierras Inhóspitas)</small></div></div><div class="prog" data-for="hor"><div><i></i></div><span></span></div><ul class="checks" id="hor"></ul></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-key"/></svg><h3 data-en="Seal of Ascension (UBRS)">Sello de Ascensión (UBRS)</h3></div><p data-en="The Upper Blackrock Spire door only needs <b>one</b> group member with the seal. The chain starts with the Unadorned Seal from Lower Blackrock Spire. As Horde, do it alongside “Warlord's Command”: same three bosses.">La puerta de Cumbre de Roca Negra solo pide que <b>un</b> jugador del grupo lleve el sello. La cadena empieza con el Unadorned Seal que cae en la parte baja (LBRS). Si eres Horda, hazla a la vez que «Warlord's Command»: son los mismos tres jefes.</p></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-skull"/></svg><h3 data-en="Mistakes that waste the most time">Errores que más tiempo hacen perder</h3></div><ul data-en="<li>Accepting “Jail Break!” without a group: it can’t be shared and fails if Windsor dies.</li><li>Skipping dialogue (Goretooth's letter, “What the Wind Carries”).</li><li>Equipping the Draconic amulet outside Emberstrife's den.</li><li>Giving up on Rexxar: he only shows on the minimap up close.</li><li>Leaving the <a class='wh' href='https://www.wowhead.com/forever/item=16309' target='_blank' rel='noopener'>Drakefire Amulet</a> in the bank: it must be in your bags.</li>"><li>Aceptar «Jail Break!» sin grupo: no se comparte y falla si muere Windsor.</li><li>Saltarse diálogos (la carta de Goretooth, «What the Wind Carries»).</li><li>Equiparse el amuleto dracónico fuera de la guarida de Emberstrife.</li><li>Rendirse buscando a Rexxar: solo sale en el minimapa de cerca.</li><li>Dejar el <a class="wh" href="https://www.wowhead.com/forever/item=16309" target="_blank" rel="noopener">Drakefire Amulet</a> en el banco: tiene que ir en las bolsas.</li></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-ring"/></svg><h3 data-en="After killing Onyxia">Tras matar a Onyxia</h3></div><p data-en="In Classic, her head is turned in at your faction’s capital: you choose a ring, neck or trinket and everyone nearby gets an attack buff. Check that Forever keeps it before counting on it.">En Classic, su cabeza se entrega en la ciudad de tu facción: da un anillo, collar o talismán a elegir y un beneficio de ataque para todos los que estén cerca. Comprueba que Forever lo mantiene antes de contar con ello.</p></div>
+</div>
+
+<h3 class="sub"><svg class="ic sm"><use href="#i-cave"/></svg><span data-en="Barrow Deeps: The Watchers and the Brooch of the Wardens">Barrow Deeps: The Watchers y el Broche de los Guardianes</span></h3>
+<div class="qline">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-gem"/></svg><div><h3 data-en="Open the prison door">Abrir la puerta de la prisión</h3><small style="color:var(--mute)" data-en="The last 3 bosses, in the Vord'anaar Prison">Los 3 últimos jefes, en la Vord'anaar Prison</small></div></div><div class="prog" data-for="brooch"><div><i></i></div><span></span></div><ul class="checks" id="brooch"></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-ring"/></svg><h3 data-en="The Watchers reputation">Reputación con The Watchers</h3></div>
+<div class="rep" id="repbars"></div>
+<ul data-en="<li><b>Raid trash:</b> 5 to 40 per kill, only up to Friendly.</li><li><b>Bosses:</b> reputation on every kill, up to Exalted.</li><li><b>Unsullied Owl Statuette:</b> 1,500 reputation and 45 silver. Drops roughly once every nine trash kills, mostly from Fungal Brutes and Spectral Wildkin.</li>"><li><b>Bichos de la raid:</b> de 5 a 40 por muerte, solo hasta Amistoso.</li><li><b>Jefes:</b> dan reputación en cada muerte, hasta Exaltado.</li><li><b>Unsullied Owl Statuette:</b> 1.500 de reputación y 45 de plata. Sale más o menos una de cada nueve muertes de bichos, sobre todo de Fungal Brutes y Spectral Wildkin.</li></ul>
+<div class="calc"><label for="myrep" data-en="Your total reputation:">Tu reputación total:</label><input id="myrep" type="number" inputmode="numeric" min="0" max="42000" placeholder="4500"><output id="repout" for="myrep"></output></div>
+<p class="note" data-en="Nelanna Keeneye (quartermaster, 52.8, 40.4) and Thera Duskwhisper (52.9, 40.4) are at the Watchers camp in Winterspring, west of Everlook.">Nelanna Keeneye (intendente, 52.8, 40.4) y Thera Duskwhisper (52.9, 40.4) están en el campamento de los Watchers, en Cuna del Invierno, al oeste de Everlook.</p></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-ring"/></svg><h3 data-en="The Watchers rewards">Recompensas de The Watchers</h3></div><ul data-en="<li>16 rings: one per role (melee, casters, healers and tanks) at Friendly, Honored, Revered and Exalted. You can only wear one.</li><li>“A Ring of Gems” (Friendly): hand in 8 Enchanted Thorium Bars and pick your first ring.</li><li>Nelanna's Enchanted Jewel (Honored) upgrades the rings.</li><li>Exalted: Gray Warden Saber mount for 180g, account-wide.</li>"><li>16 anillos: uno por rol (cuerpo a cuerpo, lanzadores, sanadores y tanques) en Amistoso, Honorable, Venerado y Exaltado. Solo puedes llevar uno.</li><li>«A Ring of Gems» (Amistoso): entrega 8 Enchanted Thorium Bars y elige tu primer anillo.</li><li>Nelanna's Enchanted Jewel (Honorable) mejora los anillos.</li><li>Exaltado: montura Gray Warden Saber por 180 o, para toda la cuenta.</li></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-staff"/></svg><h3 data-en="Legendary: Taldramir">Legendaria: Taldramir</h3></div><p data-en="Healer staff for priests, shamans and druids. Datamined steps run through Hyjal Summit (Nythus and Sylvestris Dusksong), Un'Goro and the Cenarion Circle, and ask for materials from every crafting profession.">Bastón de sanador para sacerdotes, chamanes y druidas. Según los datos extraídos del juego, la cadena pasa por Hyjal Summit (Nythus y Sylvestris Dusksong), Un'Goro y el Círculo Cenarion, y pide recursos de todas las profesiones de fabricación.</p><p data-en="<span class='tag new'>Unconfirmed</span> The roadmap’s legendary questline is planned for spring 2027. For now, clearing Hyjal Summit weekly is all you can get ahead on."><span class="tag new">Sin confirmar</span> La cadena legendaria del calendario está prevista para la primavera de 2027. De momento, despejar Hyjal Summit cada semana es lo único que puedes adelantar.</p></div>
+</div>
+</section>
+<p class="note" id="nada" hidden data-en="No results for that search.">No hay resultados para esa búsqueda.</p>
+</main>
+
+<style>
+footer{background:#0b1612;border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><svg class="ic"><use href="#i-tree"/></svg><p style="margin:0" data-en="<b style='color:var(--gold)'>Azeroth Eterna</b> · Fan guide to World of Warcraft: Forever, not affiliated with Blizzard Entertainment. Icons drawn for this site. Data checked on December 13, 2026."><b style="color:var(--gold)">Azeroth Eterna</b> · Guía de fans de World of Warcraft: Forever, sin relación con Blizzard Entertainment. Iconos dibujados para esta web. Datos revisados el 13 de diciembre de 2026.</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=(id,c='ic')=>`<svg class="${c}"><use href="#${id}"/></svg>`;
+let store={};try{store=JSON.parse(localStorage.getItem('ae-v2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ae-v2',JSON.stringify(store))}catch(e){}};
+store.c=store.c||{};
+let lang=store.lang||((navigator.language||'es').startsWith('es')?'es':'en');
+const L=x=>Array.isArray(x)?x[lang=='en'?1:0]:x;
+const fmt=n=>n.toLocaleString(lang=='en'?'en-US':'es-ES');
+const W={"Arclight Spanner": 6219, "Arthas' Tears": 8836, "Azure Silk Hood": 7048, "Azure Silk Pants": 7046, "Barbaric Shoulders": 5964, "Bear Meat": 3173, "Big Bear Meat": 3730, "Big Bear Steak": 3726, "Black Dye": 2325, "Black Lotus": 13468, "Black Mageweave Gloves": 10003, "Black Mageweave Headband": 10024, "Black Mageweave Leggings": 9999, "Black Pearl": 7971, "Blacksmith Hammer": 5956, "Blue Dye": 6260, "Blue Sapphire": 12361, "Boar Ribs": 2677, "Boiled Clams": 5525, "Bolt of Linen Cloth": 2996, "Bolt of Mageweave": 4339, "Bolt of Runecloth": 14048, "Bolt of Silk Cloth": 4305, "Bolt of Woolen Cloth": 2997, "Briarthorn": 2450, "Bronze Bar": 2841, "Bronze Framework": 4382, "Bronze Tube": 4371, "Bruiseweed": 2453, "Clam Meat": 5503, "Coarse Sharpening Stone": 2863, "Coarse Stone": 2836, "Coarse Thread": 2320, "Copper Bar": 2840, "Copper Chain Belt": 2851, "Copper Modulator": 4363, "Copper Ore": 2770, "Copper Tube": 4361, "Crafted Light Shot": 8067, "Crimson Silk Belt": 7055, "Crimson Silk Pantaloons": 7062, "Crimson Silk Vest": 7058, "Crystal Vial": 8925, "Cured Heavy Hide": 4236, "Cured Medium Hide": 4233, "Cured Thick Hide": 8172, "Dark Leather Cloak": 2316, "Dense Blasting Powder": 15992, "Dense Grinding Stone": 12644, "Dense Sharpening Stone": 12404, "Dense Stone": 12365, "Double-stitched Woolen Shoulders": 4314, "Drakefire Amulet": 16309, "Dreamfoil": 13463, "Dry Pork Ribs": 2687, "Dusky Bracers": 7378, "Dusky Leather Leggings": 7373, "Elixir of Agility": 8949, "Elixir of Minor Defense": 5997, "Elixir of Wisdom": 3383, "Embossed Leather Gloves": 4239, "Empty Vial": 3371, "Essence of Water": 7080, "Fadeleaf": 3818, "Filet of Redgill": 13930, "Fine Thread": 2321, "Firebloom": 4625, "Firefin Snapper": 6359, "Fishing Pole": 6256, "Goblin Deviled Clams": 5527, "Gold Ore": 2776, "Golden Sansam": 13464, "Golden Scale Bracers": 6040, "Goldthorn": 3821, "Gray Dye": 4340, "Greater Dreamless Sleep Potion": 20002, "Greater Nether Essence": 11175, "Green Dye": 2605, "Green Iron Bracers": 3835, "Gromsblood": 8846, "Guardian Gloves": 5966, "Handful of Copper Bolts": 4359, "Heart of Fire": 7077, "Heavy Armor Kit": 4265, "Heavy Blasting Powder": 4377, "Heavy Grinding Stone": 3486, "Heavy Leather": 4234, "Heavy Linen Bandage": 2581, "Heavy Mageweave Bandage": 8545, "Heavy Mithril Boots": 7933, "Heavy Mithril Breastplate": 7930, "Heavy Mithril Shoulder": 7918, "Heavy Scorpid Bracers": 15077, "Heavy Scorpid Scale": 15408, "Heavy Sharpening Stone": 2871, "Heavy Silk Bandage": 6451, "Heavy Silken Thread": 8343, "Heavy Stone": 2838, "Heavy Wool Bandage": 3531, "Herb Baked Egg": 6888, "Hillman's Shoulders": 4251, "Hot Spices": 2692, "Icecap": 13467, "Iron Bar": 3575, "Iron Buckle": 7071, "Iron Grenade": 4390, "Iron Ore": 2772, "Iron Strut": 4387, "Ironweb Spider Silk": 14227, "Khadgar's Whisker": 3358, "Kingsblood": 3356, "Large Radiant Shard": 11178, "Leaded Vial": 3372, "Lesser Astral Essence": 10998, "Lesser Eternal Essence": 16202, "Lesser Magic Essence": 10938, "Lesser Mana Potion": 3385, "Liferoot": 3357, "Light Armor Kit": 2304, "Light Leather": 2318, "Light Leather Quiver": 7278, "Linen Bandage": 1251, "Linen Belt": 7026, "Linen Cloth": 2589, "Mageroyal": 785, "Mageweave Bandage": 8544, "Mageweave Cloth": 4338, "Mana Potion": 3827, "Medium Armor Kit": 2313, "Medium Leather": 2319, "Mild Spices": 2678, "Mining Pick": 2901, "Minor Mana Potion": 2455, "Mithril Bar": 3860, "Mithril Casing": 10561, "Mithril Gyro-Shot": 10513, "Mithril Ore": 3858, "Mithril Tube": 10559, "Nightcrawlers": 6530, "Nightscape Boots": 8197, "Nightscape Headband": 8176, "Oil of Immolation": 8956, "Oily Blackmouth": 6358, "Orange Dye": 6261, "Ornate Mithril Helm": 7937, "Peacebloom": 2447, "Plaguebloom": 13466, "Purple Lotus": 8831, "Raptor Flesh": 12184, "Raw Brilliant Smallfish": 6291, "Raw Bristle Whisker Catfish": 6308, "Raw Longjaw Mud Snapper": 6289, "Raw Mithril Head Trout": 8365, "Raw Nightfin Snapper": 13759, "Raw Redgill": 13758, "Raw Rockscale Cod": 6362, "Raw Spotted Yellowtail": 4603, "Raw Sunscale Salmon": 13760, "Red Dye": 2604, "Red Power Crystal": 11186, "Refreshing Spring Water": 159, "Roast Raptor": 12210, "Rockscale Cod": 4594, "Rough Blasting Powder": 4357, "Rough Bronze Leggings": 2865, "Rough Copper Bomb": 4360, "Rough Grinding Stone": 3470, "Rough Sharpening Stone": 2862, "Rough Stone": 2835, "Rugged Armor Kit": 15564, "Rugged Leather": 8170, "Rune Thread": 14341, "Runecloth": 14047, "Runecloth Bandage": 14529, "Runecloth Belt": 13856, "Runecloth Gloves": 13863, "Runed Copper Belt": 2857, "Runed Copper Rod": 6218, "Shiny Bauble": 6529, "Silk Bandage": 6450, "Silk Cloth": 4306, "Silken Thread": 4291, "Silver Ore": 2775, "Silverleaf": 765, "Skinning Knife": 7005, "Small Brilliant Shard": 14343, "Small Egg": 6889, "Small Silk Pack": 4245, "Smoked Bear Meat": 6890, "Solid Blasting Powder": 10505, "Solid Grinding Stone": 7966, "Solid Sharpening Stone": 7964, "Solid Stone": 7912, "Soul Dust": 11083, "Spiced Wolf Meat": 2680, "Spider Sausage": 17222, "Steel Bar": 3859, "Stonescale Eel": 13422, "Strange Dust": 10940, "Stranglekelp": 3820, "Stringy Wolf Meat": 2672, "Strong Flux": 3466, "Sungrass": 8838, "Swiftness Potion": 2459, "Swiftthistle": 2452, "Tangy Clam Meat": 5504, "Thick Armor Kit": 8173, "Thick Leather": 4304, "Thorium Bar": 12359, "Thorium Belt": 12406, "Thorium Ore": 10620, "Thorium Widget": 15994, "Tin Ore": 2771, "Truesilver Bar": 6037, "Truesilver Ore": 7911, "Vision Dust": 11137, "Weak Flux": 2880, "Whirring Bronze Gizmo": 4375, "White Spider Meat": 12205, "Wicked Leather Headband": 15086, "Wild Steelbloom": 3355, "Wildvine": 8153, "Wool Bandage": 3530, "Wool Cloth": 2592};
+const WH='https://www.wowhead.com/forever/item=';
+const itm=n=>W[n]?`<a class="wh" href="${WH}${W[n]}" target="_blank" rel="noopener">${n}</a>`:n;
+const WRX=new RegExp('('+Object.keys(W).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![^<]*>)','g');
+const lk=s=>s.replace(WRX,m=>itm(m));
+let whT=0;const whRefresh=()=>{clearTimeout(whT);whT=setTimeout(()=>{try{if(window.WH&&WH.Tooltips&&WH.Tooltips.refreshLinks)WH.Tooltips.refreshLinks();else if(window.$WowheadPower)$WowheadPower.refreshLinks();}catch(e){}},50);};
+
+/* Textos de interfaz */
+const T={new:['Nueva','New'],lvl:['Nivel','Level'],combo:['Combina con','Pairs with'],route:['Ruta paso a paso','Step-by-step route'],crafts:['fabricaciones','crafts'],about:['unas','about'],
+make:['Haz','Make'],each:['Cada una','Each'],stepTot:['Total del paso','Step total'],steps:['pasos','steps'],of:['de','of'],shop:['Lista de la compra 1–300','Shopping list 1–300'],
+shopNote:['Todo el material de la ruta completa. Los rollos y piedras intermedios los fabricas tú.','All materials for the full route. Intermediate bolts and stones are crafted by you.'],
+tips:['Consejos','Tips'],climb:['Ruta de subida','Leveling route'],special:['Receta especial','Special recipe'],
+estNote:['Cantidades estimadas para WoW Forever: algunas fabricaciones pueden no darte punto, compra un poco de más. Si el instructor ya te enseña la receta del paso siguiente, cámbiate antes.','Estimated amounts for WoW Forever: some crafts may not give a point, so buy a little extra. If your trainer already teaches the next step’s recipe, switch early.'],
+reset:['Reiniciar lista','Reset list'],legend:['Roles:','Roles:'],diff:['Los cuadros naranjas indican la dificultad estimada.','Orange squares show estimated difficulty.'],
+tank:['TANQUE','TANK'],heal:['SANADOR','HEALER'],dps:['DPS','DPS'],all:['TODOS','ALL'],exalted:['¡Exaltado!','Exalted!'],forr:['para','to'],statues:['estatuillas','statuettes'],
+kinds:{'Fabricación':['Fabricación','Crafting'],'Recolección':['Recolección','Gathering'],'Secundaria':['Secundaria','Secondary']}};
+const t=k=>L(T[k]);
+
+/* Zonas */
+const zonas=[[1,10,["Zonas de inicio","Starting zones"],["Bosque de Elwynn, Dun Morogh, Teldrassil, Durotar, Mulgore, Claros de Tirisfal. Aprende aquí tus profesiones: hay instructores y nodos.","Elwynn Forest, Dun Morogh, Teldrassil, Durotar, Mulgore, Tirisfal Glades. Learn your professions here: trainers and nodes are close by."]],
+[10,20,["Primeros viajes","First journeys"],["Páramos de Poniente, Loch Modan, Costa Oscura, Los Baldíos, Bosque de Argénteos. Hall of Thanes y Ruins of Lordaeron son las primeras mazmorras nuevas.","Westfall, Loch Modan, Darkshore, The Barrens, Silverpine Forest. Hall of Thanes and Ruins of Lordaeron are the first new dungeons."]],
+[18,30,["Zona media baja","Lower mid zones"],["Montañas Crestagrana, Vallefresno, Bosque del Ocaso, Los Humedales, Laderas de Trabalomas. A los 26–35: Excavation Site y City of Dalaran.","Redridge Mountains, Ashenvale, Duskwood, Wetlands, Hillsbrad Foothills. At 26–35: Excavation Site and City of Dalaran."]],
+[30,45,["Zona media","Mid zones"],["Mil Agujas, Arathi, Desolace, Vega de Tuercespina, Marjal Revolcafango, Tierras Inhóspitas.","Thousand Needles, Arathi Highlands, Desolace, Stranglethorn Vale, Dustwallow Marsh, Badlands."]],
+[33,54,["Riverglades","Riverglades"],["Zona nueva de Forever, la más larga de la subida. Aquí está Krol'dok Stronghold (40–47).","New Forever zone and the longest of the climb. Home to Krol'dok Stronghold (40–47)."],1],
+[45,55,["Zona alta","Upper zones"],["Feralas, Tanaris, Tierras del Interior, Azshara, Frondavil, Cráter de Un'Goro. Alcaz Prison en Revolcafango (48–55).","Feralas, Tanaris, The Hinterlands, Azshara, Felwood, Un'Goro Crater. Alcaz Prison in Dustwallow (48–55)."]],
+[50,60,["Recta final","Final stretch"],["Estepas Ardientes, Tierras de la Peste, Cuna del Invierno, Silithus. Empieza aquí la cadena de Onyxia.","Burning Steppes, Plaguelands, Winterspring, Silithus. Start the Onyxia chain here."]],
+[55,60,["Monte Hyjal","Mount Hyjal"],["Zona nueva de Forever. Aquí están Barrow Deeps, Hyjal Summit y las misiones de The Watchers.","New Forever zone. Home to Barrow Deeps, Hyjal Summit and The Watchers quests."],1]];
+const mz=[["Hall of Thanes","13–20",["Forjaz","Ironforge"]],["Ruins of Lordaeron","15–22",["Entrañas","Undercity"]],["Excavation Site: Wetlands","26–33",["Los Humedales","Wetlands"]],["City of Dalaran","28–35",["Montañas de Alterac","Alterac Mountains"]],["The Drowned City","35–42",["Vega de Tuercespina","Stranglethorn Vale"]],["Krol'dok Stronghold","40–47",["Riverglades","Riverglades"]],["Alcaz Prison","48–55",["Marjal Revolcafango","Dustwallow Marsh"]],["Blackmaw Hold","55–60",["Azshara · da paso a Barrow Deeps","Azshara · leads into Barrow Deeps"]],["Shaper's Terrace","58–60",["Cráter de Un'Goro","Un'Goro Crater"]]];
+const drawZones=()=>{
+$('#zonas').innerHTML=zonas.map(z=>`<div class="step card"><div><div class="lvl">${z[0]}–${z[1]}</div><div class="lvlbar"><i style="margin-left:${z[0]/60*100}%;width:${(z[1]-z[0])/60*100}%"></i></div></div><div><h4>${L(z[2])} ${z[4]?`<span class="tag new">${t('new')}</span>`:''}</h4><p>${L(z[3])}</p></div></div>`).join('');
+$('#mazmorras').innerHTML=mz.map(m=>`<div class="card"><div class="head">${ic('i-cave')}<div><h3 style="font-size:17px">${m[0]}</h3><span class="tag frost">${t('lvl')} ${m[1]}</span></div></div><p>${L(m[2])}</p></div>`).join('');};
+
+/* Profesiones */
+const SP=["Necesita receta.","Needs a recipe."],PL=["Necesita planos.","Needs plans."],FO=["Necesita fórmula.","Needs a formula."],PA=["Necesita patrón.","Needs a pattern."],SC=["Necesita esquema.","Needs a schematic."],MA=["Necesita manual.","Needs a manual."],ST=["La conoces desde el principio.","Known from the start."];
+const P=[
+{id:'alch',n:['Alquimia','Alchemy'],ic:'i-alch',k:'Fabricación',par:['Herboristería','Herbalism'],for:['Pociones y frascos para toda la raid. De las más baratas de subir.','Potions and flasks for the whole raid. One of the cheapest to level.'],
+r:[["1–65","Elixir of Minor Defense",66,"1 Silverleaf|1 Peacebloom|1 Empty Vial",ST],
+["65–90","Minor Mana Potion",40,"1 Mageroyal|1 Peacebloom|1 Empty Vial"],
+["90–120","Swiftness Potion",54,"1 Swiftthistle|1 Briarthorn|1 Empty Vial",["Necesita receta. Si no la tienes: 75 × Lesser Discolored Healing Potion.","Needs a recipe. Without it: 75 × Lesser Discolored Healing Potion."]],
+["120–145","Elixir of Wisdom",39,"1 Mageroyal|2 Briarthorn|1 Empty Vial"],
+["145–155","Lesser Mana Potion",13,"1 Mageroyal|1 Stranglekelp|1 Empty Vial"],
+["155–180","Elixir of Lesser Defense",39,"1 Wild Steelbloom|1 Stranglekelp|1 Leaded Vial"],
+["180–205","Mana Potion",39,"1 Stranglekelp|1 Kingsblood|1 Leaded Vial"],
+["205–220","Elixir of Agility",19,"1 Stranglekelp|1 Goldthorn|1 Leaded Vial"],
+["220–245","Oil of Immolation",40,"1 Firebloom|1 Goldthorn|1 Crystal Vial"],
+["245–265","Draught of Detect Undead",28,"1 Arthas' Tears|1 Crystal Vial",["Alternativa: Dreamless Sleep Potion (3 Purple Lotus).","Alternative: Dreamless Sleep Potion (3 Purple Lotus)."]],
+["265–292","Draught of Detect Demon",44,"2 Gromsblood|1 Crystal Vial",["Alternativa: 87 × Elixir of Greater Agility.","Alternative: 87 × Elixir of Greater Agility."]],
+["292–300","Greater Dreamless Sleep Potion",10,"2 Dreamfoil|1 Golden Sansam|1 Crystal Vial",["Necesita receta. Alternativa: Mageblood Elixir (también con receta).","Needs a recipe. Alternative: Mageblood Elixir (also a recipe)."]]],
+t:[["Los viales se compran en el vendedor de alquimia.","Vials are sold by the alchemy vendor."],["Con Herboristería te sale casi gratis.","With Herbalism it’s almost free."],["En Forever, la Minor Healing Potion pasó a Primeros auxilios.","In Forever, Minor Healing Potion moved to First Aid."]]},
+{id:'bs',n:['Herrería','Blacksmithing'],ic:'i-bs',k:'Fabricación',par:['Minería','Mining'],for:['Armas y placas. De las más caras: necesitas mucho metal.','Weapons and plate. One of the most expensive: it eats a lot of metal.'],
+r:[["1–40","Rough Sharpening Stone",53,"1 Rough Stone",ST],["40–49","Coarse Sharpening Stone",14,"1 Coarse Stone"],["49–72","Rough Grinding Stone",40,"2 Rough Stone"],["72–88","Copper Chain Belt",23,"6 Copper Bar"],["88–100","Runed Copper Belt",16,"10 Copper Bar"],["100–115","Heavy Sharpening Stone",50,"1 Heavy Stone"],["115–125","Rough Bronze Bracers",12,"4 Bronze Bar"],
+["125–129","Iron Buckle",7,"1 Iron Bar",["Guarda una: la necesitarás al final.","Keep one: you’ll need it at the end."]],
+["129–141","Rough Bronze Leggings",25,"6 Bronze Bar"],["141–155","Bronze Battle Axe",20,"14 Bronze Bar|1 Strong Flux|2 Medium Leather"],["155–165","Bronze Warhammer",12,"8 Bronze Bar|1 Strong Flux|1 Medium Leather"],["165–175","Green Iron Bracers",13,"6 Iron Bar|1 Green Dye"],["175–185","Solid Sharpening Stone",30,"1 Solid Stone"],
+["185–200","Golden Scale Bracers",23,"5 Steel Bar|2 Heavy Grinding Stone",["Las Heavy Grinding Stone las fabricas tú.","You craft the Heavy Grinding Stones yourself."]],
+["200–205","Heavy Mithril Shoulder",6,"8 Mithril Bar|6 Heavy Leather"],["205–216","Mithril Plate Pants",16,"12 Mithril Bar"],["216–225","Mithril Plate Gloves",13,"8 Mithril Bar|6 Heavy Leather|4 Mageweave Cloth"],["225–230","Heavy Mithril Breastplate",6,"16 Mithril Bar"],["230–234","Dense Sharpening Stone",7,"1 Dense Stone"],["234–242","Heavy Mithril Boots",14,"14 Mithril Bar|4 Thick Leather"],
+["242–249","Ornate Mithril Helm",10,"16 Mithril Bar|2 Truesilver Bar|1 Black Pearl|1 Solid Grinding Stone"],["249–255","Thorium Belt",10,"12 Thorium Bar|4 Red Power Crystal",PL],["255–260","Radiant Belt",6,"10 Thorium Bar|2 Heart of Fire",PL],["260–275","Thorium Greatsword",23,"16 Thorium Bar|2 Dense Grinding Stone|4 Rugged Leather"],["275–290","Blessed Plate Bracers",27,"16 Thorium Bar|1 Blue Sapphire",PL],["290–300","Blessed Plate Belt",14,"18 Thorium Bar|1 Blue Sapphire|1 Iron Buckle|6 Rugged Leather",PL]],
+t:[["Necesitas un Blacksmith Hammer en las bolsas.","You need a Blacksmith Hammer in your bags."],["Guarda toda la piedra que mines.","Keep all the stone you mine."],["El tramo de torio es el más caro: unas 1.200 barras.","The thorium stretch is the priciest: about 1,200 bars."],["Las piedras de afilar suben rápido y cuestan poco.","Sharpening stones level fast and cheap."]]},
+{id:'ench',n:['Encantamiento','Enchanting'],ic:'i-ench',k:'Fabricación',par:['Sastrería','Tailoring'],for:['Mejora el equipo con polvos y esencias. Sin recolección: desencanta los verdes que consigas.','Improves gear with dusts and essences. No gathering: disenchant the greens you find.'],
+r:[["1–90","Enchant Bracer – Minor Deflect",91,"1 Lesser Magic Essence",["La conoces desde el principio. Antes, haz el Runed Copper Rod.","Known from the start. Make the Runed Copper Rod first."]],["90–110","Enchant Chest – Minor Absorption",28,"1 Lesser Magic Essence"],
+["110–130","Enchant Bracer – Minor Intellect",28,"1 Lesser Magic Essence",["Necesita fórmula. Alternativa: 34 × Enchant Chest – Lesser Stamina.","Needs a formula. Alternative: 34 × Enchant Chest – Lesser Stamina."]],
+["130–155","Enchant Shield – Minor Stamina",40,"1 Lesser Astral Essence|1 Strange Dust"],["155–180","Enchant Bracer – Lesser Stamina",39,"1 Soul Dust"],["180–200","Enchant Boots – Lesser Agility",28,"1 Soul Dust"],["200–225","Enchant Bracer – Strength",39,"1 Vision Dust"],["225–230","Enchant Cloak – Greater Defense",6,"1 Vision Dust"],["230–255","Enchant Gloves – Agility",39,"1 Vision Dust"],["255–282","Enchant Boots – Agility",44,"1 Greater Nether Essence"],["282–292","Enchant Weapon – Greater Striking",23,"1 Large Radiant Shard|1 Greater Nether Essence"],["292–300","Enchant Bracer – Greater Intellect",17,"2 Lesser Eternal Essence",FO]],
+t:[["Necesitas una Runed Copper Rod para empezar.","You need a Runed Copper Rod to start."],["Combínala con Sastrería: haces verdes y los desencantas.","Pair it with Tailoring: craft greens and disenchant them."],["Encanta las piezas de tus compañeros: subes gratis.","Enchant your friends’ gear: free skill-ups."]]},
+{id:'eng',n:['Ingeniería','Engineering'],ic:'i-eng',k:'Fabricación',par:['Minería','Mining'],for:['Bombas, aparatos y gafas. Muy fuerte en JcJ.','Bombs, gadgets and goggles. Very strong in PvP.'],
+r:[["1–28","Rough Blasting Powder",29,"1 Rough Stone",ST],["28–45","Crafted Light Shot",23,"1 Rough Blasting Powder|1 Copper Bar"],["45–60","Handful of Copper Bolts",50,"1 Copper Bar",["Guárdalos: los usas después.","Keep them: you’ll use them later."]],["60–70","Rough Copper Bomb",12,"1 Copper Bar|1 Handful of Copper Bolts|2 Rough Blasting Powder|1 Linen Cloth"],
+["70–80","Arclight Spanner",14,"6 Copper Bar",["Guarda un Arclight Spanner: es tu herramienta.","Keep one Arclight Spanner: it’s your tool."]],["80–95","Copper Tube",21,"2 Copper Bar|1 Weak Flux"],["95–105","Copper Modulator",12,"2 Handful of Copper Bolts|1 Copper Bar|2 Linen Cloth"],["105–125","Bronze Tube",26,"2 Bronze Bar|1 Weak Flux"],["125–139","Heavy Blasting Powder",23,"1 Heavy Stone"],["139–145","Whirring Bronze Gizmo",9,"2 Bronze Bar|1 Wool Cloth"],["145–160","Bronze Framework",19,"2 Bronze Bar|1 Medium Leather|1 Wool Cloth"],["160–175","Iron Strut",27,"2 Iron Bar"],["175–188","Solid Blasting Powder",21,"2 Solid Stone"],["188–195","Iron Grenade",12,"1 Iron Bar|1 Heavy Blasting Powder|1 Silk Cloth"],["195–215","Mithril Tube",28,"3 Mithril Bar"],["215–245","Mithril Casing",55,"3 Mithril Bar"],["245–275","Mithril Gyro-Shot",54,"2 Mithril Bar|2 Solid Blasting Powder"],["275–280","Large Blue Rocket Cluster",7,"1 Dense Blasting Powder|1 Rugged Leather",SC],["280–295","Thorium Widget",27,"3 Thorium Bar|1 Runecloth",SC],["295–300","Thorium Tube",6,"6 Thorium Bar",SC]],
+t:[["El mitril es la clave: unas 430 barras en total.","Mithril is the key: about 430 bars in total."],["A partir de 200 puedes elegir Goblin o Gnomo.","From 200 you can pick Goblin or Gnomish."],["Muchos pasos usan piezas que fabricas antes: no las vendas.","Many steps use parts you made earlier: don’t sell them."]]},
+{id:'lw',n:['Peletería','Leatherworking'],ic:'i-lw',k:'Fabricación',par:['Desuello','Skinning'],for:['Cuero y malla para pícaros, druidas, cazadores y chamanes. Es la que más recetas nuevas tiene en Forever.','Leather and mail for rogues, druids, hunters and shamans. It has the most new recipes in Forever.'],
+r:[["1–55","Light Armor Kit",81,"1 Light Leather",ST],["55–70","Light Leather Quiver",21,"4 Light Leather|2 Coarse Thread"],["70–90","Embossed Leather Gloves",33,"3 Light Leather|2 Coarse Thread"],["90–100","Medium Armor Kit",16,"4 Medium Leather|1 Coarse Thread"],["100–110","Gray Leather Boots",13,"4 Medium Leather|2 Fine Thread|1 Gray Dye"],["110–125","Dark Leather Cloak",23,"8 Medium Leather|1 Fine Thread|1 Gray Dye"],["125–132","Heavy Leather",11,"5 Medium Leather"],["132–145","Hillman's Shoulders",21,"1 Cured Medium Hide|4 Medium Leather|1 Fine Thread"],["145–160","Heavy Armor Kit",27,"5 Heavy Leather|1 Fine Thread"],
+["160–170","Dusky Leather Leggings",14,"10 Heavy Leather|1 Black Dye|2 Fine Thread",["Necesita patrón. Alternativa: 21 × Guardian Pants.","Needs a pattern. Alternative: 21 × Guardian Pants."]],
+["170–180","Barbaric Shoulders",14,"8 Heavy Leather|1 Cured Heavy Hide|2 Fine Thread"],["180–185","Dusky Bracers",6,"16 Heavy Leather|1 Black Dye|2 Silken Thread"],["185–195","Guardian Gloves",14,"4 Heavy Leather|1 Cured Heavy Hide|1 Silken Thread"],["195–200","Thick Armor Kit",6,"5 Thick Leather|1 Silken Thread"],["200–215","Nightscape Headband",27,"5 Thick Leather|2 Silken Thread"],["215–225","Wild Leather Shoulders",14,"10 Thick Leather|1 Wildvine|1 Cured Thick Hide",PA],["225–239","Rugged Armor Kit",23,"5 Rugged Leather"],["239–244","Nightscape Boots",12,"16 Thick Leather|2 Heavy Silken Thread"],["244–250","Wild Leather Boots",10,"14 Thick Leather|4 Wildvine|2 Cured Thick Hide",PA],["250–255","Heavy Scorpid Bracers",6,"4 Rugged Leather|4 Heavy Scorpid Scale|1 Rune Thread",PA],["255–260","Blue Suede Shoes",6,"8 Rugged Leather|1 Rune Thread|1 Blue Dye",PA],["260–275","Blue Suede Gloves",27,"8 Rugged Leather|1 Rune Thread|1 Blue Dye",PA],["275–280","Wicked Leather Headband",6,"12 Rugged Leather|1 Black Dye|1 Rune Thread",PA],["280–290","Wicked Leather Boots",14,"10 Rugged Leather|1 Rune Thread|1 Black Dye",PA],["290–300","Tooled Leather Bracers",14,"10 Rugged Leather|1 Rune Thread|1 Orange Dye",PA]],
+t:[["Con Desuello solo pagas hilos y tintes.","With Skinning you only pay for thread and dye."],["Muchos patrones del final se compran o caen: búscalos antes de llegar a 250.","Many late patterns are bought or dropped: hunt them before 250."]]},
+{id:'tail',n:['Sastrería','Tailoring'],ic:'i-tail',k:'Fabricación',par:['Encantamiento','Enchanting'],for:['Ropa de tela para lanzadores y todas las bolsas. No necesita recolección: la tela cae de los enemigos.','Cloth gear for casters and every bag. No gathering needed: cloth drops from enemies.'],
+r:[["1–34","Bolt of Linen Cloth",35,"2 Linen Cloth",ST],["34–50","Simple Linen Pants",20,"1 Bolt of Linen Cloth|1 Coarse Thread"],["50–70","Linen Belt",29,"1 Bolt of Linen Cloth|1 Coarse Thread"],["70–80","Bolt of Woolen Cloth",16,"3 Wool Cloth"],["80–104","Woolen Cape",40,"1 Bolt of Woolen Cloth|1 Fine Thread"],["104–110","Green Woolen Robe",12,"3 Bolt of Woolen Cloth|2 Fine Thread|1 Green Dye"],["110–117","Bolt of Silk Cloth",11,"4 Silk Cloth"],["117–130","Double-stitched Woolen Shoulders",22,"3 Bolt of Woolen Cloth|2 Fine Thread"],["130–135","Azure Silk Hood",7,"2 Bolt of Silk Cloth|2 Blue Dye|1 Fine Thread"],["135–145","Azure Silk Pants",12,"4 Bolt of Silk Cloth|2 Blue Dye|3 Fine Thread"],["145–149","Bolt of Mageweave",7,"5 Mageweave Cloth"],["149–160","Small Silk Pack",17,"3 Bolt of Silk Cloth|2 Heavy Leather|3 Fine Thread"],["160–170","Crimson Silk Belt",12,"4 Bolt of Silk Cloth|1 Iron Buckle|2 Red Dye|1 Silken Thread"],["170–180","Crimson Silk Vest",14,"4 Bolt of Silk Cloth|2 Red Dye|2 Fine Thread"],["180–185","Crimson Silk Pantaloons",6,"4 Bolt of Silk Cloth|2 Red Dye|2 Silken Thread"],["185–195","Black Mageweave Leggings",12,"2 Bolt of Mageweave|3 Silken Thread"],["195–210","Black Mageweave Gloves",21,"2 Bolt of Mageweave|2 Heavy Silken Thread"],["210–214","Bolt of Runecloth",7,"5 Runecloth"],["214–225","Black Mageweave Headband",22,"3 Bolt of Mageweave|2 Heavy Silken Thread"],["225–246","Runecloth Belt",35,"3 Bolt of Runecloth|1 Rune Thread"],["246–265","Runecloth Gloves",31,"4 Bolt of Runecloth|4 Rugged Leather|1 Rune Thread",PA],["265–276","Runecloth Cuffs",14,"5 Bolt of Runecloth|1 Ironweb Spider Silk|1 Rune Thread",PA],["276–295","Ghostweave Hood",31,"6 Bolt of Runecloth|3 Ghost Dye|2 Ironweb Spider Silk|1 Rune Thread",PA],["295–300","Swarmtender's Footpads",12,"5 Bolt of Runecloth|1 Small Brilliant Shard|3 Essence of Water|6 Rune Thread",PA]],
+t:[["Los rollos (bolts) también los fabricas tú: cuentan en la lista de la compra.","You also craft the bolts: they count in the shopping list."],["Guarda la tela desde el nivel 10.","Save cloth from level 10."],["Las bolsas de componentes de tela se venden bien.","Cloth reagent bags sell well."]]},
+{id:'herb',n:['Herboristería','Herbalism'],ic:'i-herb',k:'Recolección',par:['Alquimia','Alchemy'],for:['Recoge plantas. Con Minería es la vía más rápida para hacer oro. Cultivo, la racial tauren, duplica nodos.','Gather plants. With Mining it’s the fastest gold route. Tauren Cultivation duplicates nodes.'],
+g:[["1–50","Peacebloom · Silverleaf",["Zonas de inicio.","Starting zones."]],["50–100","Mageroyal · Briarthorn · Bruiseweed",["Baldíos, Costa Oscura y Páramos.","Barrens, Darkshore and Westfall."]],["100–160","Wild Steelbloom · Kingsblood · Liferoot",["Humedales, Laderas y Mil Agujas.","Wetlands, Hillsbrad and Thousand Needles."]],["160–230","Fadeleaf · Goldthorn · Khadgar's Whisker · Firebloom",["Vega, Arathi y Tierras Inhóspitas.","Stranglethorn, Arathi and Badlands."]],["230–285","Sungrass · Gromsblood · Golden Sansam · Dreamfoil",["Feralas, Un'Goro y Frondavil.","Feralas, Un'Goro and Felwood."]],["285–300","Plaguebloom · Icecap · Black Lotus",["Tierras de la Peste, Cuna del Invierno y Silithus.","Plaguelands, Winterspring and Silithus."]]],
+t:[["Sube sola mientras haces misiones.","Levels by itself while questing."],["Activa el rastreo de hierbas.","Turn on herb tracking."]]},
+{id:'mine',n:['Minería','Mining'],ic:'i-mine',k:'Recolección',par:['Herrería o Ingeniería','Blacksmithing or Engineering'],for:['Minerales y piedra. Necesitas un pico. Incluye fundición.','Ore and stone. Needs a mining pick. Includes smelting.'],
+g:[["1–65","Copper Ore",["Zonas de inicio y Páramos.","Starting zones and Westfall."]],["65–125","Tin Ore · Silver Ore",["Humedales, Crestagrana y Mil Agujas.","Wetlands, Redridge and Thousand Needles."]],["125–175","Iron Ore · Gold Ore",["Arathi, Desolace y Tierras Inhóspitas.","Arathi, Desolace and Badlands."]],["175–245","Mithril Ore · Truesilver Ore",["Tierras del Interior, Tanaris y Garganta de Fuego.","Hinterlands, Tanaris and Searing Gorge."]],["245–300","Thorium Ore",["Un'Goro, Frondavil, Cuna del Invierno y Silithus.","Un'Goro, Felwood, Winterspring and Silithus."]]],
+t:[["Necesitas un Mining Pick en las bolsas.","You need a Mining Pick in your bags."],["Fundir barras también da puntos.","Smelting bars also gives skill points."],["Guarda la piedra: Herrería e Ingeniería la usan mucho.","Keep stone: Blacksmithing and Engineering use a lot."]]},
+{id:'skin',n:['Desuello','Skinning'],ic:'i-skin',k:'Recolección',par:['Peletería','Leatherworking'],for:['Despelleja bestias que ya ibas a matar. La más cómoda de subir.','Skin beasts you were killing anyway. The easiest to level.'],
+g:[["1–100",["Bestias de nivel 1–20","Beasts level 1–20"],["Hasta nivel 20: habilidad = (nivel − 10) × 10.","Up to level 20: skill = (level − 10) × 10."]],["100–200",["Bestias de nivel 20–40","Beasts level 20–40"],["Desde nivel 20: habilidad = nivel × 5.","From level 20: skill = level × 5."]],["200–300",["Bestias de nivel 40–60","Beasts level 40–60"],["Un'Goro, Feralas y Cuna del Invierno van muy bien.","Un'Goro, Feralas and Winterspring work great."]]],
+t:[["Necesitas un Skinning Knife en las bolsas.","You need a Skinning Knife in your bags."],["Las pieles que consigas son las de Peletería: Light Leather, Medium Leather, Heavy Leather, Thick Leather y Rugged Leather.","Your hides feed Leatherworking: Light Leather, Medium Leather, Heavy Leather, Thick Leather and Rugged Leather."]]},
+{id:'cook',n:['Cocina','Cooking'],ic:'i-cook',k:'Secundaria',par:['Pesca','Fishing'],for:['Comida con beneficio «Bien alimentado». La más barata de todas.','Food with the Well Fed buff. The cheapest of all.'],
+r:[["1–72","Herb Baked Egg",88,"1 Small Egg|1 Mild Spices",ST],["72–80","Spiced Wolf Meat",24,"1 Stringy Wolf Meat|1 Mild Spices"],["80–90","Smoked Bear Meat",12,"1 Bear Meat",SP],["90–115","Boiled Clams",39,"1 Clam Meat|1 Refreshing Spring Water",["Alternativa: 39 × Coyote Steak.","Alternative: 39 × Coyote Steak."]],["115–120","Twice-Spiced Raptor Slice",6,"1 Raptor Flesh|2 Mild Spices",["Necesita receta. Alternativa: Crab Cake.","Needs a recipe. Alternative: Crab Cake."]],["120–150","Dry Pork Ribs",54,"1 Boar Ribs|1 Mild Spices"],["150–165","Big Bear Steak",19,"1 Big Bear Meat|1 Hot Spices",SP],["165–190","Goblin Deviled Clams",39,"1 Tangy Clam Meat|1 Hot Spices"],["190–215","Rockscale Cod",39,"1 Raw Rockscale Cod",SP],["215–240","Roast Raptor",40,"1 Raptor Flesh|1 Hot Spices",SP],["240–265","Spider Sausage",39,"2 White Spider Meat"],["265–290","Filet of Redgill",39,"1 Raw Redgill",["Necesita receta. Alternativa: Spotted Yellowtail.","Needs a recipe. Alternative: Spotted Yellowtail."]],["290–300","Poached Sunscale Salmon",12,"1 Raw Sunscale Salmon",SP]],
+t:[["Combínala con Pesca para hacer la comida casi gratis.","Pair it with Fishing to cook almost for free."]]},
+{id:'aid',n:['Primeros auxilios','First Aid'],ic:'i-aid',k:'Secundaria',par:['Cualquiera','Anything'],for:['Vendas y, en Forever, también la poción de sanación menor, cataplasmas y antídotos.','Bandages and, in Forever, also Minor Healing Potion, poultices and anti-venoms.'],
+r:[["1–50","Linen Bandage",61,"1 Linen Cloth",ST],["50–80","Heavy Linen Bandage",46,"2 Linen Cloth"],["80–115","Wool Bandage",49,"1 Wool Cloth"],["115–150","Heavy Wool Bandage",49,"2 Wool Cloth"],["150–191","Silk Bandage",68,"1 Silk Cloth"],["191–210","Heavy Silk Bandage",30,"2 Silk Cloth",MA],["210–240","Mageweave Bandage",42,"1 Mageweave Cloth",MA],["240–260","Heavy Mageweave Bandage",25,"2 Mageweave Cloth"],["260–300","Runecloth Bandage",65,"1 Runecloth"]],
+t:[["Las habilidades 150, 225 y 300 dan un punto de Legado cada una.","Skill 150, 225 and 300 each give a Legacy point."],["Imprescindible para cualquier clase sin sanación.","A must for any class without healing."]]},
+{id:'fish',n:['Pesca','Fishing'],ic:'i-fish',k:'Secundaria',par:['Cocina','Cooking'],for:['Pesca para cocinar y para pociones. Necesitas una caña.','Fish for cooking and potions. You need a fishing pole.'],
+g:[["1–75","Raw Brilliant Smallfish · Raw Longjaw Mud Snapper",["Cualquier agua de las zonas de inicio. Compra la Fishing Pole al instructor.","Any starting-zone water. Buy a Fishing Pole from the trainer."]],["75–150","Raw Bristle Whisker Catfish · Oily Blackmouth",["Páramos, Baldíos y Costa Oscura. Compra el libro de Oficial.","Westfall, Barrens and Darkshore. Buy the Journeyman book."]],["150–225","Raw Rockscale Cod · Raw Mithril Head Trout · Firefin Snapper",["Desolace, Vega de Tuercespina y Marjal Revolcafango. Haz la misión de Nat Pagle para Experto.","Desolace, Stranglethorn and Dustwallow. Do Nat Pagle’s quest for Expert."]],["225–300","Raw Spotted Yellowtail · Raw Redgill · Raw Nightfin Snapper · Raw Sunscale Salmon · Stonescale Eel",["Tanaris, Feralas, Azshara y Cuna del Invierno. Pesca en bancos de peces.","Tanaris, Feralas, Azshara and Winterspring. Fish in schools."]]],
+t:[["Usa cebos para fallar menos: Shiny Bauble (+25) y Nightcrawlers (+50).","Use lures to miss less: Shiny Bauble (+25) and Nightcrawlers (+50)."],["Oily Blackmouth y Firefin Snapper sirven para Alquimia: se venden bien.","Oily Blackmouth and Firefin Snapper are Alchemy reagents and sell well."],["Combínala con Cocina: casi todo lo que pescas se cocina.","Pair it with Cooking: almost everything you catch can be cooked."]]}];
+const parse=s=>s.split('|').map(x=>{const m=x.match(/^(\d+) (.+)$/);return [+m[1],m[2]]});
+const kc={'Fabricación':'new','Recolección':'','Secundaria':'frost'};
+const GR=[['Fabricación',['Principales de fabricación','Crafting professions']],['Recolección',['Recolección','Gathering']],['Secundaria',['Secundarias','Secondary skills']]];
+const drawPgrid=()=>{$('#pgrid').innerHTML=GR.map(([k,lab])=>`<div style="grid-column:1/-1" class="pgroup">${L(lab)}</div>`+P.filter(p=>p.k==k).map(p=>`<button class="pbtn" data-p="${p.id}" aria-pressed="${store.p==p.id}">${ic(p.ic)}${L(p.n)}</button>`).join('')).join('');};
+const showP=id=>{const p=P.find(x=>x.id==id)||P[0];store.p=p.id;save();
+$$('.pbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p.id));
+let body='';
+const tips=`<div><h4>${t('tips')}</h4><ul>${p.t.map(x=>`<li>${lk(L(x))}</li>`).join('')}</ul></div>`;
+if(p.r){const tot={};let crafts=0;
+const rows=p.r.map((x,i)=>{crafts+=x[2];const re=parse(x[3]);re.forEach(([q,n])=>tot[n]=(tot[n]||0)+q*x[2]);const key='p-'+p.id+i;const nt=x[4]?L(x[4]):'';
+return `<li class="cstep"><label><input type="checkbox" data-pk="${key}" ${store.c[key]?'checked':''}><span><b class="rng">${x[0]}</b> ${t('make')} <b class="qty">${x[2]} ×</b> <b>${itm(x[1].replace(' – ',' - '))}</b><small class="per">${t('each')}: ${re.map(([q,n])=>q+' '+itm(n)).join(' + ')}</small><small class="sum">${t('stepTot')}: ${re.map(([q,n])=>`<b>${fmt(q*x[2])}</b> ${itm(n)}`).join(' · ')}</small>${nt?`<small class="nt">${/^(Necesita|Needs)/.test(nt)?`<span class="tag new">${t('special')}</span> `:''}${lk(nt)}</small>`:''}</span></label></li>`}).join('');
+const shop=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+const done=p.r.filter((_,i)=>store.c['p-'+p.id+i]).length;
+body=`<div class="shopbox"><div class="shophead"><h4>${ic('i-scroll','ic sm')}${t('shop')}</h4><small style="color:var(--mute)">${t('about')} ${fmt(crafts)} ${t('crafts')}</small></div><div class="shop">${shop.map(([n,q])=>`<div><span>${itm(n)}</span><b>${fmt(q)}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">${t('shopNote')}</p></div>
+<h4>${t('route')}</h4><div class="prog"><div><i style="width:${done/p.r.length*100}%"></i></div><span>${done} ${t('of')} ${p.r.length} ${t('steps')}</span></div><ul class="checks psteps">${rows}</ul>
+<div class="tips">${tips}<p class="note">${t('estNote')}</p></div>`;}
+else body=`<div class="tips" style="margin-top:0"><div><h4>${t('climb')}</h4><div class="tiers">${p.g.map(x=>`<div class="tier"><b>${x[0]}</b><div>${L(x[1]).split(' · ').map(itm).join(' · ')}<small>${lk(L(x[2]))}</small></div></div>`).join('')}</div></div>${tips}</div>`;
+$('#pdetail').innerHTML=`<div class="ptop">${ic(p.ic)}<div><h3>${L(p.n)}</h3><span class="tag ${kc[p.k]}">${L(T.kinds[p.k])}</span><span class="tag">${t('combo')} ${L(p.par)}</span></div></div><p style="margin-top:0">${L(p.for)}</p>${body}`;whRefresh();};
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)showP(b.dataset.p)});
+
+/* Raids */
+const R=[
+{id:'bd',n:'Barrow Deeps',ic:'i-cave',s:['10 jugadores · 8 jefes','10 players · 8 bosses'],
+f:[[["Dónde","Where"],["Bajo el Monte Hyjal (70, 62), Cuna del Invierno (51, 47) o tras el último jefe de Blackmaw Hold","Beneath Mount Hyjal (70, 62), Winterspring (51, 47) or behind Blackmaw Hold’s last boss"]],[["Acceso","Access"],["Libre; los 3 últimos jefes piden el Broche de los Guardianes","Open; the last 3 bosses need the Brooch of the Wardens"]],[["Reputación","Reputation"],["The Watchers","The Watchers"]],[["Legado","Legacy"],["1 punto por matar a los 8","1 point for killing all 8"]]],
+c:[[["2 tanques","2 tanks"],"r-t"],[["2–3 sanadores","2–3 healers"],"r-h"],[["5–6 DPS","5–6 DPS"],"r-d"]],
+b:[["Chillhowl",["Yeti de escarcha · abierto","Frost yeti · open"],3,[["a",["Atrae a la raid y luego golpea todo a 20 m: corre en contra del tirón.","Pulls the raid in, then smashes everything within 20 yd: run against the pull."]],["t",["Muévelo tras cada golpe. Lleva un debuff permanente: reserva defensivos.","Move him after each smash. You carry a permanent debuff: save defensives."]],["a",["Separaos para las estalagmitas.","Spread for the stalagmites."]]]],
+["Elder Tangleclaw",["Tótems elementales · abierto","Elemental totems · open"],2,[["d",["Los tótems salen por parejas: matadlos en el orden que fije el líder.","Totems spawn in pairs: kill them in the order your leader sets."]],["a",["Rayo en cadena sobre la raid: separaos.","Chain Lightning on the raid: spread out."]]]],
+["Khalith the Dreadspinner",["Dos arañas · abierto","Two spiders · open"],3,[["t",["Tanquea la grande y haz kite a la pequeña (Broodweaver Arrax).","Tank the big one and kite the small one (Broodweaver Arrax)."]],["t",["Dreadful Pierce de Arrax pega muy fuerte: defensivo y curación.","Arrax’s Dreadful Pierce hits very hard: defensive and heals."]],["h",["Ruinous Blight: primero curad, luego disipad el veneno. Los DPS ayudan a disipar.","Ruinous Blight: heal first, then dispel the poison. DPS help dispel."]]]],
+["Well of Sorrow",["Carrera de daño · abierto","DPS race · open"],3,[["d",["Unos 4 minutos para matarlo: todo el daño desde el principio.","About 4 minutes to kill it: full damage from the pull."]],["a",["Power Overwhelming se acumula sobre ti: pisa los charcos verdes para limpiarlo.","Power Overwhelming stacks on you: step in the green pools to clear it."]]]],
+["Amethrax",["Gigante de cristal · abierto","Crystal giant · open"],4,[["t",["Pide dos tanques.","Needs two tanks."]],["a",["Golpe frontal con retroceso: nadie delante salvo el tanque.","Frontal knockback: nobody in front but the tank."]],["a",["Los cristales llenan la sala y dañan cerca: alejaos de ellos.","Crystals fill the room and hurt nearby players: stay away."]],["h",["Geode Pulse daña a toda la raid: curación en área.","Geode Pulse hits the whole raid: group healing."]]]],
+["Ravus and Darlissa",["Tras la puerta","Behind the door"],0,[["a",["Sin derrotas confirmadas. Se actualizará.","No confirmed kills yet. Will be updated."]]]],
+["Del'lynar Songwood",["Tras la puerta","Behind the door"],0,[["a",["Sin derrotas confirmadas. Se actualizará.","No confirmed kills yet. Will be updated."]]]],
+["Sonya Darkhallow",["Jefa final · tras la puerta","Final boss · behind the door"],0,[["a",["Sin derrotas confirmadas. Se actualizará.","No confirmed kills yet. Will be updated."]]]]]},
+{id:'hs',n:'Hyjal Summit',ic:'i-tree',s:['20 jugadores · 13 jefes','20 players · 13 bosses'],
+f:[[["Dónde","Where"],["Cima del Monte Hyjal, junto a Nordrassil. Vuelo más cercano: Summit of Eternity","Top of Mount Hyjal, by Nordrassil. Nearest flight: Summit of Eternity"]],[["Acceso","Access"],["Libre al nivel 60","Open at level 60"]],[["Estructura","Layout"],["Guardián inicial, tres alas y luego el final","Opening guardian, three wings, then the finale"]],[["Botín","Loot"],["Tokens de tier 1 y la legendaria Taldramir","Tier 1 tokens and the legendary Taldramir"]]],
+c:[[["1–2 tanques","1–2 tanks"],"r-t"],[["4–5 sanadores","4–5 healers"],"r-h"],[["13–15 DPS","13–15 DPS"],"r-d"]],note:['Tácticas basadas en las habilidades conocidas: aún se están confirmando.','Tactics based on known abilities: still being confirmed.'],
+b:[["Bandalar",["Guardián ancestral · inicio","Ancient guardian · opener"],2,[["a",["Invoca ents y tiene un aura de Espinas: cuidado con el daño en cuerpo a cuerpo.","Summons treants and has a Thorns aura: careful with melee damage."]]]],
+["Sylvestris Dusksong",["Comparte vida con Stormwraith","Shares health with Stormwraith"],3,[["d",["Con Elune's Grace recibe un 99 % menos de daño: cambia de objetivo mientras dure.","Elune's Grace cuts damage taken by 99%: switch targets while it’s up."]]]],
+["Old Gloomlurker",["Niebla curativa","Healing fog"],3,[["d",["Renewing Fog le cura un 10 % por segundo: matad primero a los Mist-Forgotten Horrors.","Renewing Fog heals 10% per second: kill the Mist-Forgotten Horrors first."]]]],
+["Gharalis the Abyssal",["Posesión","Possession"],3,[["h",["Rotting Spit: daño de naturaleza continuo.","Rotting Spit: nature damage over time."]],["d",["Con Unstable Possession recibe un 20 % más de daño: vaciad los cooldowns.","During Unstable Possession he takes 20% more damage: blow cooldowns."]]]],
+["Kathris the Haunted",["Almas fragmentadas","Fragmented souls"],4,[["d",["Cada 30 s atrae almas: interceptadlas antes de que lleguen o toda la raid recibe Malady.","Every 30 s she pulls souls: intercept them or the whole raid gets Malady."]],["a",["Aura de miedo de 3 s.","3-second fear aura."]]]],
+["Anara Chillwind",["Marcas lunar y umbral","Lunar and umbral marks"],4,[["a",["Con la marca umbral, no toques el vacío.","With the umbral mark, don’t touch the void."]],["a",["Sal del pozo de Singularity: lanzamiento de 2 s.","Get out of the Singularity well: 2-second cast."]]]],
+["Elder Minderel",["Cristalización","Crystallize"],2,[["d",["Crystallize lo aturde 10 s y recibe un 25 % más de daño de fuego: guardad el daño de fuego para entonces.","Crystallize stuns him 10 s and he takes 25% more fire damage: save fire burst for it."]]]],
+["Nythus the Dreambound",["Sueño Esmeralda","Emerald Dream"],4,[["d",["Dreamless Waking lo aturde 10 s y recibe el doble de daño.","Dreamless Waking stuns him 10 s and he takes double damage."]],["a",["Para Emerald Stasis alguien debe comulgar con el Sueño Esmeralda. Suelta la rama que inicia la legendaria.","For Emerald Stasis someone must commune with the Emerald Dream. Drops the bough that starts the legendary."]]]],
+["Ancient of Decay",["Micosis","Mycosis"],2,[["h",["Mycosis es su habilidad conocida: preparad la curación.","Mycosis is its known ability: be ready to heal."]]]],
+["Time-Lost Battalion",["Escuadrón","Squad"],3,[["a",["Flechas a 50 m: la distancia no te protege.","50-yd arrows: range won’t save you."]],["t",["Chaotic Attack y Phasic Rend en cuerpo a cuerpo.","Chaotic Attack and Phasic Rend in melee."]]]],
+["Tracker Stillwind",["Rastreador","Tracker"],2,[["a",["Sin datos de habilidades. Suelta tokens de botas de tier 1.","No ability data. Drops tier 1 boot tokens."]]]],
+["Council of Thorns",["Consejo","Council"],3,[["a",["Sin datos de habilidades todavía.","No ability data yet."]]]],
+["The Wild King",["Jefe final","Final boss"],5,[["d",["Cada 8 s invoca un espíritu que explota: matadlo o alejaos.","Every 8 s a spirit spawns and explodes: kill it or move away."]],["t",["Assimilation deja charcos que lo curan: sácalo de ellos.","Assimilation leaves pools that heal him: drag him out."]],["a",["Grito de miedo a 30 m.","30-yd fear screech."]],["h",["Dire Laceration reduce un 50 % la curación recibida.","Dire Laceration cuts healing taken by 50%."]],["d",["Con Kingly Conviction no recibe daño: parad.","During Kingly Conviction he takes no damage: stop."]]]]]},
+{id:'ony',n:"Onyxia's Lair",ic:'i-dragon',s:['40 jugadores · 1 jefe','40 players · 1 boss'],
+f:[[["Dónde","Where"],["Marjal Revolcafango","Dustwallow Marsh"]],[["Acceso","Access"],["Amuleto Fuego de Draco en las bolsas de cada jugador","Drakefire Amulet in every player’s bags"]],[["Tipo","Type"],["Clásica, vuelve de Classic","Returning Classic raid"]]],
+c:[[["2–3 tanques","2–3 tanks"],"r-t"],[["8–10 sanadores","8–10 healers"],"r-h"],[["27–30 DPS","27–30 DPS"],"r-d"]],note:['Táctica clásica: Forever podría ajustar algún detalle.','Classic tactics: Forever may tweak some details.'],
+b:[[["Fase 1 · 100–65 %","Phase 1 · 100–65%"],["En tierra","Grounded"],3,[["t",["Gírala de espaldas a la raid.","Turn her away from the raid."]],["a",["Nadie detrás (coletazo) ni delante (aliento y hendidura): todos a los lados.","Nobody behind (tail swipe) or in front (breath and cleave): stand on the sides."]]]],
+[["Fase 2 · 65–40 %","Phase 2 · 65–40%"],["En el aire","Airborne"],4,[["a",["Bolas de fuego: separaos.","Fireballs: spread out."]],["t",["Salen crías de las cuevas laterales: tanques y daño en área en cada lado.","Whelps pour from the side caves: tanks and AoE on each side."]],["a",["Aliento profundo: apártate de su línea de vuelo en cuanto lo anuncie.","Deep Breath: get out of her flight line as soon as it’s announced."]]]],
+[["Fase 3 · menos del 40 %","Phase 3 · below 40%"],["En tierra","Grounded"],4,[["a",["Rugido de miedo: Custodia de miedo, tótem de temblor o Rabia rabiosa.","Fear roar: Fear Ward, Tremor Totem or Berserker Rage."]],["a",["Las grietas del suelo entran en erupción: no te quedes encima.","Floor cracks erupt: don’t stand on them."]]]]]}];
+const rl={t:['r-t','tank'],h:['r-h','heal'],d:['r-d','dps'],a:['r-a','all']};
+const drawRaids=()=>{
+$('#raidnav').innerHTML=R.map(r=>`<button data-r="${r.id}" aria-pressed="false">${ic(r.ic)}<span>${r.n}<small>${L(r.s)}</small></span></button>`).join('');
+$('#raidview').innerHTML=R.map(r=>`<div class="rpanel" data-r="${r.id}"><div class="rhead"><div><h3>${r.n}</h3><div class="comp">${r.c.map(c=>`<span class="${c[1]}">${L(c[0])}</span>`).join('')}</div><div class="facts">${r.f.map(f=>`<div><b>${L(f[0])}</b>${L(f[1])}</div>`).join('')}</div>${r.note?`<p class="note">${L(r.note)}</p>`:''}</div>${ic(r.ic,'ic lg')}</div>
+${r.b.map((b,i)=>`<details class="boss"${i==0?' open':''}><summary>${ic(b[2]?(r.id=='ony'?'i-dragon':'i-skull'):'i-key')}<span class="t"><b>${L(b[0])}</b><small>${L(b[1])}</small></span><span class="dots" aria-label="${b[2]||'?'}/5">${[1,2,3,4,5].map(n=>`<i class="${n<=b[2]?'on':''}"></i>`).join('')}</span></summary><div class="body"><ul>${b[3].map(x=>`<li><span class="role ${rl[x[0]][0]}">${t(rl[x[0]][1])}</span>${L(x[1])}</li>`).join('')}</ul></div></details>`).join('')}</div>`).join('');
+$('#legend').innerHTML=`${t('legend')} <span class="role r-t">${t('tank')}</span><span class="role r-h">${t('heal')}</span><span class="role r-d">${t('dps')}</span><span class="role r-a">${t('all')}</span>. ${t('diff')}`;
+showR(store.r);};
+const showR=id=>{const r=R.find(x=>x.id==id)||R[0];store.r=r.id;save();
+$$('#raidnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r.id));
+$$('.rpanel').forEach(p=>p.classList.toggle('hidden',p.dataset.r!=r.id));};
+$('#raidnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showR(b.dataset.r)});
+
+/* Objetos clave */
+const KEY=[["Drakefire Amulet",["Tu llave para Onyxia: llévalo en las bolsas.","Your key to Onyxia: keep it in your bags."]],["Black Lotus",["La planta más cara: frascos de raid.","The priciest herb: raid flasks."]],["Thorium Bar",["Base de la Herrería y la Ingeniería de nivel alto.","Backbone of high-level Blacksmithing and Engineering."]],["Runecloth",["Tela del 60: vendas, bolsas y Sastrería.","Level 60 cloth: bandages, bags and Tailoring."]],["Greater Nether Essence",["La esencia más pedida en Encantamiento 255+.","The most-wanted essence for Enchanting 255+."]],["Rugged Leather",["Cuero del 60 para Peletería.","Level 60 leather for Leatherworking."]],["Fishing Pole",["Lo primero para empezar a pescar.","First thing you need to start fishing."]],["Mining Pick",["Herramienta obligatoria para minar.","Required tool for mining."]]];
+const drawKey=()=>{$('#keyitems').innerHTML=KEY.map(k=>`<div>${itm(k[0])}<small>${L(k[1])}</small></div>`).join('');};
+
+/* Listas */
+const lists={
+ali:[["<b>Dragonkin Menace</b>: Helendis Riverhorn, Estepas Ardientes (85.5, 68.9). Mata dragones negros.","<b>Dragonkin Menace</b>: Helendis Riverhorn, Burning Steppes (85.5, 68.9). Kill black dragonkin."],
+["<b>The True Masters</b>: carta al magistrado Solomon (Villa del Lago), luego Bolvar y Katrana Prestor en Ventormenta, y vuelta.","<b>The True Masters</b>: letter to Magistrate Solomon (Lakeshire), then Bolvar and Katrana Prestor in Stormwind, and back."],
+["Solomon te manda al mariscal Maxwell (Vigilia de Morgan); busca a Ragged John al norte de las Estepas.","Solomon sends you to Marshal Maxwell (Morgan's Vigil); find Ragged John in northern Burning Steppes."],
+["<b>Marshal Windsor</b>: bloque de detención de Profundidades de Roca Negra. La llave la suelta el Alto Interrogador Gerstahn (o un pícaro la fuerza).","<b>Marshal Windsor</b>: Detention Block in Blackrock Depths. High Interrogator Gerstahn drops the key (or a rogue picks it)."],
+["<b>A Crumpled Up Note</b> y la información perdida de Windsor (Argelmach y Angerforge).","<b>A Crumpled Up Note</b> and Windsor's lost information (Argelmach and Angerforge)."],
+["<b>Jail Break!</b>: escolta a Windsor fuera de la prisión sin que muera.","<b>Jail Break!</b>: escort Windsor out of the prison alive."],
+["<b>The Great Masquerade</b>: escolta a Windsor por Ventormenta hasta desenmascarar a Prestor.","<b>The Great Masquerade</b>: escort Windsor through Stormwind until Prestor is unmasked."],
+["<b>The Dragon's Eye</b>: lleva el fragmento a Haleh en Mazthoril, Cuna del Invierno (54.5, 51.2). Entra por la runa azul de la cueva.","<b>The Dragon's Eye</b>: take the fragment to Haleh in Mazthoril, Winterspring (54.5, 51.2). Use the blue rune in the cave."],
+["<b>Drakefire Amulet</b>: mata al general Drakkisath en UBRS y lleva la sangre a Haleh.","<b>Drakefire Amulet</b>: kill General Drakkisath in UBRS and bring the blood to Haleh."]],
+hor:[["<b>Blood and Thunder</b>: Señor de la guerra Goretooth, Kargath (5.8, 47.6). Lee todo el diálogo.","<b>Blood and Thunder</b>: Warlord Goretooth, Kargath (5.8, 47.6). Read all the dialogue."],
+["<b>Warlord's Command</b>: mata a Omokk, Voone y Wyrmthalak en LBRS y recoge los documentos.","<b>Warlord's Command</b>: kill Omokk, Voone and Wyrmthalak in LBRS and loot the documents."],
+["<b>Eitrigg's Wisdom</b>: habla con Eitrigg y Thrall en Orgrimmar.","<b>Eitrigg's Wisdom</b>: talk to Eitrigg and Thrall in Orgrimmar."],
+["<b>For The Horde!</b>: mata al jefe de guerra Rend Blackhand en UBRS.","<b>For The Horde!</b>: kill Warchief Rend Blackhand in UBRS."],
+["<b>What the Wind Carries</b> y <b>The Champion of the Horde</b>: busca a Rexxar en el camino de Desolace.","<b>What the Wind Carries</b> and <b>The Champion of the Horde</b>: find Rexxar on the Desolace road."],
+["<b>The Testament of Rexxar</b>: llévalo a Myranda la Bruja, Tierras de la Peste del Oeste (50.8, 77.8).","<b>The Testament of Rexxar</b>: take it to Myranda the Hag, Western Plaguelands (50.8, 77.8)."],
+["<b>Oculus Illusions</b>: 20 ojos de dragonante negro en UBRS.","<b>Oculus Illusions</b>: 20 Black Dragonspawn Eyes in UBRS."],
+["<b>Emberstrife</b>: equípate el amuleto dentro de su guarida, Revolcafango (56.6, 87.6).","<b>Emberstrife</b>: equip the amulet inside his den, Dustwallow (56.6, 87.6)."],
+["<b>The Test of Skulls</b>: Scryer (Cuna del Invierno), Somnus (Pantano de las Penas), Chronalis (Tanaris) y Axtroz (Los Humedales).","<b>The Test of Skulls</b>: Scryer (Winterspring), Somnus (Swamp of Sorrows), Chronalis (Tanaris) and Axtroz (Wetlands)."],
+["<b>Ascension…</b>: lleva el amuleto apagado a Rexxar.","<b>Ascension…</b>: take the dull amulet to Rexxar."],
+["<b>Blood of the Black Dragon Champion</b>: mata a Drakkisath en UBRS y vuelve con Rexxar.","<b>Blood of the Black Dragon Champion</b>: kill Drakkisath in UBRS and return to Rexxar."]],
+brooch:[["Llega a Amistoso con The Watchers matando bichos dentro de la raid.","Reach Friendly with The Watchers by killing raid trash."],
+["Mata a los 5 jefes abiertos: Chillhowl, Khalith, Amethrax, Elder Tangleclaw y Well of Sorrow.","Kill the 5 open bosses: Chillhowl, Khalith, Amethrax, Elder Tangleclaw and Well of Sorrow."],
+["Une sus 5 fragmentos en la Corrupted Gemstone: empieza «Secret of the Barrow Deeps».","Combine their 5 shards into the Corrupted Gemstone: starts “Secret of the Barrow Deeps”."],
+["Entrega la gema a Thera Duskwhisper, en Cuna del Invierno (52.9, 40.4).","Hand the gem to Thera Duskwhisper in Winterspring (52.9, 40.4)."],
+["Sube a Honorable con jefes y Unsullied Owl Statuettes.","Reach Honored with bosses and Unsullied Owl Statuettes."],
+["Compra Intricate Filigree a Nelanna Keeneye por 200 o.","Buy Intricate Filigree from Nelanna Keeneye for 200g."],
+["Forja el Broche de los Guardianes y abre la Vord'anaar Prison.","Forge the Brooch of the Wardens and open the Vord'anaar Prison."]]};
+const drawLists=()=>{for(const k in lists){$('#'+k).innerHTML=lists[k].map((x,i)=>`<li><label><input type="checkbox" data-k="${k}" data-i="${i}" ${store.c[k+i]?'checked':''}><span>${lk(L(x))}</span></label></li>`).join('')+`<li style="border:0;padding-top:10px"><button class="reset-btn" data-reset="${k}">${t('reset')}</button></li>`;}prog();};
+const prog=()=>{for(const k in lists){const n=lists[k].length,d=lists[k].filter((_,i)=>store.c[k+i]).length;const p=$(`.prog[data-for="${k}"]`);p.querySelector('i').style.width=d/n*100+'%';p.querySelector('span').textContent=`${d} ${t('of')} ${n}`;}};
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.k){store.c[d.k+d.i]=e.target.checked;save();prog();}if(d.pk){store.c[d.pk]=e.target.checked;save();showP(store.p);}});
+document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.reset;if(!k)return;lists[k].forEach((_,i)=>delete store.c[k+i]);save();drawLists();});
+
+/* Reputación */
+const ranks=[[["Amistoso","Friendly"],3000,"#7fbf8a"],[["Honorable","Honored"],9000,"#5fb3a0"],[["Venerado","Revered"],21000,"#8fd0ff"],[["Exaltado","Exalted"],42000,"#c58cff"]];
+const rep=$('#myrep');
+const drawRep=()=>{const v=+rep.value||0;$('#repbars').innerHTML=ranks.map((r,i)=>{const lo=i?ranks[i-1][1]:0;const p=Math.max(0,Math.min(1,(v-lo)/(r[1]-lo)));return `<div><b style="color:${r[2]};font-size:14px">${L(r[0])}</b><span><i style="width:${p*100}%;background:${r[2]}"></i></span><small style="color:var(--mute);text-align:right">${fmt(r[1])}</small></div>`}).join('');
+const out=$('#repout');if(!v){out.textContent='';return;}
+const next=ranks.find(r=>v<r[1]);if(!next){out.textContent=t('exalted');return;}
+const need=next[1]-v;out.textContent=`${fmt(need)} ${t('forr')} ${L(next[0])}`+(v>=3000?` · ~${Math.ceil(need/1500)} ${t('statues')}`:'');};
+rep.value=store.rep||'';
+rep.addEventListener('input',()=>{store.rep=rep.value;save();drawRep()});
+
+/* Cuenta atrás */
+const tick=()=>{const now=new Date();const tt=new Date(now);tt.setUTCHours(4,0,0,0);let add=(3-now.getUTCDay()+7)%7;if(add==0&&now>=tt)add=7;tt.setUTCDate(tt.getUTCDate()+add);const s=Math.floor((tt-now)/1000);$('#cd').textContent=`${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min`;};
+tick();setInterval(tick,30000);
+
+/* Idioma */
+const applyLang=()=>{document.documentElement.lang=lang;
+$$('[data-en]').forEach(el=>{if(el.dataset.es===undefined)el.dataset.es=el.innerHTML;el.innerHTML=lang=='en'?el.dataset.en:el.dataset.es;});
+$$('[data-en-ph]').forEach(el=>{if(el.dataset.esPh===undefined)el.dataset.esPh=el.placeholder;el.placeholder=lang=='en'?el.dataset.enPh:el.dataset.esPh;});
+$('#q').setAttribute('aria-label',lang=='en'?'Search':'Buscar');
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
+document.title=lang=='en'?'Azeroth Eterna — WoW Forever Guide':'Azeroth Eterna — Guía de WoW Forever';
+drawZones();drawPgrid();showP(store.p);drawRaids();drawLists();drawRep();drawKey();whRefresh();
+if($('#q').value)filter($('#q').value);};
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.lang=lang;save();applyLang();}));
+
+/* Pestañas y búsqueda */
+const ids=['inicio','misiones','profesiones','raids','misiones-raid'];
+const cur=()=>{const h=location.hash.slice(1);return ids.includes(h)?h:'inicio'};
+const tabs=()=>{const id=cur();$('#hero').classList.toggle('hidden',id!='inicio');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==id));$$('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash=='#'+id));};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const filter=v=>{const tq=norm(v.trim());let n=0;
+const items=$$('main .card, main details.boss, main .pbtn');
+if(!tq){items.forEach(c=>c.classList.remove('hidden'));showR(store.r);$('#raidnav').classList.remove('hidden');$('#nada').hidden=true;tabs();return;}
+$$('main>section').forEach(s=>s.classList.add('on'));$('#hero').classList.add('hidden');$$('.rpanel').forEach(p=>p.classList.remove('hidden'));
+for(const c of items){const ok=norm(c.textContent).includes(tq);c.classList.toggle('hidden',!ok);if(ok){n++;if(c.tagName=='DETAILS')c.open=true;}}
+$$('.rpanel').forEach(p=>p.classList.toggle('hidden',!p.querySelector('details.boss:not(.hidden)')));
+$('#raidnav').classList.add('hidden');
+$('#nada').hidden=n>0;};
+$('#q').addEventListener('input',e=>filter(e.target.value));
+addEventListener('hashchange',()=>{$('#q').value='';filter('');window.scrollTo(0,0)});
+applyLang();tabs();
+}
+</script>
+</body>
+</html>
