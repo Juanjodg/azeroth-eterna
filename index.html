@@ -161,6 +161,20 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 @media(max-width:560px){.banner{padding:38px 8px 58px}.banner small{font-size:12px}.banner .capital{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.hang,.banner:hover::after{animation:none}}
 </style>
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:30px}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0b1612}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figure:first-child{grid-column:1/-1;aspect-ratio:21/9}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font:700 14px Cinzel,serif;color:#ffe9ad;background:linear-gradient(transparent,#000c)}
+.heroart .photo{width:100%;aspect-ratio:600/380;object-fit:cover;border-radius:14px;display:block}
+footer .wrap{display:flex;align-items:center;gap:14px}
+footer .fico{width:46px;height:46px;border-radius:10px;box-shadow:0 0 0 2px #e9c46a88,0 6px 14px #0009}
+footer .top{margin-left:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--gold);font-weight:700;white-space:nowrap}
+footer .top .zi{width:30px;height:30px;border-radius:8px}
+@media(max-width:600px){footer .wrap{flex-wrap:wrap}footer .top{margin-left:0}}
+</style>
 </head>
 <body>
 
@@ -226,7 +240,11 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 .wi.lgw{width:64px;height:64px;border-radius:10px;box-shadow:0 0 0 2px #e9c46a99,0 6px 18px #0008}
 .wi.got>svg{visibility:hidden}
 .wi>svg{width:100%;height:100%}
-@media(max-width:760px){.tools{width:100%}#q{flex:1;width:auto}.topnav .nav{justify-content:flex-start}}
+@media(max-width:760px){.tools{width:100%}#q{flex:1;width:auto}
+.topnav .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding-block:8px}
+.topnav .nav-item{min-width:0}
+.topnav .nav-link{flex-direction:column;justify-content:center;gap:4px;padding:6px 4px;min-height:52px;border-radius:12px;font-size:12.5px;line-height:1.1;white-space:normal;text-align:center;background:#ffffff08}
+.topnav .nav-link .wi{width:22px;height:22px}}
 </style>
 <header class="brand"><div class="wrap brandrow">
 <a class="logo" href="#inicio"><span class="wi lgw" data-w="home"><svg><use href="#i-tree"/></svg></span><span><b>Azeroth Eterna</b><small data-en="Your World of Warcraft: Forever guide">Tu guía de World of Warcraft: Forever</small></span></a>
@@ -331,6 +349,11 @@ main>section.on{display:block}
 <a href="#raids"><span class="wi lgw" data-w="raids"><svg><use href="#i-skull"/></svg></span><span><b data-en="Boss tactics">Tácticas de jefes</b><span data-en="22 bosses in 3 raids">22 jefes en 3 raids</span></span></a>
 <a href="#botin"><span class="wi lgw" data-w="loot"><svg><use href="#i-gem"/></svg></span><span><b data-en="Loot by class">Botín por clase</b><span data-en="Drop chance and who should take it">Probabilidad y quién debe llevárselo</span></span></a>
 <a href="#misiones-raid"><span class="wi lgw" data-w="rq"><svg><use href="#i-key"/></svg></span><span><b data-en="Attunements and rep">Accesos y reputación</b><span data-en="Onyxia, brooch and Watchers">Onyxia, broche y Watchers</span></span></a>
+</div>
+<div id="hyjalgal" hidden>
+<h2 data-en="Mount Hyjal">Monte Hyjal</h2>
+<p class="lead" data-en="In-game screenshots of the new level 55–60 zone and its raid.">Capturas del juego de la nueva zona de nivel 55–60 y su raid.</p>
+<div class="gal" id="galgrid"></div>
 </div>
 <h2 data-en="Raids open now">Raids abiertas ahora</h2>
 <p class="lead" data-en="Since December 9. Tap one for the boss-by-boss tactics.">Desde el 9 de diciembre. Toca una para ver las tácticas jefe a jefe.</p>
@@ -517,7 +540,7 @@ details.boss ul{margin:0;padding-left:1.1em}
 footer{background:#0b1612;border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><svg class="ic"><use href="#i-tree"/></svg><p style="margin:0" data-en="<b style='color:var(--gold)'>Azeroth Eterna</b> · Fan guide to World of Warcraft: Forever, not affiliated with Blizzard Entertainment. Icons drawn for this site. Data checked on December 13, 2026."><b style="color:var(--gold)">Azeroth Eterna</b> · Guía de fans de World of Warcraft: Forever, sin relación con Blizzard Entertainment. Iconos dibujados para esta web. Datos revisados el 13 de diciembre de 2026.</p></div></footer>
+<footer><div class="wrap"><span class="zi fico"><svg><use href="#i-tree"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_rune_01.jpg" loading="lazy"></span><p style="margin:0" data-en="<b style='color:var(--gold)'>Azeroth Eterna</b> · Fan guide to World of Warcraft: Forever, not affiliated with Blizzard Entertainment. Game icons and emblems via Wowhead; World of Warcraft is a trademark of Blizzard Entertainment. Data checked on December 13, 2026."><b style="color:var(--gold)">Azeroth Eterna</b> · Guía de fans de World of Warcraft: Forever, sin relación con Blizzard Entertainment. Iconos y emblemas del juego vía Wowhead; World of Warcraft es una marca de Blizzard Entertainment. Datos revisados el 13 de diciembre de 2026.</p><a class="top" href="#inicio" data-en="Back to top">Volver arriba</a></div></footer>
 
 <script>
 {
@@ -817,6 +840,13 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(
 $$('.zi img').forEach(i=>{const ok=()=>i.classList.add('ok'),bad=()=>i.remove();if(i.complete){i.naturalWidth?ok():bad();}else{i.addEventListener('load',ok);i.addEventListener('error',bad);}});
 const markCls=()=>$$('.cls').forEach(a=>a.classList.toggle('on',a.dataset.gocls===store.cls));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
+/* Capturas de Hyjal (img/hyjal-1.jpg … hyjal-6.jpg) */
+const CAPS=[['Nordrassil','Nordrassil'],['Cumbre de Hyjal','Hyjal Summit'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal']];
+const galImgs=[];let galDone=0;
+CAPS.forEach((c,i)=>{const im=new Image();im.onload=()=>{galImgs[i]=im.src;fin();};im.onerror=fin;im.src=`img/hyjal-${i+1}.jpg`;});
+function fin(){if(++galDone<CAPS.length)return;const got=galImgs.map((s,i)=>s&&[s,i]).filter(Boolean);if(!got.length)return;
+$('#galgrid').innerHTML=got.map(([s,i])=>`<figure><img src="${s}" alt="${L(CAPS[i])}" loading="lazy"><figcaption data-cap="${i}">${L(CAPS[i])}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
+const art=$('.heroart svg.art');if(art){const p=document.createElement('img');p.className='photo art';p.src=got[0][0];p.alt='Mount Hyjal';art.replaceWith(p);}}
 /* Facción */
 const drawFac=()=>{const f=store.fac||'';const fp=$('#facpick');fp.classList.toggle('chosen',!!f);$$('#facpick .banner').forEach(b=>b.classList.toggle('on',b.dataset.fac===f));
 $$('.faccard').forEach(c=>{c.classList.toggle('mine',c.dataset.fac===f);c.classList.toggle('dim',!!f&&c.dataset.fac!==f);});
@@ -831,7 +861,7 @@ let wiTries=0;const wiTimer=setInterval(()=>{if(applyWI()>=10||++wiTries>40)clea
 /* Animaciones al estilo Apple */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'}):null;
 const reveal=()=>{applyWI();$$('main h2, main .lead, main .card, .quick a, .raidc, .cls, .keyitems>div, .pbtn, details.boss, .cstep, .rhead, .shopbox, .cf-row, .cf-books>div, .tier').forEach(el=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i,8)*0.05+'s');if(io)io.observe(el);else el.classList.add('in');});};
-const art=$('.hero .art');let tk=false;addEventListener('scroll',()=>{if(tk||!art)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);art.style.transform=`translateY(${y*0.12}px) scale(${1+y/5000})`;tk=false;});},{passive:true});
+let tk=false;addEventListener('scroll',()=>{const art=$('.hero .art');if(tk||!art)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);art.style.transform=`translateY(${y*0.12}px) scale(${1+y/5000})`;tk=false;});},{passive:true});
 const countUp=()=>{$$('.stats b').forEach(b=>{const end=+b.textContent;if(!end)return;const t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});};
 
 /* Pestañas y búsqueda */
