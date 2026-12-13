@@ -105,6 +105,62 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 .tokenkey div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 @media(max-width:700px){.lrow{grid-template-columns:1fr 1fr}.lrow .nm{grid-column:1/-1}.facpick{gap:8px}.banner{padding:16px 8px 32px}}
 </style>
+<style>
+.zi{position:relative;display:inline-grid;place-items:center;overflow:hidden;flex:none;border-radius:10px;background:#0b1612}
+.zi>svg{width:100%;height:100%}
+.zi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.zi>img.ok{opacity:1}
+.zi.hi{width:44px;height:44px;box-shadow:0 0 0 2px #e9c46a66,0 6px 14px #0008}
+/* Hero standards */
+.heroart{position:relative}
+.hang{position:absolute;top:-36px;z-index:2;width:96px;height:190px;display:grid;justify-items:center;padding-top:34px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 14px 18px #000a)}
+.hang::before{content:"";position:absolute;top:22px;left:-10px;right:-10px;height:8px;border-radius:4px;background:linear-gradient(#f4d98a,#9c7a2e)}
+.hang::after{content:"";position:absolute;top:28px;inset-inline:0;bottom:0;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.hang.ali{left:5%}.hang.hor{right:5%;animation-delay:-2.5s}
+.hang.ali::after{background:linear-gradient(90deg,#0a2350,#1f56b8 30%,#163f8c 55%,#1f56b8 78%,#0a2350);box-shadow:inset 0 0 0 3px #e9c46a}
+.hang.hor::after{background:linear-gradient(90deg,#3a0808,#a51f1f 30%,#7c1515 55%,#a51f1f 78%,#3a0808)}
+.hang .crest{width:66px;height:66px;margin-top:22px;border-radius:50%;box-shadow:0 0 0 3px #e9c46a,0 4px 14px #000c}
+.hang.hor .crest{box-shadow:0 0 0 3px #1a1a1a,0 0 0 5px #b38b3f,0 4px 14px #000c}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+/* Faction picker */
+.facpick{gap:clamp(12px,3vw,34px);padding-top:18px}
+.banner{clip-path:none!important;background:none!important;box-shadow:none!important;padding:44px 22px 70px;isolation:isolate;transform-origin:50% 0}
+.banner::before{display:none}
+.banner::after{content:"";position:absolute;z-index:-1;top:14px;left:6%;right:6%;bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,75% 90%,50% 100%,25% 90%,0 100%);transition:filter .4s}
+.banner.ali::after{background:radial-gradient(ellipse at 50% 30%,#ffffff22,transparent 60%),repeating-linear-gradient(90deg,#0000 0 38px,#0003 38px 46px,#0000 46px 84px),linear-gradient(180deg,#2a66d1,#0d2a5c 85%);box-shadow:inset 0 0 0 5px #e9c46a,inset 0 0 0 9px #0d2a5c,inset 0 0 0 11px #e9c46a88}
+.banner.hor::after{background:radial-gradient(ellipse at 50% 30%,#ffffff18,transparent 60%),repeating-linear-gradient(90deg,#0000 0 38px,#0004 38px 46px,#0000 46px 84px),linear-gradient(180deg,#b72424,#3a0808 85%);box-shadow:inset 0 0 0 5px #1b1b1b,inset 0 0 0 9px #6e1010,inset 0 0 0 11px #b38b3f99}
+.banner .pole{position:absolute;top:4px;left:0;right:0;height:14px;border-radius:7px;background:linear-gradient(#f6dc94,#b8902f 55%,#6d521a);box-shadow:0 4px 10px #000a}
+.banner .pole::before,.banner .pole::after{content:"";position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c79a35 55%,#6d521a)}
+.banner .pole::before{left:-8px}.banner .pole::after{right:-8px}
+.banner .emb{width:clamp(84px,12vw,116px);height:clamp(84px,12vw,116px);border-radius:50%;box-shadow:0 0 0 4px #e9c46a,0 0 0 9px #0006,0 14px 30px #000b;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.banner.hor .emb{box-shadow:0 0 0 4px #b38b3f,0 0 0 9px #0007,0 14px 30px #000b}
+.banner .capital{font:700 12px Cinzel,serif;letter-spacing:.08em;color:#ffe9ad;opacity:.85;text-align:center}
+.banner .tassels{position:absolute;bottom:-6px;left:6%;right:6%;height:18px;display:flex;justify-content:space-between;pointer-events:none}
+.banner .tassels::before,.banner .tassels::after{content:"";width:10px;height:22px;border-radius:0 0 5px 5px;background:linear-gradient(#e9c46a,#8a6a24)}
+.banner:hover{transform:translateY(-4px)}
+.banner:hover .emb{transform:scale(1.06) rotate(-3deg)}
+.banner:hover::after{animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(1.2deg)}}
+/* Raids & classes */
+.raids3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:30px}
+.raidc{position:relative;display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#13261e),#0f1d18 70%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.raidc::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--c) 35%,transparent),transparent 70%)}
+.raidc:hover{transform:translateY(-5px);box-shadow:0 18px 40px #000a}
+.raidc .ri{width:72px;height:72px;border-radius:14px;box-shadow:0 0 0 2px var(--c),0 8px 20px #000a}
+.raidc small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.raidc b{display:block;font:700 21px Cinzel,serif;color:#fff}
+.raidc span span{font-size:14px;color:var(--mute)}
+.raidc .go{position:absolute;right:16px;bottom:10px;font-style:normal;font-size:13px;font-weight:800;color:var(--c)}
+.clsrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:30px}
+.cls{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:14px;text-decoration:none;background:var(--card2);border:1px solid var(--line);transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,background .3s}
+.cls .ci{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--c),0 6px 14px #0009}
+.cls b{font-size:14px;color:var(--c)}
+.cls:hover{transform:translateY(-4px);border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card2))}
+.cls.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card2))}
+@media(max-width:820px){.hang{width:70px;height:140px;top:-28px}.hang .crest{width:46px;height:46px;margin-top:16px}}
+@media(max-width:560px){.banner{padding:38px 8px 58px}.banner small{font-size:12px}.banner .capital{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.hang,.banner:hover::after{animation:none}}
+</style>
 </head>
 <body>
 
@@ -227,6 +283,7 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 </div>
 <div class="reset"><span class="wi" data-w="home" style="width:32px;height:32px"><svg><use href="#i-cave"/></svg></span><span><span data-en="Weekly raid reset (EU, Wednesday 05:00 CET):">Reinicio semanal de raids (UE, miércoles 05:00):</span> <b id="cd">—</b></span></div>
 </div>
+<div class="heroart"><div class="hang ali"><span class="zi crest"><svg><use href="#i-ali"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/ui_allianceicon.jpg" loading="lazy"></span></div><div class="hang hor"><span class="zi crest"><svg><use href="#i-hor"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/ui_hordeicon.jpg" loading="lazy"></span></div>
 <svg class="art" viewBox="0 0 600 380" role="img" aria-label="Nordrassil, Mount Hyjal">
 <rect width="600" height="380" fill="#0d1d27"/>
 <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="70" r="1"/><circle cx="210" cy="30" r="1.3"/><circle cx="330" cy="60" r="1"/><circle cx="560" cy="150" r="1.2"/><circle cx="90" cy="140" r="1"/><circle cx="380" cy="20" r="1"/></g>
@@ -238,7 +295,7 @@ main>section.on{animation:secIn .7s cubic-bezier(.16,1,.3,1)}
 <g fill="#ff7a3d"><circle cx="228" cy="118" r="3"/><circle cx="374" cy="121" r="3"/><circle cx="300" cy="70" r="3"/><circle cx="332" cy="98" r="2"/><circle cx="266" cy="94" r="2"/><circle cx="210" cy="200" r="2"/><circle cx="410" cy="190" r="2"/></g>
 <path d="M0 352 C150 336 260 370 400 350 S560 344 600 352 V380 H0Z" fill="#0f1d18"/>
 <text x="300" y="300" text-anchor="middle" fill="#e9c46a" font-family="Cinzel,serif" font-size="18">Mount Hyjal · Nordrassil</text>
-</svg>
+</svg></div>
 </div></section>
 
 <style>
@@ -265,8 +322,8 @@ main>section.on{display:block}
 <h2 data-en="Choose your faction">Elige tu facción</h2>
 <p class="lead" data-en="We’ll put your faction’s routes, quest givers and attunement first across the site.">Pondremos primero las rutas, misiones y accesos de tu facción en toda la web.</p>
 <div class="facpick" id="facpick">
-<button class="banner ali" data-fac="ali"><span class="wi" data-w="ali"><svg><use href="#i-ali"/></svg></span><b data-en="ALLIANCE">ALIANZA</b><small data-en="Humans, Dwarves, Night Elves, Gnomes and Skyborne">Humanos, enanos, elfos de la noche, gnomos y Skyborne</small></button>
-<button class="banner hor" data-fac="hor"><span class="wi" data-w="hor"><svg><use href="#i-hor"/></svg></span><b data-en="HORDE">HORDA</b><small data-en="Orcs, Undead, Tauren, Trolls and Skyborne">Orcos, no-muertos, tauren, trols y Skyborne</small></button>
+<button class="banner ali" data-fac="ali"><i class="pole"></i><span class="zi emb"><svg><use href="#i-ali"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/achievement_pvp_a_a.jpg" loading="lazy"></span><b data-en="ALLIANCE">ALIANZA</b><small data-en="Humans, Dwarves, Night Elves, Gnomes and Skyborne">Humanos, enanos, elfos de la noche, gnomos y Skyborne</small><span class="capital" data-en="Stormwind · Ironforge · Darnassus">Ventormenta · Forjaz · Darnassus</span><i class="tassels"></i></button>
+<button class="banner hor" data-fac="hor"><i class="pole"></i><span class="zi emb"><svg><use href="#i-hor"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/achievement_pvp_h_h.jpg" loading="lazy"></span><b data-en="HORDE">HORDA</b><small data-en="Orcs, Undead, Tauren, Trolls and Skyborne">Orcos, no-muertos, tauren, trols y Skyborne</small><span class="capital" data-en="Orgrimmar · Undercity · Thunder Bluff">Orgrimmar · Entrañas · Cima del Trueno</span><i class="tassels"></i></button>
 </div>
 <div class="quick">
 <a href="#misiones"><span class="wi lgw" data-w="quests"><svg><use href="#i-boot"/></svg></span><span><b data-en="Level to 60">Sube al 60</b><span data-en="Zone and dungeon route">Ruta de zonas y mazmorras</span></span></a>
@@ -275,15 +332,21 @@ main>section.on{display:block}
 <a href="#botin"><span class="wi lgw" data-w="loot"><svg><use href="#i-gem"/></svg></span><span><b data-en="Loot by class">Botín por clase</b><span data-en="Drop chance and who should take it">Probabilidad y quién debe llevárselo</span></span></a>
 <a href="#misiones-raid"><span class="wi lgw" data-w="rq"><svg><use href="#i-key"/></svg></span><span><b data-en="Attunements and rep">Accesos y reputación</b><span data-en="Onyxia, brooch and Watchers">Onyxia, broche y Watchers</span></span></a>
 </div>
+<h2 data-en="Raids open now">Raids abiertas ahora</h2>
+<p class="lead" data-en="Since December 9. Tap one for the boss-by-boss tactics.">Desde el 9 de diciembre. Toca una para ver las tácticas jefe a jefe.</p>
+<div class="raids3"><a class="raidc" href="#raids" data-gor="bd" style="--c:#3FC7EB"><span class="zi ri"><svg><use href="#i-cave"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frozencore.jpg" loading="lazy"></span><span><small data-en="10 players">10 jugadores</small><b>Barrow Deeps</b><span data-en="Frozen crypts: 8 bosses, 10 players">Criptas heladas: 8 jefes, 10 jugadores</span></span><em class="go" data-en="Tactics →">Tácticas →</em></a><a class="raidc" href="#raids" data-gor="hs" style="--c:#AAD372"><span class="zi ri"><svg><use href="#i-tree"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_protectionformnature.jpg" loading="lazy"></span><span><small data-en="20 players">20 jugadores</small><b>Hyjal Summit</b><span data-en="The summit of Nordrassil: 13 bosses, 20 players">La cumbre de Nordrassil: 13 jefes, 20 jugadores</span></span><em class="go" data-en="Tactics →">Tácticas →</em></a><a class="raidc" href="#raids" data-gor="ony" style="--c:#ff7a3d"><span class="zi ri"><svg><use href="#i-dragon"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_head_dragon_black.jpg" loading="lazy"></span><span><small data-en="40 players">40 jugadores</small><b>Onyxia's Lair</b><span data-en="The black dragon’s lair: 40 players">La guarida de la dragona negra: 40 jugadores</span></span><em class="go" data-en="Tactics →">Tácticas →</em></a></div>
+<h2 data-en="What’s your class?">¿Cuál es tu clase?</h2>
+<p class="lead" data-en="Tap it and we’ll show you the loot that’s yours in every raid and dungeon.">Tócala y te enseñamos el botín que es para ti en cada raid y mazmorra.</p>
+<div class="clsrow"><a class="cls" href="#botin" data-gocls="war" style="--c:#C69B6D"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg" loading="lazy"></span><b data-en="Warrior">Guerrero</b></a><a class="cls" href="#botin" data-gocls="pal" style="--c:#F48CBA"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_paladin.jpg" loading="lazy"></span><b data-en="Paladin">Paladín</b></a><a class="cls" href="#botin" data-gocls="hun" style="--c:#AAD372"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" loading="lazy"></span><b data-en="Hunter">Cazador</b></a><a class="cls" href="#botin" data-gocls="rog" style="--c:#FFF468"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg" loading="lazy"></span><b data-en="Rogue">Pícaro</b></a><a class="cls" href="#botin" data-gocls="pri" style="--c:#FFFFFF"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg" loading="lazy"></span><b data-en="Priest">Sacerdote</b></a><a class="cls" href="#botin" data-gocls="sha" style="--c:#2a8bff"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" loading="lazy"></span><b data-en="Shaman">Chamán</b></a><a class="cls" href="#botin" data-gocls="mag" style="--c:#3FC7EB"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg" loading="lazy"></span><b data-en="Mage">Mago</b></a><a class="cls" href="#botin" data-gocls="wlk" style="--c:#8788EE"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_warlock.jpg" loading="lazy"></span><b data-en="Warlock">Brujo</b></a><a class="cls" href="#botin" data-gocls="dru" style="--c:#FF7C0A"><span class="zi ci"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/classicon_druid.jpg" loading="lazy"></span><b data-en="Druid">Druida</b></a></div>
 <h2 data-en="Key items">Objetos clave</h2>
 <p class="lead" data-en="Pass the mouse over any gold link to see its in-game tooltip. They come from the Wowhead database for Forever.">Pasa el ratón por cualquier enlace dorado para ver su ficha del juego. Salen de la base de datos de Wowhead para Forever.</p>
 <div class="keyitems" id="keyitems" style="margin-bottom:30px"></div>
 <h2 data-en="What is WoW Forever">Qué es WoW Forever</h2>
 <p class="lead" data-en="A Blizzard “Classic+”: Azeroth at level 60 with new zones, dungeons and raids, the Skyborne race and systems like Legacy, camping and reagent bags. There is no realm list: you pick a ruleset (Normal, PvP, RP, RP-PvP and, later, Hardcore).">Un «Classic+» de Blizzard: Azeroth al nivel 60 con zonas, mazmorras y raids nuevas, la raza Skyborne y sistemas como el Legado, el campamento y las bolsas de componentes. No hay lista de reinos: eliges un tipo (Normal, JcJ, Rol, Rol-JcJ y, más adelante, Hardcore).</p>
 <div class="grid">
-<div class="card"><div class="head"><svg class="ic"><use href="#i-tree"/></svg><h3 data-en="What’s new">Lo nuevo</h3></div><ul data-en="<li>Over 1,000 new quests and expanded classic zones.</li><li>Zones: Riverglades (33–54), Mount Hyjal (55–60), Shen'dralas and Zephras Isle.</li><li>Dalaran in Alterac and the Darkspear Islands battleground.</li><li>Skyborne race for both factions.</li>"><li>Más de 1.000 misiones nuevas y zonas clásicas ampliadas.</li><li>Zonas: Riverglades (33–54), Monte Hyjal (55–60), Shen'dralas e Isla Zephras.</li><li>Dalaran en Alterac y el campo de batalla Islas Lanza Negra.</li><li>Raza Skyborne para ambas facciones.</li></ul></div>
-<div class="card"><div class="head"><svg class="ic"><use href="#i-sword"/></svg><h3 data-en="Character milestones">Hitos del personaje</h3></div><ul data-en="<li><b>Level 40:</b> apprentice riding (90g, +60%; first mount free) and dual spec (50g).</li><li><b>Level 60:</b> epic riding (900g, +100%; mounts 200g).</li><li>Legacy points at levels 25, 40 and 60 per class. 65 in total, rewards at 15, 25, 40 and 55.</li>"><li><b>Nivel 40:</b> monta aprendiz (90 o, +60 %; la primera montura es gratis) y doble especialización (50 o).</li><li><b>Nivel 60:</b> monta épica (900 o, +100 %; monturas a 200 o).</li><li>Puntos de Legado a los niveles 25, 40 y 60 de cada clase. Hay 65 en total y premios a los 15, 25, 40 y 55.</li></ul></div>
-<div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="Calendar">Calendario</h3></div><ul data-en="<li><b>Nov 4, 2026:</b> launch.</li><li><b>Dec 9, 2026:</b> Barrow Deeps, Hyjal Summit and Onyxia open.</li><li><b>Winter:</b> Hardcore mode.</li><li><b>Spring 2027:</b> 2 raids, 2 dungeons and a legendary questline.</li><li><b>Summer 2027:</b> revamped iconic raid and profession updates.</li>"><li><b>4 nov 2026:</b> lanzamiento.</li><li><b>9 dic 2026:</b> abren Barrow Deeps, Hyjal Summit y Onyxia.</li><li><b>Invierno:</b> modo Hardcore.</li><li><b>Primavera 2027:</b> 2 raids, 2 mazmorras y cadena legendaria.</li><li><b>Verano 2027:</b> raid icónica renovada y cambios de profesiones.</li></ul></div>
+<div class="card"><div class="head"><span class="zi hi"><svg><use href="#i-tree"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_map_01.jpg" loading="lazy"></span><h3 data-en="What’s new">Lo nuevo</h3></div><ul data-en="<li>Over 1,000 new quests and expanded classic zones.</li><li>Zones: Riverglades (33–54), Mount Hyjal (55–60), Shen'dralas and Zephras Isle.</li><li>Dalaran in Alterac and the Darkspear Islands battleground.</li><li>Skyborne race for both factions.</li>"><li>Más de 1.000 misiones nuevas y zonas clásicas ampliadas.</li><li>Zonas: Riverglades (33–54), Monte Hyjal (55–60), Shen'dralas e Isla Zephras.</li><li>Dalaran en Alterac y el campo de batalla Islas Lanza Negra.</li><li>Raza Skyborne para ambas facciones.</li></ul></div>
+<div class="card"><div class="head"><span class="zi hi"><svg><use href="#i-sword"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/ability_mount_ridinghorse.jpg" loading="lazy"></span><h3 data-en="Character milestones">Hitos del personaje</h3></div><ul data-en="<li><b>Level 40:</b> apprentice riding (90g, +60%; first mount free) and dual spec (50g).</li><li><b>Level 60:</b> epic riding (900g, +100%; mounts 200g).</li><li>Legacy points at levels 25, 40 and 60 per class. 65 in total, rewards at 15, 25, 40 and 55.</li>"><li><b>Nivel 40:</b> monta aprendiz (90 o, +60 %; la primera montura es gratis) y doble especialización (50 o).</li><li><b>Nivel 60:</b> monta épica (900 o, +100 %; monturas a 200 o).</li><li>Puntos de Legado a los niveles 25, 40 y 60 de cada clase. Hay 65 en total y premios a los 15, 25, 40 y 55.</li></ul></div>
+<div class="card"><div class="head"><span class="zi hi"><svg><use href="#i-scroll"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_note_01.jpg" loading="lazy"></span><h3 data-en="Calendar">Calendario</h3></div><ul data-en="<li><b>Nov 4, 2026:</b> launch.</li><li><b>Dec 9, 2026:</b> Barrow Deeps, Hyjal Summit and Onyxia open.</li><li><b>Winter:</b> Hardcore mode.</li><li><b>Spring 2027:</b> 2 raids, 2 dungeons and a legendary questline.</li><li><b>Summer 2027:</b> revamped iconic raid and profession updates.</li>"><li><b>4 nov 2026:</b> lanzamiento.</li><li><b>9 dic 2026:</b> abren Barrow Deeps, Hyjal Summit y Onyxia.</li><li><b>Invierno:</b> modo Hardcore.</li><li><b>Primavera 2027:</b> 2 raids, 2 mazmorras y cadena legendaria.</li><li><b>Verano 2027:</b> raid icónica renovada y cambios de profesiones.</li></ul></div>
 </div>
 </section>
 
@@ -712,7 +775,7 @@ $$('[data-en-ph]').forEach(el=>{if(el.dataset.esPh===undefined)el.dataset.esPh=e
 $('#q').setAttribute('aria-label',lang=='en'?'Search':'Buscar');
 $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 document.title=lang=='en'?'Azeroth Eterna — WoW Forever Guide':'Azeroth Eterna — Guía de WoW Forever';
-drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawRep();drawKey();drawLoot();drawFac();whRefresh();
+drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawRep();drawKey();drawLoot();drawFac();markCls();whRefresh();
 if($('#q').value)filter($('#q').value);};
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.lang=lang;save();applyLang();}));
 
@@ -750,6 +813,10 @@ $('#tokenkey').innerHTML=Object.entries(TOK).map(([k,v])=>`<div><b style="font-f
 save();whRefresh();reveal();};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(c){store.cls=c.dataset.cls;drawLoot();return;}const li=e.target.closest('[data-li]');if(li){store.li=li.dataset.li;drawLoot();}});
 
+/* Imágenes de iconos (Wowhead) con respaldo */
+$$('.zi img').forEach(i=>{const ok=()=>i.classList.add('ok'),bad=()=>i.remove();if(i.complete){i.naturalWidth?ok():bad();}else{i.addEventListener('load',ok);i.addEventListener('error',bad);}});
+const markCls=()=>$$('.cls').forEach(a=>a.classList.toggle('on',a.dataset.gocls===store.cls));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
 /* Facción */
 const drawFac=()=>{const f=store.fac||'';const fp=$('#facpick');fp.classList.toggle('chosen',!!f);$$('#facpick .banner').forEach(b=>b.classList.toggle('on',b.dataset.fac===f));
 $$('.faccard').forEach(c=>{c.classList.toggle('mine',c.dataset.fac===f);c.classList.toggle('dim',!!f&&c.dataset.fac!==f);});
@@ -763,7 +830,7 @@ let wiTries=0;const wiTimer=setInterval(()=>{if(applyWI()>=10||++wiTries>40)clea
 
 /* Animaciones al estilo Apple */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'}):null;
-const reveal=()=>{applyWI();$$('main h2, main .lead, main .card, .quick a, .keyitems>div, .pbtn, details.boss, .cstep, .rhead, .shopbox, .cf-row, .cf-books>div, .tier').forEach(el=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i,8)*0.05+'s');if(io)io.observe(el);else el.classList.add('in');});};
+const reveal=()=>{applyWI();$$('main h2, main .lead, main .card, .quick a, .raidc, .cls, .keyitems>div, .pbtn, details.boss, .cstep, .rhead, .shopbox, .cf-row, .cf-books>div, .tier').forEach(el=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i,8)*0.05+'s');if(io)io.observe(el);else el.classList.add('in');});};
 const art=$('.hero .art');let tk=false;addEventListener('scroll',()=>{if(tk||!art)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);art.style.transform=`translateY(${y*0.12}px) scale(${1+y/5000})`;tk=false;});},{passive:true});
 const countUp=()=>{$$('.stats b').forEach(b=>{const end=+b.textContent;if(!end)return;const t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});};
 
