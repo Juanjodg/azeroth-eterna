@@ -583,7 +583,15 @@ const WH='https://www.wowhead.com/forever/item=';
 const itm=n=>W[n]?`<a class="wh" href="${WH}${W[n]}" target="_blank" rel="noopener">${n}</a>`:n;
 const WRX=new RegExp('('+Object.keys(W).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![^<]*>)','g');
 const lk=s=>s.replace(WRX,m=>itm(m));
-let whT=0;const whRefresh=()=>{clearTimeout(whT);whT=setTimeout(()=>{try{if(window.WH&&WH.Tooltips&&WH.Tooltips.refreshLinks)WH.Tooltips.refreshLinks();else if(window.$WowheadPower)$WowheadPower.refreshLinks();}catch(e){}},50);};
+let whT=0,whF=0;const NOES=new Set(store.noes||[]);
+/* Nombres en español: Wowhead los tiene para los objetos clásicos; los nuevos de Forever se quedan en inglés */
+const whLocale=()=>{const es=lang!=='en';whTooltips.renameLinks=es;
+$$('a[href*="wowhead.com/forever/"]').forEach(a=>{if(a.closest('#whsrc'))return;const k=a.getAttribute('href').split('/forever/')[1];
+if(es&&!NOES.has(k))a.setAttribute('data-wowhead','domain=es');else a.removeAttribute('data-wowhead');});
+clearTimeout(whF);if(es)whF=setTimeout(()=>{let n=0;$$('a[data-wowhead="domain=es"]').forEach(a=>{if(a.querySelector('span,ins'))return;
+const k=a.getAttribute('href').split('/forever/')[1];NOES.add(k);const b=document.createElement('a');for(const at of a.attributes)if(at.name!=='data-wowhead')b.setAttribute(at.name,at.value);b.textContent=a.textContent;a.replaceWith(b);n++;});
+if(n){store.noes=[...NOES];save();try{WH.Tooltips.refreshLinks();}catch(e){}}},5000);};
+const whRefresh=()=>{clearTimeout(whT);whT=setTimeout(()=>{whLocale();try{if(window.WH&&WH.Tooltips&&WH.Tooltips.refreshLinks)WH.Tooltips.refreshLinks();else if(window.$WowheadPower)$WowheadPower.refreshLinks();}catch(e){}},50);};
 
 /* Textos de interfaz */
 const T={new:['Nueva','New'],lvl:['Nivel','Level'],combo:['Combina con','Pairs with'],route:['Ruta paso a paso','Step-by-step route'],crafts:['fabricaciones','crafts'],about:['unas','about'],
