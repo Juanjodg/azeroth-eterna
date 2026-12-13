@@ -352,8 +352,9 @@ main>section.on{display:block}
 </div>
 <div id="hyjalgal" hidden>
 <h2 data-en="Mount Hyjal">Monte Hyjal</h2>
-<p class="lead" data-en="In-game screenshots of the new level 55–60 zone and its raid.">Capturas del juego de la nueva zona de nivel 55–60 y su raid.</p>
+<p class="lead" data-en="The new level 55–60 zone, home to Hyjal Summit and the Barrow Deeps.">La nueva zona de nivel 55–60, donde están Hyjal Summit y Barrow Deeps.</p>
 <div class="gal" id="galgrid"></div>
+<p class="note" style="margin-top:-18px" data-en="Images: © Blizzard Entertainment, from the official World of Warcraft: Forever news.">Imágenes: © Blizzard Entertainment, de las noticias oficiales de World of Warcraft: Forever.</p>
 </div>
 <h2 data-en="Raids open now">Raids abiertas ahora</h2>
 <p class="lead" data-en="Since December 9. Tap one for the boss-by-boss tactics.">Desde el 9 de diciembre. Toca una para ver las tácticas jefe a jefe.</p>
@@ -540,7 +541,7 @@ details.boss ul{margin:0;padding-left:1.1em}
 footer{background:#0b1612;border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><span class="zi fico"><svg><use href="#i-tree"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_rune_01.jpg" loading="lazy"></span><p style="margin:0" data-en="<b style='color:var(--gold)'>Azeroth Eterna</b> · Fan guide to World of Warcraft: Forever, not affiliated with Blizzard Entertainment. Game icons and emblems via Wowhead; World of Warcraft is a trademark of Blizzard Entertainment. Data checked on December 13, 2026."><b style="color:var(--gold)">Azeroth Eterna</b> · Guía de fans de World of Warcraft: Forever, sin relación con Blizzard Entertainment. Iconos y emblemas del juego vía Wowhead; World of Warcraft es una marca de Blizzard Entertainment. Datos revisados el 13 de diciembre de 2026.</p><a class="top" href="#inicio" data-en="Back to top">Volver arriba</a></div></footer>
+<footer><div class="wrap"><span class="zi fico"><svg><use href="#i-tree"/></svg><img alt="" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_rune_01.jpg" loading="lazy"></span><p style="margin:0" data-en="<b style='color:var(--gold)'>Azeroth Eterna</b> · Fan guide to World of Warcraft: Forever, not affiliated with Blizzard Entertainment. Game icons and emblems via Wowhead; Mount Hyjal images © Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment. Data checked on December 13, 2026."><b style="color:var(--gold)">Azeroth Eterna</b> · Guía de fans de World of Warcraft: Forever, sin relación con Blizzard Entertainment. Iconos y emblemas del juego vía Wowhead; imágenes de Monte Hyjal © Blizzard Entertainment. World of Warcraft es una marca de Blizzard Entertainment. Datos revisados el 13 de diciembre de 2026.</p><a class="top" href="#inicio" data-en="Back to top">Volver arriba</a></div></footer>
 
 <script>
 {
@@ -840,13 +841,13 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(
 $$('.zi img').forEach(i=>{const ok=()=>i.classList.add('ok'),bad=()=>i.remove();if(i.complete){i.naturalWidth?ok():bad();}else{i.addEventListener('load',ok);i.addEventListener('error',bad);}});
 const markCls=()=>$$('.cls').forEach(a=>a.classList.toggle('on',a.dataset.gocls===store.cls));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
-/* Capturas de Hyjal (img/hyjal-1.jpg … hyjal-6.jpg) */
-const CAPS=[['Nordrassil','Nordrassil'],['Cumbre de Hyjal','Hyjal Summit'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal'],['Monte Hyjal','Mount Hyjal']];
-const galImgs=[];let galDone=0;
-CAPS.forEach((c,i)=>{const im=new Image();im.onload=()=>{galImgs[i]=im.src;fin();};im.onerror=fin;im.src=`img/hyjal-${i+1}.jpg`;});
-function fin(){if(++galDone<CAPS.length)return;const got=galImgs.map((s,i)=>s&&[s,i]).filter(Boolean);if(!got.length)return;
-$('#galgrid').innerHTML=got.map(([s,i])=>`<figure><img src="${s}" alt="${L(CAPS[i])}" loading="lazy"><figcaption data-cap="${i}">${L(CAPS[i])}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
-const art=$('.heroart svg.art');if(art){const p=document.createElement('img');p.className='photo art';p.src=got[0][0];p.alt='Mount Hyjal';art.replaceWith(p);}}
+/* Monte Hyjal: imágenes oficiales de Blizzard (+ capturas propias en img/hyjal-N.jpg) */
+const GAL=[['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/UUIIBVJQ5URB1789247713326.png',['Ruinas kaldorei al atardecer','Kaldorei ruins at sunset']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/hl/HLED7ABL57AT1789335246431.png',['Nordrassil entre la niebla','Nordrassil in the mist']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/PDY6PFDLQDLA1789247713230.png',['Cavernas heladas','Frozen caverns']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/fo/FOU74XKXWD931789247935672.png',['Un estanque del bosque renacido','A pool in the reborn forest']]];
+const galDraw=extra=>{const all=GAL.concat(extra);$('#galgrid').innerHTML=all.map(([s,c])=>`<figure><img src="${s}" alt="${L(c)}" loading="lazy" decoding="async"><figcaption>${L(c)}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
+$$('#galgrid img').forEach(i=>i.addEventListener('error',()=>i.closest('figure').remove()));};
+const own=[];let ownN=0;for(let i=1;i<=6;i++){const im=new Image();im.onload=()=>{own[i]=[im.src,['Captura de Monte Hyjal','Mount Hyjal screenshot']];};im.onloadend=null;im.onerror=()=>{};im.src=`img/hyjal-${i}.jpg`;}
+galDraw([]);setTimeout(()=>{const ex=own.filter(Boolean);if(ex.length)galDraw(ex);},2500);
+{const art=$('.heroart svg.art');if(art){const p=new Image();p.className='photo art';p.alt=L(GAL[0][1]);p.onload=()=>{if(art.isConnected)art.replaceWith(p);};p.src=GAL[0][0];}}
 /* Facción */
 const drawFac=()=>{const f=store.fac||'';const fp=$('#facpick');fp.classList.toggle('chosen',!!f);$$('#facpick .banner').forEach(b=>b.classList.toggle('on',b.dataset.fac===f));
 $$('.faccard').forEach(c=>{c.classList.toggle('mine',c.dataset.fac===f);c.classList.toggle('dim',!!f&&c.dataset.fac!==f);});
