@@ -24,6 +24,12 @@ button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 <style>
 a.wh{color:var(--gold);text-decoration:none;border-bottom:1px dotted #e9c46a66}
 a.wh:hover{border-bottom-color:var(--gold)}
+.picon{display:none;line-height:0}
+.picon:not(:empty){display:inline-block}
+.picon:not(:empty)+svg{display:none}
+.picon.nopt{pointer-events:none}
+.picon .iconlarge,.picon ins{margin:0!important}
+.keyitems a.wh{font-size:17px;border:0}
 .keyitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .keyitems div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .keyitems small{color:var(--mute);font-size:14px}
@@ -437,8 +443,10 @@ g:[["1–75","Raw Brilliant Smallfish · Raw Longjaw Mud Snapper",["Cualquier ag
 t:[["Usa cebos para fallar menos: Shiny Bauble (+25) y Nightcrawlers (+50).","Use lures to miss less: Shiny Bauble (+25) and Nightcrawlers (+50)."],["Oily Blackmouth y Firefin Snapper sirven para Alquimia: se venden bien.","Oily Blackmouth and Firefin Snapper are Alchemy reagents and sell well."],["Combínala con Cocina: casi todo lo que pescas se cocina.","Pair it with Cooking: almost everything you catch can be cooked."]]}];
 const parse=s=>s.split('|').map(x=>{const m=x.match(/^(\d+) (.+)$/);return [+m[1],m[2]]});
 const kc={'Fabricación':'new','Recolección':'','Secundaria':'frost'};
+const SPL={alch:2259,bs:2018,ench:7411,eng:4036,lw:2108,tail:3908,herb:2366,mine:2575,skin:8613,cook:2550,aid:3273,fish:7620};
+const picon=(id,cls)=>`<a class="picon ${cls||''}" href="https://www.wowhead.com/forever/spell=${SPL[id]}" data-wh-icon-size="large" data-wh-rename-link="false" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"></a>`;
 const GR=[['Fabricación',['Principales de fabricación','Crafting professions']],['Recolección',['Recolección','Gathering']],['Secundaria',['Secundarias','Secondary skills']]];
-const drawPgrid=()=>{$('#pgrid').innerHTML=GR.map(([k,lab])=>`<div style="grid-column:1/-1" class="pgroup">${L(lab)}</div>`+P.filter(p=>p.k==k).map(p=>`<button class="pbtn" data-p="${p.id}" aria-pressed="${store.p==p.id}">${ic(p.ic)}${L(p.n)}</button>`).join('')).join('');};
+const drawPgrid=()=>{$('#pgrid').innerHTML=GR.map(([k,lab])=>`<div style="grid-column:1/-1" class="pgroup">${L(lab)}</div>`+P.filter(p=>p.k==k).map(p=>`<button class="pbtn" data-p="${p.id}" aria-pressed="${store.p==p.id}">${picon(p.id,'nopt')}${ic(p.ic)}${L(p.n)}</button>`).join('')).join('');};
 const showP=id=>{const p=P.find(x=>x.id==id)||P[0];store.p=p.id;save();
 $$('.pbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p.id));
 let body='';
@@ -452,7 +460,7 @@ body=`<div class="shopbox"><div class="shophead"><h4>${ic('i-scroll','ic sm')}${
 <h4>${t('route')}</h4><div class="prog"><div><i style="width:${done/p.r.length*100}%"></i></div><span>${done} ${t('of')} ${p.r.length} ${t('steps')}</span></div><ul class="checks psteps">${rows}</ul>
 <div class="tips">${tips}<p class="note">${t('estNote')}</p></div>`;}
 else body=`<div class="tips" style="margin-top:0"><div><h4>${t('climb')}</h4><div class="tiers">${p.g.map(x=>`<div class="tier"><b>${x[0]}</b><div>${L(x[1]).split(' · ').map(itm).join(' · ')}<small>${lk(L(x[2]))}</small></div></div>`).join('')}</div></div>${tips}</div>`;
-$('#pdetail').innerHTML=`<div class="ptop">${ic(p.ic)}<div><h3>${L(p.n)}</h3><span class="tag ${kc[p.k]}">${L(T.kinds[p.k])}</span><span class="tag">${t('combo')} ${L(p.par)}</span></div></div><p style="margin-top:0">${L(p.for)}</p>${body}`;whRefresh();};
+$('#pdetail').innerHTML=`<div class="ptop">${picon(p.id)}${ic(p.ic)}<div><h3>${L(p.n)}</h3><span class="tag ${kc[p.k]}">${L(T.kinds[p.k])}</span><span class="tag">${t('combo')} ${L(p.par)}</span></div></div><p style="margin-top:0">${L(p.for)}</p>${body}`;whRefresh();};
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)showP(b.dataset.p)});
 
 /* Raids */
@@ -504,7 +512,7 @@ $('#raidnav').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* Objetos clave */
 const KEY=[["Drakefire Amulet",["Tu llave para Onyxia: llévalo en las bolsas.","Your key to Onyxia: keep it in your bags."]],["Black Lotus",["La planta más cara: frascos de raid.","The priciest herb: raid flasks."]],["Thorium Bar",["Base de la Herrería y la Ingeniería de nivel alto.","Backbone of high-level Blacksmithing and Engineering."]],["Runecloth",["Tela del 60: vendas, bolsas y Sastrería.","Level 60 cloth: bandages, bags and Tailoring."]],["Greater Nether Essence",["La esencia más pedida en Encantamiento 255+.","The most-wanted essence for Enchanting 255+."]],["Rugged Leather",["Cuero del 60 para Peletería.","Level 60 leather for Leatherworking."]],["Fishing Pole",["Lo primero para empezar a pescar.","First thing you need to start fishing."]],["Mining Pick",["Herramienta obligatoria para minar.","Required tool for mining."]]];
-const drawKey=()=>{$('#keyitems').innerHTML=KEY.map(k=>`<div>${itm(k[0])}<small>${L(k[1])}</small></div>`).join('');};
+const drawKey=()=>{$('#keyitems').innerHTML=KEY.map(k=>`<div>${itm(k[0]).replace('<a ','<a data-wh-icon-size="medium" ')}<small>${L(k[1])}</small></div>`).join('');};
 
 /* Listas */
 const lists={
@@ -561,7 +569,7 @@ $$('[data-en-ph]').forEach(el=>{if(el.dataset.esPh===undefined)el.dataset.esPh=e
 $('#q').setAttribute('aria-label',lang=='en'?'Search':'Buscar');
 $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 document.title=lang=='en'?'Azeroth Eterna — WoW Forever Guide':'Azeroth Eterna — Guía de WoW Forever';
-drawZones();drawPgrid();showP(store.p);drawRaids();drawLists();drawRep();drawKey();whRefresh();
+drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawRep();drawKey();whRefresh();
 if($('#q').value)filter($('#q').value);};
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.lang=lang;save();applyLang();}));
 
