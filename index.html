@@ -274,7 +274,7 @@ footer .flogo{width:110px;height:auto;flex:none;filter:drop-shadow(0 6px 14px #0
 .wi.got>svg{visibility:hidden}
 .wi>svg{width:100%;height:100%}
 @media(max-width:760px){.tools{width:100%}#q{flex:1;width:auto}
-.topnav .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding-block:8px}
+.topnav .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding-block:8px}
 .topnav .nav-item{min-width:0}
 .topnav .nav-link{flex-direction:column;justify-content:center;gap:4px;padding:6px 4px;min-height:52px;border-radius:12px;font-size:12.5px;line-height:1.1;white-space:normal;text-align:center;background:#ffffff08}
 .topnav .nav-link .wi{width:22px;height:22px}}
@@ -290,6 +290,7 @@ footer .flogo{width:110px;height:auto;flex:none;filter:drop-shadow(0 6px 14px #0
 <li class="nav-item"><a class="nav-link" href="#inicio"><span class="wi" data-w="home"><svg><use href="#i-scroll"/></svg></span><span data-en="Home">Inicio</span></a></li>
 <li class="nav-item"><a class="nav-link" href="#misiones"><span class="wi" data-w="quests"><svg><use href="#i-boot"/></svg></span><span data-en="Quests">Misiones</span></a></li>
 <li class="nav-item"><a class="nav-link" href="#profesiones"><span class="wi" data-w="prof"><svg><use href="#i-bs"/></svg></span><span data-en="Professions">Profesiones</span></a></li>
+<li class="nav-item"><a class="nav-link" href="#talentos"><span class="wi" data-w="tal"><svg><use href="#i-staff"/></svg></span><span data-en="Talents">Talentos</span></a></li>
 <li class="nav-item"><a class="nav-link" href="#raids"><span class="wi" data-w="raids"><svg><use href="#i-skull"/></svg></span><span data-en="Raids">Raids</span></a></li>
 <li class="nav-item"><a class="nav-link" href="#botin"><span class="wi" data-w="loot"><svg><use href="#i-gem"/></svg></span><span data-en="Loot">Botín</span></a></li>
 <li class="nav-item"><a class="nav-link" href="#misiones-raid"><span class="wi" data-w="rq"><svg><use href="#i-key"/></svg></span><span data-en="Raid quests">Misiones de raid</span></a></li>
@@ -378,6 +379,7 @@ main>section.on{display:block}
 </div>
 <div class="quick">
 <a href="#misiones"><span class="wi lgw" data-w="quests"><svg><use href="#i-boot"/></svg></span><span><b data-en="Level to 60">Sube al 60</b><span data-en="Zone and dungeon route">Ruta de zonas y mazmorras</span></span></a>
+<a href="#talentos"><span class="wi lgw" data-w="tal"><svg><use href="#i-staff"/></svg></span><span><b data-en="Talents by class">Talentos por clase</b><span data-en="Leveling, raid, tank, healer and PvP">Subir, raid, tanque, sanador y JcJ</span></span></a>
 <a href="#profesiones"><span class="wi lgw" data-w="prof"><svg><use href="#i-alch"/></svg></span><span><b data-en="Professions 1–300">Profesiones 1–300</b><span data-en="Exact crafts and materials">Cantidades exactas y materiales</span></span></a>
 <a href="#raids"><span class="wi lgw" data-w="raids"><svg><use href="#i-skull"/></svg></span><span><b data-en="Boss tactics">Tácticas de jefes</b><span data-en="22 bosses in 3 raids">22 jefes en 3 raids</span></span></a>
 <a href="#botin"><span class="wi lgw" data-w="loot"><svg><use href="#i-gem"/></svg></span><span><b data-en="Loot by class">Botín por clase</b><span data-en="Drop chance and who should take it">Probabilidad y quién debe llevárselo</span></span></a>
@@ -469,6 +471,34 @@ main>section.on{display:block}
 <div class="card"><div class="head"><svg class="ic"><use href="#i-gem"/></svg><h3>Merchant's Favor</h3></div><p data-en="High-end recipes cost Merchant's Favor and need reputation. Earn it by filling loot crates and handing them in to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).">Las recetas de alto nivel cuestan Merchant's Favor y piden reputación. Se consigue llenando cajas de botín y entregándolas en la Azeroth Commerce Authority (Alianza) o en Durotar Supply and Logistics (Horda).</p></div>
 <div class="card"><div class="head"><svg class="ic"><use href="#i-herb"/></svg><h3 data-en="Reagent bags">Bolsas de componentes</h3></div><p data-en="They use their own slot and don’t take your 4 bags. Slots: Linen 6 · Light Leather 6 · Woolen 8 · Silk 10 · Mageweave 12 · Runecloth 14 · Mooncloth 18 · Bottomless 20.">Van en una ranura propia, sin ocupar tus 4 bolsas. Huecos: Lino 6 · Cuero ligero 6 · Lana 8 · Seda 10 · Tejido mágico 12 · Tela rúnica 14 · Tela lunar 18 · Sin fondo 20.</p></div>
 </div>
+</section>
+
+<style>
+.tbuilds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.tb h3{font-size:19px;margin:0 0 4px}
+.ttag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin:0 6px 8px 0;background:#ffffff12;color:var(--mute)}
+.ttag.tg-raid{background:#ff9d5c22;color:var(--ember)}.ttag.tg-lvl{background:#8fd18a22;color:var(--moss,#8fd18a)}.ttag.tg-tank{background:#9ec5ff22;color:var(--frost,#9ec5ff)}.ttag.tg-heal{background:#e9c46a22;color:var(--gold)}.ttag.tg-pvp{background:#ff6b6b22;color:#ff8a8a}
+.tsplit{font:800 26px Cinzel,serif;color:var(--c,var(--gold));margin:2px 0 8px;letter-spacing:.02em}
+.tbars{display:grid;gap:6px;margin-bottom:12px}
+.tbars div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.tbars span{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.tbars span i{display:block;height:100%;background:var(--c,var(--gold));border-radius:5px}
+.tbars b{color:var(--ink);text-align:right}
+.card ul.tkeys,.tkeys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.tkeys li{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px;background:var(--card2,#ffffff08)}
+.tb p{margin:0;color:var(--mute);font-size:15px}
+.trules{margin-top:18px}
+</style>
+<section id="talentos">
+<h2 data-en="Talent builds by class">Talentos por clase</h2>
+<p class="lead" data-en="Forever keeps three trees and 51 points per class, but rewrote most talents: Classic builds don’t carry over. Pick your class to see the most used builds for leveling, raids, tanking, healing and PvP. Talent names are in English, as they appear in the game.">Forever mantiene tres árboles y 51 puntos por clase, pero reescribió la mayoría de talentos: las builds de Classic no sirven tal cual. Elige tu clase para ver las builds más usadas para subir, raid, tanque, sanador y JcJ. Los nombres de los talentos van en inglés, como aparecen en el juego.</p>
+<div class="lgroup" data-en="Your class">Tu clase</div>
+<div class="lootbar" id="tclassbar" role="group"></div>
+<div class="tbuilds" id="tview"></div>
+<div class="grid trules">
+<div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="How talents work in Forever">Cómo funcionan los talentos en Forever</h3></div><ul data-en="<li>First point at level 10; 51 points at 60.</li><li>Each row needs 5 more points in that tree.</li><li>One-point milestone talents at 11, 16 (new in Forever) and 21 points; the capstone is at 31. There is no 41-point talent.</li><li>Blessing of Kings, Improved Mark of the Wild, Omen of Clarity, Divine Spirit and Aimed Shot are now baseline: those points go elsewhere.</li>"><li>Primer punto a nivel 10; 51 puntos al 60.</li><li>Cada fila pide 5 puntos más en ese árbol.</li><li>Talentos de un punto a los 11, 16 (nuevo en Forever) y 21 puntos; el definitivo está a los 31. No hay talento de 41 puntos.</li><li>Bendición de reyes, Marca de lo Salvaje mejorada, Omen of Clarity, Espíritu divino y Disparo apuntado ya vienen de base: esos puntos van a otra parte.</li></ul></div>
+<div class="card"><div class="head"><svg class="ic"><use href="#i-key"/></svg><h3 data-en="Respec and dual spec">Reiniciar y doble especialización</h3></div><ul data-en="<li>Reset talents at your class trainer in any capital.</li><li>Reported cost: 1 g, then 5 g, then 10 g, rising toward 50 g. Blizzard says it drops back down each week.</li><li>Dual spec from level 40 for 50 g: keep a leveling or solo build and a dungeon/raid one.</li>"><li>Los talentos se reinician con el instructor de tu clase en cualquier capital.</li><li>Coste según los jugadores: 1 o, luego 5 o, luego 10 o, y sube hacia 50 o. Blizzard dice que baja cada semana.</li><li>Doble especialización desde nivel 40 por 50 o: lleva una build para subir o ir solo y otra para mazmorras y raid.</li></ul></div>
+</div>
+<p class="note" data-en="Point splits from public Forever guides and calculators (Gamingcy, Maxroll, Mobalytics, Epiccarry), patch 1.60.1, checked on December 19, 2026. Raids opened on December 9: raid builds will keep moving as logs come in.">Repartos de puntos sacados de guías y calculadoras públicas de Forever (Gamingcy, Maxroll, Mobalytics, Epiccarry), parche 1.60.1, revisados el 19 de diciembre de 2026. Las raids abrieron el 9 de diciembre: las builds de raid irán cambiando con los registros.</p>
 </section>
 
 <style>
@@ -840,7 +870,7 @@ $$('[data-en-ph]').forEach(el=>{if(el.dataset.esPh===undefined)el.dataset.esPh=e
 $('#q').setAttribute('aria-label',lang=='en'?'Search':'Buscar');
 $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 document.title=lang=='en'?'Azeroth Eterna — WoW Forever Guide':'Azeroth Eterna — Guía de WoW Forever';
-drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawRep();drawKey();drawLoot();drawFac();markCls();whRefresh();
+drawZones();drawPgrid();whRefresh();showP(store.p);drawRaids();drawLists();drawRep();drawKey();drawLoot();drawTal();drawFac();markCls();whRefresh();
 if($('#q').value)filter($('#q').value);};
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.lang=lang;save();applyLang();}));
 
@@ -876,12 +906,76 @@ return `<div class="lrow ${cl}"><div class="nm"><a class="wh" href="${WH}${id}" 
 $('#lootsum').textContent=cls?`${mine} ${lt('forYou')} ${inst.n}`:`${total} ${lt('items')} · ${inst.n}`;
 $('#tokenkey').innerHTML=Object.entries(TOK).map(([k,v])=>`<div><b style="font-family:Cinzel,serif;color:var(--gold)">${k}</b><div class="who" style="margin-top:6px">${v.map(x=>{const c=CL.find(y=>y[0]===x);return `<span class="cc" style="background:${c[2]}">${L(c[1])}</span>`}).join('')}</div></div>`).join('');
 save();whRefresh();reveal();};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(c){store.cls=c.dataset.cls;drawLoot();return;}const li=e.target.closest('[data-li]');if(li){store.li=li.dataset.li;drawLoot();}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(c){store.cls=c.dataset.cls;drawLoot();drawTal();return;}const li=e.target.closest('[data-li]');if(li){store.li=li.dataset.li;drawLoot();}});
 
 /* Imágenes de iconos (Wowhead) con respaldo */
 $$('.zi img').forEach(i=>{const ok=()=>i.classList.add('ok'),bad=()=>i.remove();if(i.complete){i.naturalWidth?ok():bad();}else{i.addEventListener('load',ok);i.addEventListener('error',bad);}});
 const markCls=()=>$$('.cls').forEach(a=>a.classList.toggle('on',a.dataset.gocls===store.cls));
-document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
+
+/* Talentos */
+const TT={lvl:['Subir de nivel','Leveling'],raid:['Raid','Raid'],tank:['Tanque','Tank'],heal:['Sanador','Healer'],pvp:['JcJ','PvP'],dung:['Mazmorras','Dungeons'],key:['Talentos clave','Key talents']};
+const TREES={war:[['Armas','Arms'],['Furia','Fury'],['Protección','Protection']],pal:[['Sagrado','Holy'],['Protección','Protection'],['Reprensión','Retribution']],hun:[['Dominio de bestias','Beast Mastery'],['Puntería','Marksmanship'],['Supervivencia','Survival']],rog:[['Asesinato','Assassination'],['Combate','Combat'],['Sutileza','Subtlety']],pri:[['Disciplina','Discipline'],['Sagrado','Holy'],['Sombra','Shadow']],sha:[['Elemental','Elemental'],['Mejora','Enhancement'],['Restauración','Restoration']],mag:[['Arcano','Arcane'],['Fuego','Fire'],['Escarcha','Frost']],wlk:[['Aflicción','Affliction'],['Demonología','Demonology'],['Destrucción','Destruction']],dru:[['Equilibrio','Balance'],['Combate feral','Feral Combat'],['Restauración','Restoration']]};
+const TB={
+war:[
+{n:['Protección para subir','Protection leveling'],t:['lvl'],p:[5,10,36],k:['Shield Specialization','Master of Defense','Vanguard','Bastion'],d:['La más segura yendo solo con arma y escudo. Si subes en grupo, Armas con arma a dos manos mata más rápido.','The safest solo with weapon and shield. If you level in groups, Arms with a two-hander kills faster.']},
+{n:['Furia','Fury'],t:['raid'],p:[17,34,0],k:['Bloodthirst','Death Wish','Flurry','Dual Wield Specialization'],d:['La build de daño de raid más extendida: dos armas y Flurry siempre activo.','The most common raid damage build: dual wield and Flurry kept up.']},
+{n:['Armas','Arms'],t:['raid'],p:[32,19,0],k:['Mortal Strike','Weaponmaster','Bloodthrill','Improved Slam'],d:['Alternativa con arma a dos manos; aporta Mortal Strike al grupo.','Two-hander alternative; brings Mortal Strike to the group.']},
+{n:['Protección (tanque)','Protection (tank)'],t:['tank'],p:[17,2,32],k:['Shield Slam','Concussion Blow','Bastion','Anticipation'],d:['Tanque principal de raid y mazmorras.','Main tank for raids and dungeons.']},
+{n:['Armas JcJ','Arms PvP'],t:['pvp'],p:[38,13,0],k:['Mortal Strike','Weaponmaster','Improved Hamstring','Piercing Howl'],d:['Control y reducción de sanación para campos de batalla.','Control and healing reduction for battlegrounds.']}],
+pal:[
+{n:['Reprensión para subir','Retribution leveling'],t:['lvl'],p:[13,5,33],k:['Unsealed Wrath','Seal of Command','Vengeance','Champion of the Light'],d:['Coge pronto Pursuit of Justice para moverte más rápido.','Take Pursuit of Justice early to move faster.']},
+{n:['Reprensión','Retribution'],t:['raid'],p:[12,8,31],k:['Unsealed Wrath','Repentance','Seal of Command','Vengeance'],d:['Daño cuerpo a cuerpo con arma a dos manos.','Two-handed melee damage.']},
+{n:['Sagrado','Holy'],t:['heal'],p:[31,7,13],k:["Light's Vigil",'Holy Shock','Illumination','Holy Power'],d:['Sanador de raid; Illumination es lo que te mantiene con maná.','Raid healer; Illumination is what keeps your mana up.']},
+{n:['Protección (tanque)','Protection (tank)'],t:['tank'],p:[0,35,16],k:['Shieldsworn','Holy Shield','Reckoning','Anticipation'],d:['Muy bueno con grupos grandes de enemigos.','Very good against big packs.']},
+{n:['Reprensión JcJ','Retribution PvP'],t:['pvp'],p:[0,18,33],k:['Unsealed Wrath','Repentance','Improved Hammer of Justice',"Templar's Bulwark"],d:['Más aturdimientos y aguante para JcJ.','More stuns and survivability for PvP.']}],
+hun:[
+{n:['Dominio de bestias para subir','Beast Mastery leveling'],t:['lvl'],p:[33,18,0],k:['Bestial Wrath','Frenzy','Intimidation','Summon Hawk'],d:['La mascota tanquea y tú matas: la subida más cómoda del juego.','Your pet tanks while you kill: the easiest leveling in the game.']},
+{n:['Dominio de bestias','Beast Mastery'],t:['raid'],p:[31,20,0],k:['Bestial Wrath','Frenzy','Unleashed Fury','Ferocity'],d:['Daño estable con poco equipo.','Steady damage even with little gear.']},
+{n:['Puntería','Marksmanship'],t:['raid'],p:[5,41,5],k:['Sniper Shot','Barrage','Mortal Shots','Lone Wolf'],d:['Sin mascota: Lone Wolf da +15 % de daño. Disparo apuntado ya es de base.','No pet: Lone Wolf gives +15% damage. Aimed Shot is now baseline.']},
+{n:['Supervivencia','Survival'],t:['raid'],p:[0,20,31],k:['Lacerating Strikes','Expose Prey',"Predator's Edge",'Lightning Reflexes'],d:['Mezcla de distancia y cuerpo a cuerpo; la que más sube con el equipo.','Mixes ranged and melee; scales best with gear.']},
+{n:['Puntería JcJ','Marksmanship PvP'],t:['pvp'],p:[0,37,14],k:['Scatter Shot','Deterrence','Sniper Shot','Mortal Shots'],d:['Control y defensa para duelos y campos de batalla.','Control and defense for duels and battlegrounds.']}],
+rog:[
+{n:['Combate para subir','Combat leveling'],t:['lvl'],p:[14,37,0],k:['Flash of Steel','Hack and Slash','Adrenaline Rush','Blade Flurry'],d:['Hack and Slash sustituye a las antiguas especializaciones de arma: vale cualquier arma.','Hack and Slash replaces the old weapon specializations: any weapon works.']},
+{n:['Combate','Combat'],t:['raid'],p:[16,35,0],k:['Flash of Steel','Hack and Slash','Adrenaline Rush','Malice'],d:['La más usada en raid. Sin dagas, Sinister Strike; con dagas, Backstab.','The most used in raids. Without daggers, Sinister Strike; with daggers, Backstab.']},
+{n:['Asesinato','Assassination'],t:['raid'],p:[31,19,1],k:['Mutilate','Venom','Seal Fate','Relentless Strikes'],d:['Con dagas: Mutilate y venenos.','With daggers: Mutilate and poisons.']},
+{n:['Combate para mazmorras','Combat dungeons'],t:['dung'],p:[15,36,0],k:['Riposte','Deflection','Flash of Steel','Hack and Slash'],d:['Algo más de defensa para cuando te cae el golpe.','A bit more defense for when hits land on you.']}],
+pri:[
+{n:['Sombra para subir','Shadow leveling'],t:['lvl'],p:[20,0,31],k:['Spirit Tap','Shadowform','Improved Mind Flay','Shadow Weaving'],d:['Shadowform llega a nivel 40: hasta entonces, Spirit Tap te ahorra descansos.','Shadowform arrives at level 40: until then, Spirit Tap saves you downtime.']},
+{n:['Sombra','Shadow'],t:['raid'],p:[17,0,34],k:['Shadowform','Darkness','Shadow Weaving','Dark Inspiration'],d:['Daño a distancia; Shadow Weaving sube el daño de sombra de todo el grupo.','Ranged damage; Shadow Weaving boosts shadow damage for the whole group.']},
+{n:['Sagrado','Holy'],t:['heal'],p:[19,32,0],k:['Prayer of Mending','Spiritual Guidance','Spiritual Healing','Divine Fury'],d:['Sanación de grupo y de raid.','Group and raid healing.']},
+{n:['Disciplina','Discipline'],t:['heal'],p:[33,18,0],k:['Penance','Power Infusion','Divine Aegis','Renewed Hope'],d:['Escudos y Penance; muy fuerte en mazmorras.','Shields and Penance; very strong in dungeons.']},
+{n:['Sombra JcJ','Shadow PvP'],t:['pvp'],p:[18,0,33],k:['Silence','Blackout','Improved Psychic Scream','Shadowform'],d:['Silencio y miedo para cortar sanadores.','Silence and fear to shut down healers.']}],
+sha:[
+{n:['Mejora para subir','Enhancement leveling'],t:['lvl'],p:[0,34,17],k:['Stormstrike','Flurry','Mental Quickness','Improved Ghost Wolf'],d:['Stormstrike a nivel 25 y luego Improved Ghost Wolf para moverte.','Stormstrike at 25, then Improved Ghost Wolf to get around.']},
+{n:['Elemental','Elemental'],t:['raid'],p:[31,7,13],k:['Lightning Overload','Elemental Fury','Lightning Mastery','Concussion'],d:['Daño de hechizos a distancia.','Ranged spell damage.']},
+{n:['Restauración','Restoration'],t:['heal'],p:[0,8,43],k:['Riptide','Purification','Healing Way','Mana Tide Totem'],d:['Sanador de raid; Mana Tide Totem da maná a todo el grupo.','Raid healer; Mana Tide Totem restores mana to the whole group.']},
+{n:['Mejora (tanque)','Enhancement (tank)'],t:['tank'],p:[0,40,11],k:['Spirit Weapons','Toughness','Anticipation','Stormstrike'],d:['Nuevo en Forever: el chamán puede tanquear mazmorras.','New in Forever: shamans can tank dungeons.']},
+{n:['Elemental JcJ','Elemental PvP'],t:['pvp'],p:[33,18,0],k:['Reverberation','Earthbound','Improved Ghost Wolf','Lightning Overload'],d:['Ráfagas de daño y movilidad.','Burst damage and mobility.']}],
+mag:[
+{n:['Escarcha para subir','Frost leveling'],t:['lvl'],p:[10,0,41],k:['Ice Lance','Fingers of Frost','Shatter','Ice Barrier'],d:['Ralentiza y mata sin que te toquen. Hay quien pasa los últimos puntos a Arcano para Arcane Blast al 57.','Slow and kill without getting hit. Some move the last points into Arcane for Arcane Blast at 57.']},
+{n:['Fuego','Fire'],t:['raid'],p:[16,32,3],k:['Ignite','Heating Up','Fire Power','Critical Mass'],d:['Mucho daño con crítico; cuidado con la amenaza.','High damage with crit; watch your threat.']},
+{n:['Escarcha','Frost'],t:['raid'],p:[9,0,42],k:['Ice Lance','Fingers of Frost',"Winter's Chill",'Shatter'],d:['Daño constante y Winter\'s Chill para el grupo.','Steady damage and Winter\'s Chill for the group.']},
+{n:['Arcano','Arcane'],t:['raid'],p:[32,16,3],k:['Arcane Blast','Arcane Wrath','Missile Barrage','Arcane Power'],d:['Ráfagas con Arcane Power; gasta mucho maná.','Arcane Power burst; heavy on mana.']},
+{n:['Escarcha JcJ','Frost PvP'],t:['pvp'],p:[17,0,34],k:['Improved Counterspell','Ice Barrier','Ice Block','Frostbite'],d:['Control y aguante.','Control and survivability.']}],
+wlk:[
+{n:['Aflicción para subir','Affliction leveling'],t:['lvl'],p:[33,18,0],k:['Improved Corruption','Shadow Mastery','Siphon Life','Wrack'],d:['DoTs y drenajes: casi nunca tienes que parar a descansar.','DoTs and drains: you almost never stop to rest.']},
+{n:['Destrucción','Destruction'],t:['raid'],p:[7,11,33],k:['Ruin','Shadow and Flame','Conflagrate','Bane'],d:['La más usada en raid: Shadow Bolt con mucho crítico.','The most used in raids: high-crit Shadow Bolt.']},
+{n:['Aflicción','Affliction'],t:['raid'],p:[35,11,5],k:['Malevolence','Shadow Mastery','Pandemic','Nightfall'],d:['Fuerte en combates largos con varios objetivos.','Strong in long fights with several targets.']},
+{n:['Demonología','Demonology'],t:['raid'],p:[2,31,18],k:['Master Demonologist','Demonic Knowledge','Unholy Power','Soul Link'],d:['Con Demonic Pact el sacrificio ya no se pierde al cambiar de demonio.','With Demonic Pact, sacrifice is no longer lost when you swap demons.']},
+{n:['Destrucción JcJ','Destruction PvP'],t:['pvp'],p:[0,13,38],k:['Shadowburn','Conflagrate','Intensity','Molten Skin'],d:['Ráfagas de daño para rematar.','Burst damage to finish targets.']}],
+dru:[
+{n:['Feral para subir','Feral leveling'],t:['lvl'],p:[7,34,10],k:['Furor','Shifting Power','Primal Bite','Genesis'],d:['Forma de gato para matar y de oso si se complica. Omen of Clarity ya es de base.','Cat Form to kill, Bear Form when it gets rough. Omen of Clarity is now baseline.']},
+{n:['Feral (gato)','Feral (cat)'],t:['raid'],p:[0,37,14],k:['Shredding Attacks','Predatory Discipline','Leader of the Pack','Furor'],d:['Daño cuerpo a cuerpo; Leader of the Pack da crítico al grupo.','Melee damage; Leader of the Pack gives the group crit.']},
+{n:['Equilibrio','Balance'],t:['raid'],p:[38,0,13],k:['Moonkin Form','Genesis',"Nature's Majesty",'Insect Swarm'],d:['Ahora sí rinde en raid. Su aura de crítico no se acumula con la de un feral.','Now viable in raids. Its crit aura does not stack with a feral\'s.']},
+{n:['Restauración','Restoration'],t:['heal'],p:[11,5,35],k:["Nature's Focus",'Heart of the Wild','Naturalist'],d:['Sanación con efectos en el tiempo; la rama feral apenas le aporta.','Heal-over-time healer; the Feral tree adds almost nothing.']}]
+};
+const drawTal=()=>{const cls=store.cls||CL[0][0];const c=CL.find(x=>x[0]===cls)||CL[0];
+$('#tclassbar').innerHTML=CL.map(x=>`<button class="chip" data-tcls="${x[0]}" aria-pressed="${x[0]===c[0]}"><i style="background:${x[2]}"></i>${L(x[1])}</button>`).join('');
+const tr=TREES[c[0]];
+$('#tview').innerHTML=TB[c[0]].map(b=>`<div class="card tb" style="--c:${c[2]}"><div>${b.t.map(t=>`<span class="ttag tg-${t}">${L(TT[t])}</span>`).join('')}</div><h3>${L(b.n)}</h3><div class="tsplit">${b.p.join(' / ')}</div><div class="tbars">${b.p.map((v,i)=>`<div><small>${L(tr[i])}</small><span><i style="width:${v/51*100}%"></i></span><b>${v}</b></div>`).join('')}</div><div class="lgroup" style="margin-top:0">${L(TT.key)}</div><ul class="tkeys">${b.k.map(k=>`<li>${k}</li>`).join('')}</ul><p>${L(b.d)}</p></div>`).join('');
+reveal();};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-tcls]');if(c){store.cls=c.dataset.tcls;save();drawTal();drawLoot();markCls();}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();drawTal();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
 /* Monte Hyjal: imágenes oficiales de Blizzard (+ capturas propias en img/hyjal-N.jpg) */
 const GAL=[['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/UUIIBVJQ5URB1789247713326.png',['Ruinas kaldorei al atardecer','Kaldorei ruins at sunset']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/hl/HLED7ABL57AT1789335246431.png',['Nordrassil entre la niebla','Nordrassil in the mist']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/PDY6PFDLQDLA1789247713230.png',['Cavernas heladas','Frozen caverns']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/fo/FOU74XKXWD931789247935672.png',['Un estanque del bosque renacido','A pool in the reborn forest']]];
 const galDraw=extra=>{const all=GAL.slice(1).concat(extra);$('#galgrid').innerHTML=all.map(([s,c])=>`<figure><img src="${s}" alt="${L(c)}" loading="lazy" decoding="async"><figcaption>${L(c)}</figcaption></figure>`).join('');$('#hyjalgal').hidden=false;
@@ -907,7 +1001,7 @@ let tk=false;addEventListener('scroll',()=>{const art=$('.hero .art');if(tk||!ar
 const countUp=()=>{$$('.stats b').forEach(b=>{const end=+b.textContent;if(!end)return;const t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});};
 
 /* Pestañas y búsqueda */
-const ids=['inicio','misiones','profesiones','raids','botin','misiones-raid'];
+const ids=['inicio','misiones','profesiones','talentos','raids','botin','misiones-raid'];
 const cur=()=>{const h=location.hash.slice(1);return ids.includes(h)?h:'inicio'};
 const tabs=()=>{const id=cur();$('#hero').classList.toggle('hidden',id!='inicio');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==id));$$('.topnav a').forEach(a=>{const on=a.hash=='#'+id;a.toggleAttribute('aria-current',on);a.classList.toggle('active',on);if(on){const n=a.closest('.nav');n.scrollTo({left:a.parentElement.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}});reveal();};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
