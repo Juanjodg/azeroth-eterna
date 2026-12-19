@@ -485,20 +485,39 @@ main>section.on{display:block}
 .tbars b{color:var(--ink);text-align:right}
 .card ul.tkeys,.tkeys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
 .tkeys li{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px;background:var(--card2,#ffffff08)}
-.tb p{margin:0;color:var(--mute);font-size:15px}
 .trules{margin-top:18px}
+.tsum{--c:var(--gold);display:flex;gap:14px;align-items:flex-start;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:14px 16px;margin:4px 0 6px}
+.tsum .tdot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px;box-shadow:0 0 12px var(--c)}
+.tsum b{font:700 20px Cinzel,serif;color:var(--c)}.tsum p{margin:6px 0 0;color:var(--ink);font-size:16px}
+.troles{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}.troles span{font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute)}
+.tbtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tcopy{flex:none;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:700;cursor:pointer}
+.tcopy:hover{color:var(--gold);border-color:#e9c46a77}.tcopy.ok{color:var(--moss,#8fd18a);border-color:currentColor}
+.thint{font-weight:500;color:var(--mute)}
+.tkl{display:grid;gap:6px;margin:0 0 12px}
+.tk{border:1px solid var(--line);border-radius:8px;background:#ffffff06}
+.tk summary,.tk>span{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;cursor:pointer;list-style:none;font-size:15px;font-weight:700}
+.tk summary::-webkit-details-marker{display:none}
+.tk summary::after{content:'+';color:var(--c,var(--gold));font-weight:800;margin-left:4px}.tk[open] summary::after{content:'–'}
+.tk summary span{flex:1}.tk summary small{color:var(--mute);font-weight:600;font-size:12px}
+.tk[open]{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.tk p{margin:0;padding:0 10px 9px;color:var(--mute);font-size:14.5px}
+.tb .tdesc{margin:0;color:var(--mute);font-size:15px}
 </style>
 <section id="talentos">
 <h2 data-en="Talent builds by class">Talentos por clase</h2>
 <p class="lead" data-en="Forever keeps three trees and 51 points per class, but rewrote most talents: Classic builds don’t carry over. Pick your class to see the most used builds for leveling, raids, tanking, healing and PvP. Talent names are in English, as they appear in the game.">Forever mantiene tres árboles y 51 puntos por clase, pero reescribió la mayoría de talentos: las builds de Classic no sirven tal cual. Elige tu clase para ver las builds más usadas para subir, raid, tanque, sanador y JcJ. Los nombres de los talentos van en inglés, como aparecen en el juego.</p>
 <div class="lgroup" data-en="Your class">Tu clase</div>
 <div class="lootbar" id="tclassbar" role="group"></div>
+<div class="tsum" id="tsum"></div>
+<div class="lgroup" data-en="What for">Para qué</div>
+<div class="lootbar" id="trolebar" role="group"></div>
 <div class="tbuilds" id="tview"></div>
 <div class="grid trules">
 <div class="card"><div class="head"><svg class="ic"><use href="#i-scroll"/></svg><h3 data-en="How talents work in Forever">Cómo funcionan los talentos en Forever</h3></div><ul data-en="<li>First point at level 10; 51 points at 60.</li><li>Each row needs 5 more points in that tree.</li><li>One-point milestone talents at 11, 16 (new in Forever) and 21 points; the capstone is at 31. There is no 41-point talent.</li><li>Blessing of Kings, Improved Mark of the Wild, Omen of Clarity, Divine Spirit and Aimed Shot are now baseline: those points go elsewhere.</li>"><li>Primer punto a nivel 10; 51 puntos al 60.</li><li>Cada fila pide 5 puntos más en ese árbol.</li><li>Talentos de un punto a los 11, 16 (nuevo en Forever) y 21 puntos; el definitivo está a los 31. No hay talento de 41 puntos.</li><li>Bendición de reyes, Marca de lo Salvaje mejorada, Omen of Clarity, Espíritu divino y Disparo apuntado ya vienen de base: esos puntos van a otra parte.</li></ul></div>
 <div class="card"><div class="head"><svg class="ic"><use href="#i-key"/></svg><h3 data-en="Respec and dual spec">Reiniciar y doble especialización</h3></div><ul data-en="<li>Reset talents at your class trainer in any capital.</li><li>Reported cost: 1 g, then 5 g, then 10 g, rising toward 50 g. Blizzard says it drops back down each week.</li><li>Dual spec from level 40 for 50 g: keep a leveling or solo build and a dungeon/raid one.</li>"><li>Los talentos se reinician con el instructor de tu clase en cualquier capital.</li><li>Coste según los jugadores: 1 o, luego 5 o, luego 10 o, y sube hacia 50 o. Blizzard dice que baja cada semana.</li><li>Doble especialización desde nivel 40 por 50 o: lleva una build para subir o ir solo y otra para mazmorras y raid.</li></ul></div>
 </div>
-<p class="note" data-en="Point splits from public Forever guides and calculators (Gamingcy, Maxroll, Mobalytics, Epiccarry), patch 1.60.1, checked on December 19, 2026. Raids opened on December 9: raid builds will keep moving as logs come in.">Repartos de puntos sacados de guías y calculadoras públicas de Forever (Gamingcy, Maxroll, Mobalytics, Epiccarry), parche 1.60.1, revisados el 19 de diciembre de 2026. Las raids abrieron el 9 de diciembre: las builds de raid irán cambiando con los registros.</p>
+<p class="note" data-en="Point splits from public Forever guides and calculators (Gamingcy, Maxroll, Mobalytics, Epiccarry, Timesaver), patch 1.60.1, checked on December 20, 2026. Talent effects are summarized from the Forever client data. Raids opened on December 9: raid builds will keep moving as logs come in.">Repartos de puntos sacados de guías y calculadoras públicas de Forever (Gamingcy, Maxroll, Mobalytics, Epiccarry, Timesaver), parche 1.60.1, revisados el 20 de diciembre de 2026. Los efectos de los talentos están resumidos de los datos del cliente de Forever. Las raids abrieron el 9 de diciembre: las builds de raid irán cambiando con los registros.</p>
 </section>
 
 <style>
@@ -967,14 +986,180 @@ dru:[
 {n:['Feral para subir','Feral leveling'],t:['lvl'],p:[7,34,10],k:['Furor','Shifting Power','Primal Bite','Genesis'],d:['Forma de gato para matar y de oso si se complica. Omen of Clarity ya es de base.','Cat Form to kill, Bear Form when it gets rough. Omen of Clarity is now baseline.']},
 {n:['Feral (gato)','Feral (cat)'],t:['raid'],p:[0,37,14],k:['Shredding Attacks','Predatory Discipline','Leader of the Pack','Furor'],d:['Daño cuerpo a cuerpo; Leader of the Pack da crítico al grupo.','Melee damage; Leader of the Pack gives the group crit.']},
 {n:['Equilibrio','Balance'],t:['raid'],p:[38,0,13],k:['Moonkin Form','Genesis',"Nature's Majesty",'Insect Swarm'],d:['Ahora sí rinde en raid. Su aura de crítico no se acumula con la de un feral.','Now viable in raids. Its crit aura does not stack with a feral\'s.']},
-{n:['Restauración','Restoration'],t:['heal'],p:[11,5,35],k:["Nature's Focus",'Heart of the Wild','Naturalist'],d:['Sanación con efectos en el tiempo; la rama feral apenas le aporta.','Heal-over-time healer; the Feral tree adds almost nothing.']}]
+{n:['Restauración','Restoration'],t:['heal'],p:[18,0,33],k:['Swiftmend','Naturalist','Heart of the Wild','Genesis'],d:['Sanador de raid con efectos en el tiempo; Genesis sube tus HoTs y la rama feral no le aporta nada.','Heal-over-time raid healer; Genesis boosts your HoTs and the Feral tree adds nothing.']},
+{n:['Feral (oso)','Feral (bear)'],t:['tank'],p:[0,41,10],k:['Primal Bite','Furor','Leader of the Pack','Heart of the Wild'],d:['Tanque en forma de oso; Primal Bite genera mucha amenaza.','Bear Form tank; Primal Bite generates a lot of threat.']}]
 };
-const drawTal=()=>{const cls=store.cls||CL[0][0];const c=CL.find(x=>x[0]===cls)||CL[0];
-$('#tclassbar').innerHTML=CL.map(x=>`<button class="chip" data-tcls="${x[0]}" aria-pressed="${x[0]===c[0]}"><i style="background:${x[2]}"></i>${L(x[1])}</button>`).join('');
-const tr=TREES[c[0]];
-$('#tview').innerHTML=TB[c[0]].map(b=>`<div class="card tb" style="--c:${c[2]}"><div>${b.t.map(t=>`<span class="ttag tg-${t}">${L(TT[t])}</span>`).join('')}</div><h3>${L(b.n)}</h3><div class="tsplit">${b.p.join(' / ')}</div><div class="tbars">${b.p.map((v,i)=>`<div><small>${L(tr[i])}</small><span><i style="width:${v/51*100}%"></i></span><b>${v}</b></div>`).join('')}</div><div class="lgroup" style="margin-top:0">${L(TT.key)}</div><ul class="tkeys">${b.k.map(k=>`<li>${k}</li>`).join('')}</ul><p>${L(b.d)}</p></div>`).join('');
+const TD={
+war:{'Shield Specialization':[5,'+5 % de bloqueo con escudo y 5 de ira cada vez que bloqueas.','+5% shield block and 5 Rage every time you block.'],
+'Master of Defense':[2,'Con escudo, esquivar o parar te da 5 de ira.','With a shield, dodging or parrying gives you 5 Rage.'],
+'Vanguard':[1,'Puedes usar Carga en actitud defensiva.','Charge becomes usable in Defensive Stance.'],
+'Bastion':[5,'+10 % a todo tu daño mientras llevas escudo.','+10% to all your damage while a shield is equipped.'],
+'Bloodthirst':[1,'Golpe instantáneo según tu poder de ataque; +10 % de velocidad de movimiento 10 s.','Instant strike scaled by Attack Power; +10% movement speed for 10 sec.'],
+'Death Wish':[1,'+20 % de daño físico e inmunidad al miedo 30 s, a cambio de recibir un 5 % más.','+20% physical damage and fear immunity for 30 sec, but you take 5% more.'],
+'Flurry':[3,'Tras un crítico cuerpo a cuerpo, tus 3 siguientes golpes van un 30 % más rápido.','After a melee crit, your next 3 swings are 30% faster.'],
+'Dual Wield Specialization':[5,'+25 % de daño con la mano izquierda y +50 % de ira generada con ella.','+25% off-hand damage and +50% Rage from off-hand hits.'],
+'Mortal Strike':[1,'150 % del daño del arma y reduce un 50 % la sanación que recibe el objetivo 10 s.','150% weapon damage and cuts healing on the target by 50% for 10 sec.'],
+'Weaponmaster':[5,'Según el arma: hacha/arma de asta +5 % crítico, maza/bastón ignora 15 % de armadura, espada 5 % de ataque extra.','By weapon: axe/polearm +5% crit, mace/staff ignores 15% armor, sword 5% extra attack.'],
+'Bloodthrill':[2,'Golpear a un objetivo con Rend puede activar Overpower (20 %).','Hitting a target with Rend can enable Overpower (20%).'],
+'Improved Slam':[2,'Slam con menos reutilización y lanzamiento, y ya no retrasa tu ataque automático.','Faster, shorter-cooldown Slam that no longer delays your auto attack.'],
+'Shield Slam':[1,'Golpe con escudo según tu valor de bloqueo, con mucha amenaza; puede quitar un efecto mágico.','Block Value-based shield hit with very high threat; may dispel a magic effect.'],
+'Concussion Blow':[1,'Aturde al objetivo 5 s.','Stuns the target for 5 sec.'],
+'Anticipation':[5,'+20 de defensa.','+20 Defense Skill.'],
+'Improved Hamstring':[3,'Hamstring tiene un 15 % de probabilidad de inmovilizar 5 s.','Hamstring has a 15% chance to root for 5 sec.'],
+'Piercing Howl':[1,'Ralentiza un 50 % a todos los enemigos a 10 m durante 6 s.','Slows all enemies within 10 yds by 50% for 6 sec.']},
+pal:{'Unsealed Wrath':[1,'Tus golpes guardan tu sello activo hasta 3 cargas durante 15 s.','Your melee hits store your active Seal, up to 3 stacks for 15 sec.'],
+'Seal of Command':[1,'Daño sagrado extra según el arma; al juzgarlo hace el doble a objetivos aturdidos.','Extra weapon-based Holy damage; its Judgement deals double to stunned targets.'],
+'Vengeance':[3,'Tras un crítico, +3 % de daño físico y sagrado por carga (hasta 5) durante 30 s.','After a crit, +3% Physical and Holy damage per stack (up to 5) for 30 sec.'],
+'Champion of the Light':[5,'Daño con hechizos según tu intelecto y Hammer of Wrath 1 s más rápido.','Spell damage from your Intellect and a 1 sec faster Hammer of Wrath.'],
+'Repentance':[1,'Incapacita a un humanoide hasta 6 s; el daño lo despierta.','Incapacitates a humanoid for up to 6 sec; damage breaks it.'],
+"Light's Vigil":[1,'Tu siguiente Holy Shock no tiene reutilización y sana a todo el grupo.','Your next Holy Shock has no cooldown and heals the whole party.'],
+'Holy Shock':[1,'Daño sagrado a un enemigo o sanación instantánea a un aliado.','Holy damage to an enemy or an instant heal on an ally.'],
+'Illumination':[5,'Tus sanaciones críticas te devuelven el 70 % del maná del hechizo.','Your critical heals refund 70% of the spell’s mana.'],
+'Holy Power':[5,'+50 % a la bonificación de sanación crítica de tus hechizos sagrados.','+50% to the critical heal bonus of your Holy spells.'],
+'Shieldsworn':[1,'Holy Strike con menos reutilización; activa Holy Shield sin gastar cargas y bloquea hechizos 6 s.','Shorter Holy Strike cooldown; triggers Holy Shield for free and blocks spells for 6 sec.'],
+'Holy Shield':[1,'+30 % de bloqueo 10 s y daño sagrado a cada golpe bloqueado (4 cargas).','+30% block for 10 sec and Holy damage on each blocked hit (4 charges).'],
+'Reckoning':[5,'Probabilidad de ataques extra tras bloquear o recibir un crítico; guarda hasta 4.','Chance for extra attacks after blocks or crits; stores up to 4.'],
+'Anticipation':[5,'+20 de defensa.','+20 Defense Skill.'],
+'Improved Hammer of Justice':[3,'Hammer of Justice se recarga 15 s antes.','Hammer of Justice comes back 15 sec sooner.'],
+"Templar's Bulwark":[1,'Escudo que absorbe tanto como tu vida máxima durante 8 s (aplica Forbearance).','Shield absorbing your full max health for 8 sec (applies Forbearance).']},
+hun:{'Bestial Wrath':[1,'Tu mascota hace +50 % de daño 18 s y no se la puede controlar.','Your pet deals 50% more damage for 18 sec and can’t be crowd-controlled.'],
+'Frenzy':[5,'Tras un crítico, tu mascota gana un 30 % de velocidad de ataque 8 s.','After a crit, your pet gains 30% attack speed for 8 sec.'],
+'Intimidation':[1,'El siguiente golpe de tu mascota aturde 3 s y es crítico seguro.','Your pet’s next hit stuns for 3 sec and always crits.'],
+'Summon Hawk':[1,'Un halcón ataca al objetivo 18 s (hasta 2 a la vez); comparte reutilización con Arcane Shot.','A hawk dives the target for 18 sec (up to 2 at once); shares a cooldown with Arcane Shot.'],
+'Unleashed Fury':[5,'+15 % de daño de mascotas y halcones.','+15% damage from pets and hawks.'],
+'Ferocity':[5,'+10 % de crítico para mascotas y halcones.','+10% crit chance for pets and hawks.'],
+'Sniper Shot':[1,'Disparo de largo alcance; tus 3 siguientes disparos ganan 10 m de alcance.','Long-range shot; your next 3 shots get +10 yds range.'],
+'Barrage':[3,'+15 % de daño de Multi-Shot, Aimed Shot y Volley.','+15% damage to Multi-Shot, Aimed Shot and Volley.'],
+'Mortal Shots':[5,'+30 % al daño crítico a distancia.','+30% ranged critical damage.'],
+'Lone Wolf':[1,'+15 % de daño mientras no tengas mascota.','+15% damage while you have no pet out.'],
+'Lacerating Strikes':[1,'Mongoose Bite también provoca un sangrado del 40 % de su daño.','Mongoose Bite also adds a bleed for 40% of its damage.'],
+'Expose Prey':[2,'Golpear a un objetivo marcado puede habilitar Mongoose Bite.','Hitting a Hunter’s Marked target can enable Mongoose Bite.'],
+"Predator's Edge":[5,'+30 % de daño crítico cuerpo a cuerpo y +50 % de daño con la mano izquierda.','+30% melee crit damage and +50% off-hand damage.'],
+'Lightning Reflexes':[5,'+15 % de agilidad.','+15% Agility.'],
+'Scatter Shot':[1,'Desorienta al objetivo 4 s; el daño lo rompe.','Disorients the target for 4 sec; damage breaks it.'],
+'Deterrence':[1,'+25 % de esquiva y parada durante 10 s.','+25% dodge and parry for 10 sec.']},
+rog:{'Flash of Steel':[5,'Shank genera 15 de energía más y se recarga 2 s antes.','Shank generates 15 more Energy and has a 2 sec shorter cooldown.'],
+'Hack and Slash':[5,'Según el arma: hacha/espada 5 % de ataque extra, daga/puño +5 % crítico, maza ignora 15 % de armadura.','By weapon: axe/sword 5% extra attack, dagger/fist +5% crit, mace ignores 15% armor.'],
+'Adrenaline Rush':[1,'Duplica tu regeneración de energía 15 s.','Doubles Energy regeneration for 15 sec.'],
+'Blade Flurry':[1,'+20 % de velocidad de ataque y tus golpes alcanzan a un segundo enemigo 15 s.','+20% attack speed and hits strike a second enemy for 15 sec.'],
+'Malice':[5,'+5 % de crítico con ataques y venenos.','+5% crit chance with attacks and poisons.'],
+'Mutilate':[1,'Ataca con las dos armas; +50 % contra objetivos envenenados y da 2 puntos de combo.','Strikes with both weapons; +50% vs poisoned targets and awards 2 combo points.'],
+'Venom':[1,'Shank sube un 30 % el daño de tus venenos durante 6 s.','Shank raises your poison damage by 30% for 6 sec.'],
+'Seal Fate':[3,'Los críticos de ataques que dan combo añaden un punto extra.','Crits from combo-building abilities add an extra combo point.'],
+'Relentless Strikes':[5,'Los remates pueden devolverte 25 de energía (20 % por punto de combo).','Finishers can refund 25 Energy (20% per combo point).'],
+'Riposte':[1,'Tras parar: 150 % del daño del arma y desarma 6 s.','After a parry: 150% weapon damage and a 6 sec disarm.'],
+'Deflection':[3,'+6 % de parada.','+6% parry chance.']},
+pri:{'Spirit Tap':[5,'Al matar, probabilidad de duplicar tu espíritu 15 s y regenerar maná lanzando.','On kills, chance to double your Spirit for 15 sec and regen mana while casting.'],
+'Shadowform':[1,'+10 % de daño de sombra, hechizos de sombra a mitad de maná y −15 % de daño físico recibido. No puedes sanar.','+10% Shadow damage, half-cost Shadow spells, 15% less physical damage taken. No healing.'],
+'Improved Mind Flay':[2,'Cada tick de Mind Flay hace un 35 % más que el anterior.','Each Mind Flay tick deals 35% more than the last.'],
+'Shadow Weaving':[3,'Cada hechizo de sombra suma +3 % de daño de sombra al objetivo (hasta 5 cargas).','Each Shadow spell adds +3% Shadow damage taken on the target (up to 5 stacks).'],
+'Darkness':[5,'+10 % de daño de sombra.','+10% Shadow damage.'],
+'Dark Inspiration':[5,'Mind Blast y Mind Flay completo dan +15 % de espíritu a tu grupo 10 s.','Mind Blast and full Mind Flay give your party +15% Spirit for 10 sec.'],
+'Prayer of Mending':[1,'Sanación que salta hasta 5 veces entre aliados cuando reciben daño.','A heal that jumps up to 5 times between allies when they take damage.'],
+'Spiritual Guidance':[5,'Sanación extra según tu espíritu (hasta un 25 %).','Bonus healing from your Spirit (up to 25%).'],
+'Spiritual Healing':[3,'+10 % a tus sanaciones.','+10% to your healing.'],
+'Divine Fury':[5,'Smite, Holy Fire, Heal y Greater Heal 0,5 s más rápidos.','Smite, Holy Fire, Heal and Greater Heal are 0.5 sec faster.'],
+'Penance':[1,'Canaliza luz: daña a un enemigo o sana a un aliado cada segundo.','Channels light: damages an enemy or heals an ally every second.'],
+'Power Infusion':[1,'Tú y un aliado ganáis +20 % de daño y sanación con hechizos 15 s.','You and an ally gain +20% spell damage and healing for 15 sec.'],
+'Divine Aegis':[3,'Tus sanaciones críticas dejan un escudo del 15 % de lo sanado.','Your critical heals leave a shield worth 15% of the heal.'],
+'Renewed Hope':[5,'+10 % de crítico al sanar objetivos con Weakened Soul y la acorta 5 s.','+10% crit on Weakened Soul targets and shortens it by 5 sec.'],
+'Silence':[1,'Silencia al objetivo 5 s.','Silences the target for 5 sec.'],
+'Blackout':[5,'Tus hechizos de sombra tienen un 10 % de aturdir 3 s.','Your Shadow spells have a 10% chance to stun for 3 sec.'],
+'Improved Psychic Scream':[2,'Psychic Scream se recarga 4 s antes.','Psychic Scream comes back 4 sec sooner.']},
+sha:{'Stormstrike':[1,'Golpe instantáneo con el arma; tu siguiente rayo o choque de tierra hace un 20 % más.','Instant weapon strike; your next Lightning Bolt, Chain Lightning or Earth Shock deals 20% more.'],
+'Flurry':[5,'Tras un crítico cuerpo a cuerpo, tus 3 siguientes golpes van un 30 % más rápido.','After a melee crit, your next 3 swings are 30% faster.'],
+'Mental Quickness':[2,'Daño y sanación con hechizos según tu intelecto (hasta un 30 %).','Spell damage and healing from your Intellect (up to 30%).'],
+'Improved Ghost Wolf':[2,'Ghost Wolf instantáneo y usable en interiores.','Instant Ghost Wolf, usable indoors.'],
+'Lightning Overload':[3,'Tus rayos tienen un 30 % de lanzar una copia gratis a mitad de daño.','Your lightning spells have a 30% chance to fire a free half-damage copy.'],
+'Elemental Fury':[5,'Duplica el daño crítico de tus hechizos de fuego, escarcha y naturaleza.','Doubles the crit bonus of your Fire, Frost and Nature spells.'],
+'Lightning Mastery':[1,'15 s con Lightning Bolt más rápido y Chain Lightning sin reutilización.','15 sec of faster Lightning Bolt and no Chain Lightning cooldown.'],
+'Concussion':[5,'+5 % de daño de rayos y Earth Shock.','+5% damage to lightning spells and Earth Shock.'],
+'Riptide':[1,'Sanación en el tiempo; Chain Heal sobre ese objetivo cura un 50 % más.','Heal over time; Chain Heal on that target heals 50% more.'],
+'Purification':[5,'+10 % de sanación y Healing Wave/Chain Heal 0,5 s más rápidos.','+10% healing and 0.5 sec faster Healing Wave and Chain Heal.'],
+'Healing Way':[3,'+25 % a lo que cura Healing Wave.','+25% to Healing Wave.'],
+'Mana Tide Totem':[1,'Tótem que devuelve maná a tu grupo durante 12 s.','Totem that restores mana to your group for 12 sec.'],
+'Spirit Weapons':[1,'Puedes parar; con Rockbiter Weapon generas un 30 % más de amenaza.','Lets you parry; with Rockbiter Weapon you generate 30% more threat.'],
+'Toughness':[5,'+10 % de aguante.','+10% Stamina.'],
+'Anticipation':[3,'+6 % de esquiva.','+6% dodge chance.'],
+'Reverberation':[5,'Tus choques se recargan 1 s antes.','Your Shocks come back 1 sec sooner.'],
+'Earthbound':[1,'Earthbind Totem inmoviliza 5 s al ponerlo.','Earthbind Totem roots nearby enemies for 5 sec when placed.']},
+mag:{'Ice Lance':[1,'Hace el triple de daño a objetivos congelados.','Deals triple damage to frozen targets.'],
+'Fingers of Frost':[2,'Tus ralentizaciones pueden hacer que tus 2 siguientes hechizos traten al objetivo como congelado.','Chill effects can make your next 2 spells treat the target as frozen.'],
+'Shatter':[3,'+50 % de crítico contra objetivos congelados.','+50% crit chance against frozen targets.'],
+'Ice Barrier':[1,'Escudo de hielo durante 1 min y +15 % de daño de escarcha.','Ice shield for 1 min and +15% Frost damage.'],
+'Ignite':[5,'Tus críticos de fuego queman un 40 % extra en 4 s.','Your Fire crits burn for an extra 40% over 4 sec.'],
+'Heating Up':[1,'Cada crítico de fuego acorta un 25 % tu siguiente Pyroblast (hasta 3).','Each Fire crit makes your next Pyroblast 25% faster (up to 3).'],
+'Fire Power':[3,'+3 % de daño de fuego por cada efecto de fuego en el objetivo (máx. 12 %).','+3% Fire damage per Fire effect on the target (max 12%).'],
+'Critical Mass':[3,'+6 % de crítico con hechizos de fuego.','+6% crit chance with Fire spells.'],
+"Winter's Chill":[5,'Cada carga sube un 20 % el daño de tu siguiente Cone of Cold.','Each stack raises your next Cone of Cold’s damage by 20%.'],
+'Arcane Blast':[1,'Daño arcano que acumula poder con hechizos según tu intelecto (hasta 4 cargas).','Arcane damage that stacks Intellect-based spell power (up to 4).'],
+'Arcane Wrath':[1,'Proyectil arcano que escala con tu maná máximo.','Arcane missile that scales with your max mana.'],
+'Missile Barrage':[2,'Probabilidad de que tus siguientes Arcane Missiles sean más baratos y rápidos.','Chance to make your next Arcane Missiles cheaper and faster.'],
+'Arcane Power':[1,'+30 % de daño con hechizos durante 15 s (cuestan un 30 % más).','+30% spell damage for 15 sec (costs 30% more mana).'],
+'Improved Counterspell':[2,'Counterspell también silencia 4 s.','Counterspell also silences for 4 sec.'],
+'Ice Block':[1,'Inmune a todo 10 s, pero no puedes hacer nada.','Immune to everything for 10 sec, but you can’t act.'],
+'Frostbite':[3,'Tus ralentizaciones tienen un 15 % de congelar 5 s.','Your chill effects have a 15% chance to freeze for 5 sec.']},
+wlk:{'Improved Corruption':[5,'Corruption instantánea y un 10 % más de daño.','Instant Corruption and 10% more damage.'],
+'Shadow Mastery':[5,'+10 % al daño y drenaje de tus hechizos de sombra.','+10% to your Shadow spell damage and drains.'],
+'Siphon Life':[1,'Te roba vida del objetivo durante 30 s.','Drains health from the target to you for 30 sec.'],
+'Wrack':[1,'Canaliza 6 s de daño de sombra y hace que tus DoTs vayan el doble de rápido mientras tanto.','6 sec Shadow channel that makes your DoTs tick twice as fast meanwhile.'],
+'Malevolence':[5,'+5 % de crítico con hechizos de sombra.','+5% crit chance with Shadow spells.'],
+'Pandemic':[3,'Duplica el daño crítico de tus DoTs y drenajes.','Doubles the crit bonus of your DoTs and drains.'],
+'Nightfall':[2,'Tus DoTs y drenajes pueden dejarte un Shadow Bolt instantáneo.','Your DoTs and drains can give you an instant Shadow Bolt.'],
+'Master Demonologist':[5,'Bonus para ti y tu demonio según cuál tengas fuera.','A bonus for you and your demon based on which one is out.'],
+'Demonic Knowledge':[3,'Más daño con hechizos para ti y tu demonio mientras esté invocado.','More spell damage for you and your demon while it’s summoned.'],
+'Unholy Power':[5,'+10 % de daño de tus demonios.','+10% damage from your demons.'],
+'Soul Link':[1,'Tu demonio recibe el 30 % de tu daño y ambos hacéis un 3 % más.','Your demon takes 30% of your damage and you both deal 3% more.'],
+'Ruin':[5,'Duplica el daño crítico de tus hechizos de destrucción.','Doubles the crit bonus of your Destruction spells.'],
+'Shadow and Flame':[5,'Conflagrate y Shadowburn se potencian entre sí (+20 %) y no gastan Immolate ni fragmentos.','Conflagrate and Shadowburn boost each other (+20%) and spare Immolate and shards.'],
+'Conflagrate':[1,'Golpe de fuego instantáneo sobre un objetivo con Immolate.','Instant Fire hit on a target with Immolate.'],
+'Bane':[5,'Shadow Bolt, Immolate e Incinerate 0,5 s más rápidos; Soul Fire 2 s.','Shadow Bolt, Immolate and Incinerate 0.5 sec faster; Soul Fire 2 sec.'],
+'Shadowburn':[1,'Daño de sombra instantáneo; si el objetivo muere pronto, recuperas un fragmento.','Instant Shadow damage; you get a shard back if the target dies soon after.'],
+'Intensity':[3,'70 % de no perder tiempo de lanzamiento al recibir daño.','70% chance not to lose cast time when hit.'],
+'Molten Skin':[5,'−10 % de daño recibido.','10% less damage taken.']},
+dru:{'Furor':[5,'Ira al entrar en oso y energía al entrar en gato.','Rage on entering Bear Form and Energy on entering Cat Form.'],
+'Shifting Power':[1,'Convierte maná en 40 de energía al instante.','Instantly turns mana into 40 Energy.'],
+'Primal Bite':[1,'Mordisco con daño extra y mucha amenaza.','A bite with bonus damage and high threat.'],
+'Genesis':[5,'+10 % al daño y sanación periódicos.','+10% periodic damage and healing.'],
+'Shredding Attacks':[3,'Shred cuesta 18 de energía menos y Lacerate 3 de ira menos.','Shred costs 18 less Energy and Lacerate 3 less Rage.'],
+'Predatory Discipline':[1,'Ferocious Bite deja de gastar la energía sobrante pero sigue sumando daño por ella.','Ferocious Bite stops spending excess Energy but still gains damage from it.'],
+'Leader of the Pack':[1,'+3 % de crítico para tu grupo mientras estás en gato u oso.','+3% crit for your group while you’re in Cat or Bear Form.'],
+'Moonkin Form':[1,'Forma de lechúcico: +10 % de daño arcano y de naturaleza y crítico para el grupo.','Moonkin Form: +10% Arcane and Nature damage and a group crit aura.'],
+"Nature's Majesty":[2,'+4 % de crítico con hechizos y cuerpo a cuerpo.','+4% spell and melee crit.'],
+'Insect Swarm':[1,'Daño de naturaleza en el tiempo y −2 % de probabilidad de golpe del objetivo.','Nature damage over time and −2% hit for the target.'],
+"Nature's Focus":[5,'70 % de no perder tiempo de lanzamiento al recibir daño.','70% chance not to lose cast time when hit.'],
+'Heart of the Wild':[5,'+10 % de intelecto, más aguante en oso y fuerza en gato.','+10% Intellect, plus Stamina in Bear and Strength in Cat.'],
+'Naturalist':[5,'Healing Touch y Wild Growth 0,5 s más rápidos y +10 % a todo tu daño.','0.5 sec faster Healing Touch and Wild Growth, and +10% to all your damage.'],
+'Swiftmend':[1,'Sana al instante lo que le quede a tu Rejuvenation o Regrowth.','Instantly heals the remaining Rejuvenation or Regrowth.']}
+};
+const TS={
+war:[['Sube con Protección si vas solo o con Armas si vas en grupo. En raid: Furia para daño o Protección para tanquear.','Level as Protection solo or Arms in groups. In raids: Fury for damage or Protection to tank.'],['DPS','Tanque']],
+pal:[['Reprensión para subir y para daño en raid. Sagrado es el sanador y Protección tanquea grupos grandes.','Retribution for leveling and raid damage. Holy heals and Protection tanks big packs.'],['DPS','Sanador','Tanque']],
+hun:[['Dominio de bestias es la subida más fácil. En raid valen las tres ramas; Puntería juega sin mascota.','Beast Mastery is the easiest leveling. All three trees work in raids; Marksmanship plays without a pet.'],['DPS']],
+rog:[['Combate para todo: subir, mazmorras y raid. Asesinato si llevas dagas.','Combat for everything: leveling, dungeons and raids. Assassination if you use daggers.'],['DPS']],
+pri:[['Sube con Sombra (Shadowform a nivel 40). En raid: Sagrado o Disciplina para sanar, Sombra para daño.','Level as Shadow (Shadowform at 40). In raids: Holy or Discipline to heal, Shadow for damage.'],['DPS','Sanador']],
+sha:[['Mejora para subir. En raid: Elemental para daño o Restauración para sanar; Mejora puede tanquear mazmorras.','Enhancement to level. In raids: Elemental for damage or Restoration to heal; Enhancement can tank dungeons.'],['DPS','Sanador','Tanque']],
+mag:[['Escarcha para subir con seguridad. En raid, Fuego o Escarcha; Arcano para ráfagas.','Frost to level safely. In raids, Fire or Frost; Arcane for burst.'],['DPS']],
+wlk:[['Aflicción para subir sin descansos. En raid, Destrucción es la más usada.','Affliction to level without downtime. In raids, Destruction is the most used.'],['DPS']],
+dru:[['Feral para subir. Puede hacer los tres roles: gato o Equilibrio para daño, oso para tanquear, Restauración para sanar.','Feral to level. It fills all three roles: cat or Balance for damage, bear to tank, Restoration to heal.'],['DPS','Sanador','Tanque']]};
+const ROLE_EN={'DPS':'DPS','Sanador':'Healer','Tanque':'Tank'};
+const ROLES=['all','lvl','raid','tank','heal','dung','pvp'];TT.all=['Todas','All'];TT.copy=['Copiar build','Copy build'];TT.copied=['¡Copiada!','Copied!'];TT.tap=['Toca un talento para ver qué hace','Tap a talent to see what it does'];TT.pts=[['rango','rangos'],['rank','ranks']];
+const tline=(c,b)=>`${L(c[1])} · ${L(b.n)} ${b.p.join('/')} · ${b.k.join(', ')}`;
+const drawTal=()=>{const cls=store.cls||CL[0][0];const c=CL.find(x=>x[0]===cls)||CL[0];const id=c[0];
+$('#tclassbar').innerHTML=CL.map(x=>`<button class="chip" data-tcls="${x[0]}" aria-pressed="${x[0]===id}"><i style="background:${x[2]}"></i>${L(x[1])}</button>`).join('');
+const all=TB[id],have=new Set(all.flatMap(b=>b.t));let role=store.trole||'all';if(role!=='all'&&!have.has(role))role='all';
+$('#trolebar').innerHTML=ROLES.filter(r=>r==='all'||have.has(r)).map(r=>`<button class="chip" data-trole="${r}" aria-pressed="${r===role}">${L(TT[r])}</button>`).join('');
+const sm=TS[id];$('#tsum').style.setProperty('--c',c[2]);
+$('#tsum').innerHTML=`<span class="tdot"></span><div><b>${L(c[1])}</b><div class="troles">${sm[1].map(r=>`<span>${lang=='en'?ROLE_EN[r]:r}</span>`).join('')}</div><p>${L(sm[0])}</p></div>`;
+const tr=TREES[id],td=TD[id]||{};
+$('#tview').innerHTML=all.map((b,bi)=>({b,bi})).filter(({b})=>role==='all'||b.t.includes(role)).map(({b,bi})=>`<div class="card tb" style="--c:${c[2]}"><div class="tbtop"><div>${b.t.map(t=>`<span class="ttag tg-${t}">${L(TT[t])}</span>`).join('')}</div><button class="tcopy" data-tcopy="${bi}" aria-label="${L(TT.copy)}">${L(TT.copy)}</button></div><h3>${L(b.n)}</h3><div class="tsplit">${b.p.join(' / ')}</div><div class="tbars">${b.p.map((v,i)=>`<div><small>${L(tr[i])}</small><span><i style="width:${v/51*100}%"></i></span><b>${v}</b></div>`).join('')}</div><div class="lgroup" style="margin-top:0">${L(TT.key)} <small class="thint">· ${L(TT.tap)}</small></div><div class="tkl">${b.k.map(k=>{const d=td[k];return d?`<details class="tk"><summary><span>${k}</span><small>${d[0]} ${L(TT.pts)[d[0]>1?1:0]}</small></summary><p>${lang=='en'?d[2]:d[1]}</p></details>`:`<div class="tk"><span>${k}</span></div>`}).join('')}</div><p class="tdesc">${L(b.d)}</p></div>`).join('');
 reveal();};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-tcls]');if(c){store.cls=c.dataset.tcls;save();drawTal();drawLoot();markCls();}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-tcls]');if(c){store.cls=c.dataset.tcls;save();drawTal();drawLoot();markCls();return;}
+const r=e.target.closest('[data-trole]');if(r){store.trole=r.dataset.trole;save();drawTal();return;}
+const cp=e.target.closest('[data-tcopy]');if(cp){const c2=CL.find(x=>x[0]===(store.cls||CL[0][0]))||CL[0];const txt=tline(c2,TB[c2[0]][+cp.dataset.tcopy]);
+const done=()=>{cp.textContent=L(TT.copied);cp.classList.add('ok');setTimeout(()=>{cp.textContent=L(TT.copy);cp.classList.remove('ok')},1600)};
+const fb=()=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(_){}t.remove()};
+try{navigator.clipboard?navigator.clipboard.writeText(txt).then(done,fb):fb()}catch(_){fb()}}});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-gocls]');if(c){store.cls=c.dataset.gocls;save();drawLoot();drawTal();markCls();}const r=e.target.closest('[data-gor]');if(r){showR(r.dataset.gor);}});
 /* Monte Hyjal: imágenes oficiales de Blizzard (+ capturas propias en img/hyjal-N.jpg) */
 const GAL=[['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/UUIIBVJQ5URB1789247713326.png',['Ruinas kaldorei al atardecer','Kaldorei ruins at sunset']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/hl/HLED7ABL57AT1789335246431.png',['Nordrassil entre la niebla','Nordrassil in the mist']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/PDY6PFDLQDLA1789247713230.png',['Cavernas heladas','Frozen caverns']],['https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/fo/FOU74XKXWD931789247935672.png',['Un estanque del bosque renacido','A pool in the reborn forest']]];
