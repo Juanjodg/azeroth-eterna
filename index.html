@@ -423,7 +423,7 @@ main>section.on{display:block}
 <div class="route" id="zonas"></div>
 <h3 class="sub" id="dqsec"><i class="qmark">!</i><span data-en="Dungeon quests">Misiones de mazmorras</span></h3>
 <p class="note" data-en="Pick a dungeon to see every quest, who gives it and where, and the full chain. Tap a step of the chain to jump to it.">Elige una mazmorra para ver todas sus misiones, quién te las da y dónde, y la cadena completa. Toca un paso de la cadena para saltar a él.</p>
-<div class="lootbar" id="dqbar" role="group"></div>
+<div class="dqcheat" id="dqbar" role="group"></div>
 <div class="dqtools"><div class="lootbar" id="dqfac" role="group"></div><label class="dqsort"><span data-en="Sort by">Ordenar por</span> <select id="dqsort"></select></label></div>
 <div id="dqsum" class="note"></div>
 <div id="dqlist"></div>
@@ -769,7 +769,7 @@ details.boss ul{margin:0;padding-left:1.1em}
 .dqgv{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#0d1512;border:1px solid #ffffff12;font-size:.9rem}
 .dqgl{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .dqg{flex:none;width:38px;height:38px;border-radius:8px;background:#0b0f0d center/cover;border:2px solid #c9a227;box-shadow:0 0 0 1px #000;display:grid;place-items:center}
-.dqg.q{border:0;background:none}.dqg.it{border:0;background:none;width:auto;height:auto}.dqg.it .lico{width:38px;height:38px}
+.dqg.q{border:0;background:none}.dqg.it{border:0;background:none;width:auto;height:auto}.dqg.it{position:relative;display:block}.dqg.it .lico{position:relative!important;left:auto;top:auto;display:block;width:38px;height:38px}
 .dqxy{color:#9fd0ff;font-size:.82rem}.dqin{font-style:normal;font-size:.72rem;padding:1px 7px;border-radius:999px;background:#5a1f1f;color:#ffd6d6;border:1px solid #c86b6b}
 .dqch{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px;font-size:.8rem}
 .dqcl{font-weight:700;color:#ffd24a;margin-right:4px}.dqar{font-style:normal;color:var(--mute)}
@@ -779,6 +779,35 @@ details.boss ul{margin:0;padding-left:1.1em}
 .lbq{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f1e7cf;padding:6px 8px;border-radius:8px;border:1px solid #6b4e2a;background:linear-gradient(180deg,#24180e,#140e09);min-height:56px}
 .lbq span{display:flex;flex-direction:column;font-weight:700;font-size:.85rem}.lbq small{font-weight:400;color:#9fd0ff;font-size:.72rem}
 @media(max-width:760px){.lbq{flex:none;flex-direction:column;width:96px;text-align:center;font-size:.75rem}}
+
+.dqcheat{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px;padding:10px;border-radius:14px;background:linear-gradient(180deg,#2a1a0e,#140e09);border:2px solid #6b4e2a;box-shadow:0 0 0 2px #000}
+.dqband{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:stretch;padding:6px 0;border-top:1px dashed #6b4e2a66}.dqband:first-child{border-top:0}
+.dqbl{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-right:1px solid #6b4e2a66;padding-right:6px}
+.dqbl b{font-family:MedievalSharp,Cinzel,serif;font-size:1rem;color:#ffd24a;letter-spacing:0;text-transform:none;white-space:nowrap}
+.dqrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.dqtile{position:relative;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:8px;text-align:left;padding:5px 8px 5px 5px;border-radius:8px;cursor:pointer;font:inherit;color:#f1e7cf;background:#120c08;border:1px solid #6b4e2a;min-height:54px}
+.dqtile:hover{border-color:#c9a227}.dqtile[aria-pressed=true]{border-color:#ffd24a;background:linear-gradient(180deg,#4a3014,#24180e);box-shadow:0 0 12px #ffb34a44}
+.dqth{grid-row:1/4;width:52px;height:44px;border-radius:5px;overflow:hidden;position:relative;background:#000;border:1px solid #000;align-self:center}
+.dqth img{position:absolute;left:0;top:0;width:147.2%;height:133.4%;max-width:none}
+.dqtn{font-weight:700;font-size:.82rem;line-height:1.15}
+.dqtm{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--mute)}.dqtm b{color:#ffd24a;font-weight:700}.dqtm span{display:flex;align-items:center;gap:3px}
+.qmark.sm{width:14px;height:14px;font-size:.6rem;margin:0;border-width:1px}
+.dqtf{display:flex;gap:4px;margin-top:3px;flex-wrap:nowrap}.dqtf em{white-space:nowrap;line-height:1.5;font-style:normal;font-size:.62rem;padding:0 5px;border-radius:999px;background:#ffffff10;color:var(--mute)}
+.dqtf .gf-ali{background:#1f3b66;color:#cfe2ff}.dqtf .gf-hor{background:#5a1f1f;color:#ffd6d6}
+#dqsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:10px 0}.dqsel{font-family:MedievalSharp,Cinzel,serif;font-size:1.3rem;color:#ffd24a;font-weight:400}
+@media(max-width:640px){
+ .dqcheat{padding:8px}.dqband{grid-template-columns:1fr;gap:4px}
+ .dqbl{flex-direction:row;justify-content:flex-start;gap:6px;border-right:0;padding:0}
+ .dqrow{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scroll-snap-type:x mandatory}
+ .dqtile{flex:none;width:190px;scroll-snap-align:start}
+ .dqrow{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .dqtools{flex-direction:column;align-items:stretch;gap:8px}.dqtools .lootbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dqtools .chip{justify-content:center;padding:8px 4px;font-size:.8rem}
+ .dqsort{display:flex;align-items:center;justify-content:space-between}
+ .dq{padding:12px}.dqhd{gap:10px}.dqqi{width:34px;height:34px}.dqt{min-width:0}.dqt b{font-size:.98rem}
+ .dqhd .lqr{width:100%;justify-content:flex-start;gap:6px}.dqhd .lqr .lico{width:34px;height:34px}
+ .dqgv{align-items:flex-start;padding:8px;font-size:.85rem;gap:8px}.dqgv .qmark.big{width:30px;height:30px;font-size:1.1rem}.dqg{width:30px;height:30px}
+ .dqch{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.dqch>*{flex:none}.dqcl{position:sticky;left:0;background:#1b2a24;padding-right:6px;z-index:1}
+}
 details.boss[open] .bico{border-color:var(--ember);box-shadow:0 0 0 1px #000,0 0 12px #ff9d5c66}
 </style>
 <section id="raids">
@@ -1191,14 +1220,16 @@ const NPCI='inv_misc_groupneedmore',OBJI='inv_misc_note_01';
 const dqico=gv=>{if(!gv)return `<span class="dqg q"><i class="qmark">!</i></span>`;if(gv[0]==='i')return `<a class="wh dqg it" href="${WH}${gv[1]}" target="_blank" rel="noopener" data-wh-icon-size="small">${licoHTML(gv[1])}</a>`;return gv[0]==='n'?`<span class="dqg q"><i class="qmark big">!</i></span>`:`<span class="dqg" style="background-image:url(https://wow.zamimg.com/images/wow/icons/large/${OBJI}.jpg)"></span>`};
 const dqname=e=>lang==='es'&&e.es?e.es:e.n;
 const drawDQ=()=>{if(!$('#dqbar'))return;const ids=LOOT.filter(x=>DQ[x.id]).sort((p,q)=>lvmin(p)-lvmin(q));if(!DQ[store.dqd])store.dqd='dm';const d=store.dqd,f=+(store.dqf||0),so=store.dqs||'lvl';
-$('#dqbar').innerHTML=ids.map(x=>`<button class="chip" data-dqd="${x.id}" aria-pressed="${x.id===d}">${x.n} <small style="font-weight:500;opacity:.75">${x.lv}</small></button>`).join('');
+const BANDS=[[0,19,'13–20'],[20,29,'20–30'],[30,39,'30–40'],[40,49,'40–50'],[50,99,'50–60']];
+const dtile=x=>{const Lq=DQ[x.id],a=Lq.filter(e=>e.f==1).length,h=Lq.filter(e=>e.f==2).length,ej=EJB[x.id];return `<button type="button" class="dqtile" data-dqd="${x.id}" aria-pressed="${x.id===d}">${ej?`<span class="dqth"><img alt="" loading="lazy" src="https://wow.zamimg.com/images/wow/journal/ui-ej-dungeonbutton-${ej}.png" onerror="this.remove()"></span>`:''}<span class="dqtn">${x.n}</span><span class="dqtm"><b>${x.lv}</b><span>${Lq.length} <i class="qmark sm">!</i></span></span><span class="dqtf"><em class="gf-ali">A ${a}</em><em class="gf-hor">H ${h}</em><em title="${L(['Ambas facciones','Both factions'])}">A+H ${Lq.length-a-h}</em></span></button>`};
+$('#dqbar').innerHTML=BANDS.map(([lo,hi,t])=>{const xs=ids.filter(x=>lvmin(x)>=lo&&lvmin(x)<=hi);return xs.length?`<div class="dqband"><div class="dqbl">${L(['Nivel','Level'])}<b>${t}</b></div><div class="dqrow">${xs.map(dtile).join('')}</div></div>`:''}).join('');
 $('#dqfac').innerHTML=[[0,['Ambas facciones','Both factions']],[1,['Alianza','Alliance']],[2,['Horda','Horde']]].map(([v,t])=>`<button class="chip" data-dqf="${v}" aria-pressed="${f===v}">${L(t)}</button>`).join('');
 $('#dqsort').innerHTML=[['lvl',['Nivel','Level']],['chain',['Cadena','Chain']],['name',['Nombre','Name']]].map(([v,t])=>`<option value="${v}"${v===so?' selected':''}>${L(t)}</option>`).join('');
 let L0=DQ[d].filter(e=>!f||!e.f||e.f===f);const inIds=new Set(DQ[d].map(e=>e.id));
 const ck=e=>e.ch?e.ch[0][0]:e.id||0;const cp=e=>e.ch?e.ch.findIndex(c=>c[0]===e.id):0;
 if(so==='name')L0.sort((a,b)=>dqname(a).localeCompare(dqname(b)));else if(so==='chain')L0.sort((a,b)=>(a.ch?0:1)-(b.ch?0:1)||ck(a)-ck(b)||cp(a)-cp(b));else L0.sort((a,b)=>(a.l||99)-(b.l||99)||ck(a)-ck(b)||cp(a)-cp(b));
 const inst=LOOT.find(x=>x.id===d);let chains=0;
-$('#dqsum').innerHTML=`${L0.length} ${L(['misiones en','quests in'])} ${inst.n} · <a href="#botin" data-gold="${d}">${L(['Ver su botín','See its loot'])} →</a>`;
+$('#dqsum').innerHTML=`<b class="dqsel">${inst.n}</b> <span>${inst.lv} · ${L0.length} ${L(['misiones','quests'])}</span> <a href="#botin" data-gold="${d}">${L(['Ver su botín','See its loot'])} →</a>`;
 $('#dqlist').innerHTML=L0.map(e=>{const gv=e.g;const where=gv?(gv[0]==='i'?L(['Empieza con un objeto: ','Starts from an item: '])+`<b>${gv[2]}</b>`:`<b>${lang==='es'&&gv[3]?gv[3]:gv[2]}</b>${gv[4]?` <small>&lt;${gv[4]}&gt;</small>`:''}${gv[5]?` · ${gv[5]}`:''}${gv[6]?` <span class="dqxy">(${gv[6][0]}, ${gv[6][1]})</span>`:''}${gv[7]?` <em class="dqin">${L(['dentro de la mazmorra','inside the dungeon'])}</em>`:''}`):L(['Misión nueva de Forever: quien la da aún no está registrado','New Forever quest: quest giver not recorded yet']);
 const ch=e.ch?`<div class="dqch"><span class="dqcl">${L(['Cadena','Chain'])} · ${L(['paso','step'])} ${cp(e)+1}/${e.ch.length}</span>${e.ch.map((c,i)=>{const dn=e.ch.filter(z=>z[1]===c[1]).length>1?` ${e.ch.slice(0,i+1).filter(z=>z[1]===c[1]).length}`:'';return `${i?'<i class="dqar">›</i>':''}<${inIds.has(c[0])&&c[0]!==e.id?'button type="button" data-dqgo="'+c[0]+'"':'span'} class="dqst${c[0]===e.id?' on':''}${inIds.has(c[0])?' here':''}">${lang==='es'&&c[2]?c[2]:c[1]}${dn}</${inIds.has(c[0])&&c[0]!==e.id?'button':'span'}>`}).join('')}</div>`:'';
 return `<div class="card dq" id="dq-${e.id||e.n.replace(/\W/g,'')}"><div class="dqhd"><span class="dqqi"></span><div class="dqt"><b>${dqname(e)}</b>${lang==='es'&&e.es?`<small>${e.n}</small>`:''}<div class="dqtags">${e.l?`<span class="dqlv">${L(['Nivel','Level'])} ${e.l}${e.r?` · ${L(['mín.','min.'])} ${e.r}`:''}</span>`:''}${e.f?`<em class="gfac gf-${e.f==1?'ali':'hor'}">${L(QTX[e.f==1?'ali':'hor'])}</em>`:''}${e.new?`<em class="lqc">${L(['Nueva en Forever','New in Forever'])}</em>`:''}</div></div>${e.rw&&e.rw.length?`<div class="lqr">${e.rw.map(id=>`<a class="wh lqi" href="${WH}${id}" target="_blank" rel="noopener" data-wh-icon-size="small">${licoHTML(id)}</a>`).join('')}</div>`:''}</div><div class="dqgv">${dqico(gv)}<div><span class="dqgl">${L(['Te la da','Quest giver'])}</span>${where}</div></div>${ch}</div>`}).join('');
